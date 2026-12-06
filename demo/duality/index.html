@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e1c">
+<title>双职业试玩 · Gideon Duality</title>
+<style>
+:root{color-scheme:dark;background:#0b0e1c;color:#eee7d7;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+body{margin:0;background:radial-gradient(100% 65% at 50% 0,#1d2944,transparent);min-height:100vh}
+main{width:min(1080px,93%);margin:auto;padding:26px 0 44px}
+header{display:flex;justify-content:space-between;align-items:center;margin:0 0 28px;color:#b8b3ac;font-size:14px}
+a{color:#dfbe79;text-decoration:none}
+h1{font:normal clamp(23px,5vw,42px)/1.15 Georgia,serif;letter-spacing:.095em;margin:0 0 16px;text-align:center;color:#e4c184}
+video{display:block;background:black;border:1px solid #735c38;width:100%;aspect-ratio:16/9;box-sizing:border-box}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+button{border:1px solid transparent;border-top-color:#79623d;padding:13px 7px;background:#101524;color:#eee7d7;text-align:left;cursor:pointer;font:inherit}
+button:hover,button:focus-visible,button.active{color:#efcb83;background:#1e263b;border-color:#b19158}
+time{font-variant-numeric:tabular-nums}
+button time{display:block;font-size:13px;color:#dbb873;margin-bottom:4px}
+footer{font-size:14px;color:#bcb3a6;display:flex;justify-content:space-between;gap:1rem;margin-top:23px;flex-wrap:wrap}
+@media(max-width:640px){nav{grid-template-columns:repeat(2,1fr)}header{margin-bottom:20px}button{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../">← 演示目录</a><time datetime="2026-12-06">2026-12-06</time></header>
+<h1>GIDEON DUALITY</h1>
+<video controls playsinline preload="metadata" poster="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/gideon-duality-2026-12-06/Gideon-Duality.jpg" src="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/gideon-duality-2026-12-06/Gideon-Duality-Gameplay.mp4"></video>
+<nav aria-label="跳到试玩片段"><button data-start="0.00"><time>00:00</time>选择职业</button>
+<button data-start="1.73"><time>00:01</time>法师 · 原版圣殿</button>
+<button data-start="22.87"><time>00:22</time>圣骑士 · 巢穴入口</button>
+<button data-start="30.30"><time>00:30</time>下层通道与哨所</button></nav>
+<footer><span>UE 5.8 实机画面 · 自动化输入试玩 · 战斗音效后期混合</span><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/gideon-duality-2026-12-06/Gideon-Duality-Gameplay.mp4" download>下载 1080p 视频</a></footer>
+</main>
+<script>
+const film=document.querySelector('video')
+const chapters=Array.from(document.querySelectorAll('button'))
+for(const item of chapters) item.onclick=()=>{film.currentTime=Number(item.dataset.start);film.play()}
+film.ontimeupdate=()=>{
+ const current=chapters.filter(item=>Number(item.dataset.start)<=film.currentTime).pop()
+ for(const item of chapters)item.classList.toggle('active',item===current)
+}
+</script>
+</body>
+</html>
