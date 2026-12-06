@@ -11,13 +11,13 @@
 main{max-width:1310px;margin:auto;padding:34px clamp(16px,3vw,46px) 48px}button,a{color:inherit;font:inherit;cursor:pointer}button{background:none;border:0;padding:0}a{text-decoration-thickness:1px;text-underline-offset:5px;color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid #fff2cc;outline-offset:3px}h1,h2,p,figure{margin:0}
 .head,.barhead,.lead,.tr{display:flex;justify-content:space-between;align-items:center;gap:15px}.eyebrow{color:var(--gold);font:small-caps 13px/1.5 var(--serif);letter-spacing:.23em}h1,h2,.title{font-family:var(--serif);font-weight:normal}h1{font-size:clamp(28px,3.1vw,44px);letter-spacing:.06em;line-height:1.35}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
 #skills{margin-top:24px;border-top:1px solid var(--gold2);border-bottom:1px solid var(--line);padding:14px 0 18px;background:radial-gradient(ellipse,#33271c88 0%,transparent 69%)}.barhead{font-size:14px;color:var(--hint);padding:0 6px}.barhead b{color:var(--gold);font-weight:500}
-.rack{position:relative;aspect-ratio:1400/240;margin:7px auto 0;container-type:inline-size}.bar{position:absolute;left:53.5%;top:50%;transform:translate(-50%,-50%);width:61.58%;display:grid;gap:.57cqw}.row{display:grid;gap:.5cqw;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:center;width:100%}.upper{width:72.51%}
+.rack{position:relative;aspect-ratio:1400/240;margin:7px auto 0;container-type:inline-size}.bar{position:absolute;left:53.5%;top:50%;transform:translate(-50%,-50%);width:61.58%;display:grid;gap:.57cqw}.row{display:grid;gap:.5cqw;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:center;width:100%}
 .tile,.big,.orb,.potion{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1;border:1px solid #997746;background:radial-gradient(circle at 53% 60%,color-mix(in srgb,var(--ink) 25%,#151310),#09090b 77%);box-shadow:inset 0 0 0 2px #150f0b,inset 0 0 0 3px #b593594b,0 3px 6px #000a;border-radius:7%;color:var(--ink);transition:box-shadow .15s ease}
 .tile:hover,.tile[aria-pressed=true],.potion:hover,.potion[aria-pressed=true]{border-color:#ffefb8;box-shadow:inset 0 0 0 1px #deb068,inset 0 0 14px #fece7a66,0 0 15px #f6c47666;z-index:2}
-.tile svg,.big svg,.potion svg{width:95%;filter:drop-shadow(0 0 4px currentColor)}.key,.cost{position:absolute;text-shadow:0 1px 3px #000,1px 0 3px #000,-1px -1px 3px #000;font:bold 1.16cqw/1.15 Georgia,serif}.key{top:5%;left:8%;color:#fff8e4}.upper .key{font:600 .82cqw/1.1 system-ui;left:7%;letter-spacing:.025em}.cost{bottom:6%;right:8%;color:#ffda8d}.orb,.potion{border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid #c49b60}
+.tile svg,.big svg,.potion svg{width:95%;filter:drop-shadow(0 0 4px currentColor)}.key,.cost{position:absolute;text-shadow:0 1px 3px #000,1px 0 3px #000,-1px -1px 3px #000;font:bold 1.16cqw/1.15 Georgia,serif}.key{top:5%;left:8%;color:#fff8e4}.cost{bottom:6%;right:8%;color:#ffda8d}.orb,.potion{border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid #c49b60}
 .orb{width:13.75%;color:#fff3d1;background:radial-gradient(ellipse 29% 11% at 42% 14%,#fffb,transparent),radial-gradient(circle at 54% 72%,var(--light),var(--fluid) 45%,#160e0bee 82%);box-shadow:0 0 0 3px #15120f,0 0 0 4px #786044,inset 0 0 0 .6cqw #170f0acc,inset 0 0 0 .72cqw #9e854c,inset 0 0 2.2cqw #080706;text-align:center;text-shadow:0 1px 8px #000}
 .orb:before,.orb:after{content:"";position:absolute;width:8%;aspect-ratio:1;transform:rotate(45deg);background:#443221;border:1px solid #d6ac62;top:-5%}.orb:after{top:auto;bottom:-5%}.orb b{font:normal 2.8cqw/1.05 Georgia,serif;display:block}.orb small{font-size:1.11cqw;letter-spacing:.12em}.life{left:8.3%;--fluid:#721719;--light:#ef4034}.faith{left:91.7%;--fluid:#955107;--light:#ffbf21}
-.potion{left:18.64%;width:6%;--ink:#ff837a;background:radial-gradient(#a22c24,#370f0e 56%,#120e0b 72%)}.potion .key{top:97%;left:50%;transform:translateX(-50%)}.mobile{display:none}
+.potion{left:18.64%;width:6%;--ink:#ff837a;background:radial-gradient(#a22c24,#370f0e 56%,#120e0b 72%)}.potion .key{top:97%;left:50%;transform:translateX(-50%)}
 #detail{scroll-margin:15px;padding:25px 24px;margin-top:18px;border:1px solid #675034;display:grid;grid-template-columns:minmax(275px,1.16fr) 1fr;gap:24px;background:linear-gradient(109deg,#2d251c86,#18191bd4 70%);position:relative}
 #detail:before,#detail:after{content:"";position:absolute;top:-4px;width:6px;height:6px;border:1px solid #dbb16e;background:#302214;transform:rotate(45deg)}#detail:before{left:-4px}#detail:after{right:-4px}
 .lead{justify-content:flex-start;gap:18px}.big{width:76px;flex:none}.title,h2{font-size:clamp(23px,2.2vw,32px);line-height:1.35}.eng{font:16px/1.6 Georgia,serif;color:var(--hint)}.which{font-size:13px;color:var(--gold);letter-spacing:.03em}.desc{margin:14px 0 6px;color:#f1e4ce}.variation{color:var(--hint);font-size:14px}
@@ -26,9 +26,9 @@ main{max-width:1310px;margin:auto;padding:34px clamp(16px,3vw,46px) 48px}button,
 #list{border-top:1px solid var(--gold2);padding-top:25px;scroll-margin:12px}.tr{align-items:baseline}.tr small,footer{color:var(--hint);font-size:13px}.tr small a{margin-left:12px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:15px}td,th{text-align:left;padding:10px 12px;border-bottom:1px solid #ffffff12}th{font-size:13px;color:#d4b57c;font-weight:500;background:#32281e99}tbody tr:nth-child(2n){background:#22222142}tbody tr{cursor:pointer}tbody tr.current,tbody tr:hover{background:#99642633}td:first-child,td:last-child{color:var(--gold)}td:first-child{white-space:nowrap;font-size:14px}td button{text-align:left}td button small{display:block;font:14px/1.4 Georgia,serif;color:var(--hint)}td:nth-child(3){color:#d1c4af;font-size:14px}td:nth-child(n+4){white-space:nowrap}
 footer{margin-top:21px;line-height:1.9}footer a{float:right}
-@media(max-width:940px){#detail{padding:20px 16px;gap:14px}.metric{padding-left:12px}.big{width:64px}td,th{padding:9px 6px}#keys{gap:16px}.orb{width:13.75%}.key{font-size:1.48cqw}.upper .key{font-size:1.03cqw}}
-@media(max-width:780px){main{padding:20px 14px 34px}.head{align-items:flex-start}.head nav{gap:5px 13px;justify-content:flex-end;max-width:100px;font-size:13px}.eyebrow{font-size:10px}#skills{margin-top:18px}.barhead{padding:0;font-size:12px;flex-wrap:wrap;gap:3px 10px}.rack{aspect-ratio:auto;display:grid;grid-template-columns:1fr 62px 1fr;align-items:center;gap:10px 0;margin:12px 0 0}.bar,.orb,.potion{position:relative;inset:auto;transform:none}.orb{width:64px;justify-self:center;grid-row:1}.orb b{font-size:17px}.orb small{font-size:10px}.life{grid-column:1}.faith{grid-column:3}.potion{grid-row:1;grid-column:2;width:42px;justify-self:center}.potion .key{font-size:12px}.bar{grid-row:2;grid-column:1/-1;width:100%;gap:5px}.row{gap:3px}.upper{width:86%}.tile{aspect-ratio:auto;min-height:45px}.tile svg{width:100%;margin-top:6px}.key,.upper .key{font-size:11px}.upper .key{top:4%;font-family:Georgia,serif}.key,.cost{font-size:12px}.cost{font-size:10px}.mobile{display:inline}.wide{display:none}#detail{grid-template-columns:1fr;padding:17px 14px;gap:15px}.lead{gap:13px}.metrics{gap:10px 0}.metric{padding-left:9px}.metric span{font-size:12px}.metric strong{font-size:17px}.metric.area strong{font-size:15px}.desc{margin:10px 0 6px;font-size:15px}.variation{font-size:13px}#keys{grid-template-columns:1fr;padding:21px 0;gap:12px}.tip b{display:inline;margin-right:8px}.tr{flex-wrap:wrap;gap:5px 18px}.tr small{font-size:12px}table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tbody tr{display:grid;align-items:center;grid-template-columns:repeat(4,1fr);padding:11px 5px;border-bottom:1px solid #ffffff20;gap:6px 2px}td{padding:0;border:0;font-size:14px}td:first-child{font-size:12px}td:nth-child(2){grid-column:span 2}td button{font-size:15px}td button small{font-size:12px}td:nth-child(3){font-size:12px;text-align:right}td:nth-child(n+4):before{content:attr(data-label);display:block;color:var(--hint);font-size:11px}}
-@media(max-width:440px){.cost{display:none}.tile svg{margin-top:8px}.upper{width:88%}.tile{min-height:41px}.eyebrow{letter-spacing:.14em}.eng{font-size:14px}.key{font-size:11px}.desc{font-size:14px}.big{width:57px}table{margin-top:8px}}
+@media(max-width:940px){#detail{padding:20px 16px;gap:14px}.metric{padding-left:12px}.big{width:64px}td,th{padding:9px 6px}#keys{gap:16px}.orb{width:13.75%}.key{font-size:1.48cqw}}
+@media(max-width:780px){main{padding:20px 14px 34px}.head{align-items:flex-start}.head nav{gap:5px 13px;justify-content:flex-end;max-width:100px;font-size:13px}.eyebrow{font-size:10px}#skills{margin-top:18px}.barhead{padding:0;font-size:12px;flex-wrap:wrap;gap:3px 10px}.rack{aspect-ratio:auto;display:grid;grid-template-columns:1fr 62px 1fr;align-items:center;gap:10px 0;margin:12px 0 0}.bar,.orb,.potion{position:relative;inset:auto;transform:none}.orb{width:64px;justify-self:center;grid-row:1}.orb b{font-size:17px}.orb small{font-size:10px}.life{grid-column:1}.faith{grid-column:3}.potion{grid-row:1;grid-column:2;width:42px;justify-self:center}.potion .key{font-size:12px}.bar{grid-row:2;grid-column:1/-1;width:100%;gap:5px}.row{gap:3px}.tile{aspect-ratio:auto;min-height:45px}.tile svg{width:100%;margin-top:6px}.key,.cost{font-size:12px}.cost{font-size:10px}.wide{display:none}#detail{grid-template-columns:1fr;padding:17px 14px;gap:15px}.lead{gap:13px}.metrics{gap:10px 0}.metric{padding-left:9px}.metric span{font-size:12px}.metric strong{font-size:17px}.metric.area strong{font-size:15px}.desc{margin:10px 0 6px;font-size:15px}.variation{font-size:13px}#keys{grid-template-columns:1fr;padding:21px 0;gap:12px}.tip b{display:inline;margin-right:8px}.tr{flex-wrap:wrap;gap:5px 18px}.tr small{font-size:12px}table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tbody tr{display:grid;align-items:center;grid-template-columns:repeat(4,1fr);padding:11px 5px;border-bottom:1px solid #ffffff20;gap:6px 2px}td{padding:0;border:0;font-size:14px}td:first-child{font-size:12px}td:nth-child(2){grid-column:span 2}td button{font-size:15px}td button small{font-size:12px}td:nth-child(3){font-size:12px;text-align:right}td:nth-child(n+4):before{content:attr(data-label);display:block;color:var(--hint);font-size:11px}}
+@media(max-width:440px){.cost{display:none}.tile svg{margin-top:8px}.tile{min-height:41px}.eyebrow{letter-spacing:.14em}.eng{font-size:14px}.key{font-size:11px}.desc{font-size:14px}.big{width:57px}table{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -36,11 +36,11 @@ footer{margin-top:21px;line-height:1.9}footer a{float:right}
 <main id="top">
 <header class="head"><div><div class="eyebrow" lang="en">GIDEON DUALITY　 /　 CHAMPION</div><h1>圣骑士技能手册</h1></div><nav><a href="#keys">操作指南</a><a href="#list">技能一览</a></nav></header>
 <section id="skills" aria-label="游戏默认技能栏">
-<div class="barhead"><b>上排 Shift + 1–8　 · 　下排 1–0、F</b><span>选择图标或按默认键查看<span class="wide">　·　右下角为圣能消耗</span></span></div>
+<div class="barhead"><b>技能 1–0、F　 · 　药水 Q</b><span>选择图标或按默认键查看<span class="wide">　·　右下角为圣能消耗</span></span></div>
 <div class="rack">
 <div class="orb life"><div><b>400</b><small>生命</small></div></div>
-<button class="potion" data-s="19" aria-label="Q 生命药水"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M37 21h22v8H37zM41 29v10a20 20 0 1 0 14 0V29M28 55q9-5 20 0t20 0M48 58v13m-6-7h12"/></svg><span class="key">Q</span></button>
-<div class="bar"><div class="row upper" aria-label="上排技能"></div><div class="row lower" aria-label="下排技能"></div></div>
+<button class="potion" data-s="11" aria-label="Q 生命药水"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M37 21h22v8H37zM41 29v10a20 20 0 1 0 14 0V29M28 55q9-5 20 0t20 0M48 58v13m-6-7h12"/></svg><span class="key">Q</span></button>
+<div class="bar"><div class="row" aria-label="11 个技能"></div></div>
 <div class="orb faith"><div><b>100</b><small>圣能</small></div></div>
 </div>
 </section>
@@ -49,39 +49,50 @@ footer{margin-top:21px;line-height:1.9}footer a{float:right}
 <div class="tip"><b>鼠标与目标</b>左键或右键短按敌人都会平砍，点地面朝该处挥击，左键点空地还会取消选中。Tab 切换可见目标。点击技能图标也能施放。</div>
 <div class="tip"><b>移动与视角</b>W / S 前后移动，A / D 转身。按住右键配合 A / D 横移。拖动鼠标转动视角，滚轮缩放，双键同按前进。空格跳跃。</div>
 <div class="tip"><b>圣能与药水</b>圣能上限 100，存活时每秒恢复 5。平砍、重击每次出招首次命中分别回 10、15。Q 瞬间恢复最多 240 点生命，冷却 30 秒。</div>
+<div class="tip"><b>绕后与突进</b>想击杀特定敌人，用 Tab 选中后按 3 绕到它背后。想穿过一整列敌人，调整朝向后按 4，突进方向由角色当前朝向决定。</div>
+<div class="tip"><b>选地施法</b>按 7 发射爆珠或按 9 选择跃击落点，金色角标标出当前技能。移动光圈后左键确认，右键或 Esc 取消。</div>
+<div class="tip"><b>拾取补给</b>靠近到 2.8 米内可自动吸取。红球恢复 40 生命，金球恢复 33 圣能。相应数值已满时，球留在地上，掉落 40 秒后消失。</div>
+<details class="tip" style="grid-column:1/-1"><summary style="color:var(--gold);cursor:pointer">哪些招式能触发斩首？</summary>只有平砍中的两种横挥，以及闪步斩绕后落位的剑击有机会触发。最后一击要由实体剑直接命中并致死。先平砍，再由爆珠、奉献或其他法术收尾，不会触发。盾击和剑气也不会触发。</details>
+<details class="tip" style="grid-column:1/-1"><summary style="color:var(--gold);cursor:pointer">哥布林什么时候掉落补给？</summary>通常每击败 3 名敌人掉落红球，生命低于 40% 时每次击杀都掉落。金球通常每击败 7 名敌人掉落一次，圣能低于 25% 时改为每 4 名掉落一次。</details>
 </section>
-<section id="list" aria-labelledby="all"><div class="tr"><h2 id="all">19 招一览</h2><small>点任意一行查看详情 <a href="#skills">回到技能栏 ↑</a></small></div>
+<section id="list" aria-labelledby="all"><div class="tr"><h2 id="all">11 招一览</h2><small>点任意一行查看详情 <a href="#skills">回到技能栏 ↑</a></small></div>
 <table><thead><tr><th>默认键</th><th>技能</th><th>定位</th><th>距离</th><th>冷却</th><th>消耗</th><th>伤害</th></tr></thead><tbody></tbody></table></section>
-<footer><a href="#top">返回顶部 ↑</a>距离为技能表的施放距离，实际命中还取决于动作接触、目标移动和洞壁遮挡。范围数字表示作用半径或形状。伤害为未受剩余生命限制的理论值。<br>本页采用默认按键，游戏内改键以当前技能栏为准。上排也可用 Shift 和数字小键盘，下排 F 对应数字小键盘的小数点键。</footer>
+<footer><a href="#top">返回顶部 ↑</a>距离为技能表的施放距离，实际命中还取决于动作接触、目标移动和洞壁遮挡。范围数字表示作用半径或形状。伤害为未受剩余生命限制的理论值。<br>本页采用默认按键，游戏内改键以当前技能栏为准。数字小键盘 1–0 也能施放对应技能，小数点键对应 F。按 Esc 打开菜单，进入 Key Bindings 修改技能键。</footer>
 </main>
 <script>
 'use strict';
-const base=[["Cleaving Sweep",2.05,0.56,0,36,0.59],["Overhead Cleave",2.05,1.4,0,75,0.88],["Valor Chain",2.05,3,10,33,1.54],["Shield Bash",1.75,2.2,5,55,0.67],["Parry & Riposte",2.05,2.8,8,82,0.98],["Piercing Thrust",2.3,2,9,78,0.69],["Blade Beam",9.3,2.7,12,70,0.91],["Holy Javelin",15.5,3.5,14,112,0.95],["Chain Lightning",13,4,19,86,0.94],["Consecration",6.2,5,20,109,1.7],["Judgment Beam",17.5,4,22,128,1.07],["Holy Shield",2.8,3.4,10,65,0.89],["Radiant Orb",15,4.5,21,110,1.24],["Pillar of Radiance",15.2,5,22,118,1.1],["Blink Strike",7.25,3,12,92,0.8],["Phantom Rush",6.24,5,21,108,0.75],["Heaven's Fall",7.5,6,26,135,1.25],["Spectral Blades",16,7,30,42,1.52],["Divine Judgement",12.2,10,40,178,1.48]];
-const info=[
-['平砍','基础横扫','身前宽弧','正面有多个目标时，一次挥击可分别命中。贴身战斗中用它积攒圣能。','四种动作随机切换，相邻两次不重复。其中两种横扫实际掠过哥布林头部且致命时，有机会触发特殊收尾。'],
-['重击','基础重斩','正面近战','对付单个高生命敌人。伤害超过平砍的两倍，挥击和收招都更慢。','保留干净的下劈动作，以重击声和短暂停顿强调命中。'],
-['英勇连斩','三段近战','身前三段','三次攻击分别造成 33、33、49 点伤害。敌人离开攻击范围会避开后续攻击。','弧光逐段转为亮金。首击或末击横向掠过哥布林头部且致命时，有机会触发特殊收尾，每次连斩最多一次。'],
-['盾击','贴身击退','身前近距离','用盾面撞击贴身的敌人，适合为自己争取空间。','盾沿掠过琥珀色短光，撞击点向外荡开气浪。'],
-['格挡反击','防守反击','前方格挡与反击','起手 0.42 秒内，来自正面的伤害降低 85%。随后自动反击，无需等敌人打中。','蓝色护圈后接银蓝弧光。只有反击横向掠过哥布林头部且致命时，才有机会触发特殊收尾。'],
-['穿刺突进','近战突刺','正面突刺','向选中目标逼近后直刺。起手距离比平砍远 0.25 米。','细窄的冰蓝拖尾在命中处碎开。'],
-['剑气','直线穿透','宽 1.96 米的直线','朝前发出一道剑气，沿途的不同敌人各受一次伤害。适合狭长通道。','金色剑气以每秒 17.1 米向前推进，洞壁会挡住命中。'],
-['圣光标枪','远程单体','锁定一名可见敌人','投射凝聚的光矛。标枪放出后约 0.24 秒结算伤害。','目标突然移动超过落点 1.22 米或躲到墙后时，标枪可能落空。'],
-['连锁闪电','弹跳群攻','最多 5 个目标','先命中选中的敌人，再跳向附近未命中的敌人。适合分散但相互接近的小群。','每跳距离小于 4.55 米，伤害依次为 86、80、74、68、62。'],
-['圣印奉献','扇形地波','前方 92° 扇形','六排圣印沿地面逐渐展开。面朝散开的敌群施放，每个敌人最多受一次伤害。','波前每秒推进 5.35 米。离你越远，横向覆盖越宽。'],
-['审判之光','长距单体','锁定一名可见敌人','在远处锁定威胁最大的敌人，短暂引导后集中光束造成一次高伤害。','从手部连接到目标，致命一击附带专属消融表现。'],
-['圣盾','环形防御','自身周围 2.8 米','起手 0.76 秒内正面减伤 85%。举盾约 0.57 秒后，对身边敌人造成范围伤害。','金色护盾与环形冲击同时覆盖身侧，背后仍会受到全额伤害。'],
-['圣光爆珠','落点爆发','爆炸半径 2.85 米','可指定目标，或把光标放在两群敌人之间的空地后按键。','凝聚约 0.72 秒，金色光球再飞行约 0.32 秒，于落点爆开。'],
-['圣光天柱','定点范围','天柱半径 2.75 米','选定敌人或指向可见空地，约 0.77 秒后在该处降下天柱。','地面先显现预警印记，天柱与地面爆发在同一地点结算。'],
-['闪步斩','位移突袭','绕到单个目标身侧或身后','需要一个可见目标。迅速越过对手，再转身挥剑。目标附近要有可供落脚的空位。','青蓝残影标记移动路径，落点出现一圈冷光。'],
-['幻影分袭','穿群位移','沿途约 1.15 米内','一次快速冲过整列敌人，约 0.19 秒完成冲刺。每个经过的目标最多受一次伤害。','连续残像沿同一方向展开。前路受阻时会寻找更近的落点。'],
-['天堂重击','跃击群攻','落地半径 3.9 米','向目标跃进，在落点周围造成范围伤害。空间不足时可缩短距离，甚至原地砸落。','起跳展翼，最后一击叠加冲击波、扬尘和短暂停顿。'],
-['幻光剑阵','持续群攻','剑阵半径 3.15 米','在选定区域连续打击三次，每次 42 点。适合压住狭窄路口的群敌。','三次命中约在施放后 0.88、1.10、1.32 秒。最后一轮伴随地面爆发。'],
-['神圣裁决','大范围终结','爆发半径 4.12 米','集中圣能打击一大片区域。消耗最高，适合敌群聚拢后集中清场。','展翼、六道光枪和中央天柱依次出现，约 0.93 秒后统一结算伤害。'],
-['生命药水','即时治疗','自身','瞬间恢复最大生命值的 60%，即最多 240 点。满血时不能使用。','可按 Q 或直接点击左侧药瓶。使用后独立冷却 30 秒，不消耗圣能。']
+const base=[
+  ["Cleaving Sweep",2.05,0.56,0,36,0.59],
+  ["Overhead Cleave",2.05,1.4,0,75,0.88],
+  ["Blink Strike",10.5,3,12,148,0.8],
+  ["Phantom Rush",12,5,21,108,0.75],
+  ["Holy Shield",2.8,10,10,65,0.89],
+  ["Consecration",6.2,5,20,109,1.7],
+  ["Radiant Orb",15,4.5,21,110,1.24],
+  ["Pillar of Radiance",15.2,5,22,118,1.1],
+  ["Heaven's Fall",14.5,6,26,135,1.25],
+  ["Blade Beam",9.3,2.7,12,70,0.91],
+  ["Divine Judgement",12.2,10,40,178,1.48],
+  ["Health Potion",0,30,0,0,0]
 ];
-base.push(['Health Potion',0,30,0,0,0]);
-const keys=['1','2','3','4','5','6','7','8','9','0','F',...Array.from({length:8},(_,i)=>'Shift+'+(i+1)),'Q'];
-const inks=['#ffb642','#ff7545','#7ec7ff','#57d3ed','#c1a2ff','#6ce0c2','#ffbf54','#ff9144','#6da9ff','#ff883d','#ffda83','#73caff','#ffc148','#ff883c','#64f5ed','#ab93ff','#ff8b54','#82bbff','#ffca58','#ff9184'];
+const info=[
+['平砍','基础横扫','身前宽弧','近身时用平砍积攒圣能。朝向多名敌人挥击，一次横扫可以分别命中。','每次从四种动作中选一种，相邻两次不会重复。用鼠标左右键短按敌人也能平砍。'],
+['重击','基础重斩','正面近战','用一次下劈打出超过两次平砍的伤害，适合敌人刚出完手、来不及闪避的时候。','挥击和收招都比平砍慢，命中时有短暂停顿。'],
+['闪步斩','绕后突袭','可见的单个敌人','用 Tab 选中目标，按 3 闪到它背后，打出一次 148 点的重击。适合越过前排，优先击杀单个敌人。','目标背后需要留出落脚空间。目标紧贴洞壁时，先调整位置，等它离开墙面再出手。'],
+['幻影分袭','直线突进','沿途左右各 1.15 米','先转身对准一列敌人，再按 4。角色会沿当前朝向直冲，最远 12 米，经过的每个敌人各受一次伤害。','锁定目标不会改变方向。遇到洞壁会提前停下，适合穿过敌群或迅速脱身。'],
+['圣盾','减伤与反击','起手半径 2.8 米 · 反击距离 1.75 米','举盾时对周围造成 65 点伤害。之后 5 秒内，全方向受到的伤害降低 40%。第一次正面受击必定格挡，之后每次正面受击有 65% 概率格挡。','格挡时总减伤为 90%。若攻击者在 1.75 米内且没有遮挡，自动用盾反击 55 点。蓝色角标和秒数表示护盾仍在生效。'],
+['圣印奉献','扇形地波','前方 92° 扇形','六排圣印沿地面逐渐展开。面朝散开的敌群施放，每个敌人最多受一次伤害。','波前每秒推进 5.35 米。离你越远，横向覆盖越宽。'],
+['圣光爆珠','选地爆发','爆炸半径 2.85 米','按 7 后把光圈放在敌群将要经过的地面，左键确认。右键或 Esc 取消。','凝聚约 0.72 秒，光球再飞行约 0.32 秒。面对迎面跑来的敌人，可把落点放在它们前方。'],
+['圣光天柱','定点范围','天柱半径 2.75 米','选定敌人或指向可见空地，按 8 直接召唤天柱。','约 0.77 秒后，天柱落在印记中心。适合打击聚在狭窄路口的敌人。'],
+['天堂一击','选地跃击','落地半径 3.9 米','按 9 选择最远 14.5 米的落点，左键确认起跳。展翼跃入敌阵，对落点周围造成伤害。右键或 Esc 取消。','选择能站稳、途中没有障碍的位置。想留在原地远攻时可改用 7 号爆珠。'],
+['剑气','直线穿透','宽 1.96 米的直线','向前发出一道剑气，沿途的不同敌人各受一次伤害。适合守住狭长的通道。','剑气以每秒 17.1 米向前推进，遇到洞壁会被挡住。角色留在原地。'],
+['神圣裁决','大范围终结','爆发半径 4.12 米','等敌人向同一处聚拢后，按 F 对整片区域发动一次高伤害攻击。','展翼后，六道光枪和中央天柱接连出现，约 0.93 秒后统一结算伤害。'],
+['生命药水','即时治疗','自身','瞬间恢复最大生命值的 60%，即最多 240 点。满血时不能使用。','按 Q 或点击左侧药瓶。使用后独立冷却 30 秒，不消耗圣能。']
+];
+const keys=['1','2','3','4','5','6','7','8','9','0','F','Q'];
+const artwork=[0,1,14,15,11,9,12,13,16,6,18,19];
+const inks=['#ffb642','#ff7545','#64f5ed','#ab93ff','#73caff','#ff883d','#ffc148','#ff883c','#ff8b54','#ffbf54','#ffca58','#ff9184'];
+const potion=keys.length-1;
 const $=s=>document.querySelector(s);
 const shield='M48 20L71 30 67 58 48 76 29 58 25 30Z M48 32V62 M36 43H60';
 function icon(i){
@@ -95,48 +106,38 @@ function icon(i){
  function arc(x,y,rx,ry,start=0,end=360,w=3.3){
   let d='';for(let j=0;j<=42;j++){const a=(start+(end-start)*j/42)*Math.PI/180;d+=(j?'L':'M')+(x+rx*Math.cos(a)).toFixed(2)+' '+(y+ry*Math.sin(a)).toFixed(2)}p(d,w);
  }
- switch(i){
+ switch(artwork[i]){
  case 0:blade(23,73,71,21);arc(35,40,41,24,8,150);break;
  case 1:blade(49,14,49,69);arc(49,65,24,8,0,180);p('M21 48L32 62 M75 48L64 62');break;
- case 2:blade(21,72,65,19);blade(75,72,31,19);break;
- case 3:p(shield+'M13 40L28 41 M13 50L27 51');break;
- case 4:blade(70,73,26,24);arc(46,49,31,24,220,393);p('M76 44L72 57');break;
- case 5:blade(15,66,81,35);p('M14 57L42 44 M38 66L71 51');break;
  case 6:arc(21,50,50,31,-69,75,4.8);arc(26,52,34,22,-62,66);p('M15 51L81 43',4.8);break;
- case 7:blade(20,77,78,15);p('M25 54L44 20 M42 73L75 54');break;
- case 8:p('M64 15L33 49 59 43 30 80',5.8);p('M38 49L19 60 M57 44L74 34');break;
  case 9:arc(48,58,33,14);arc(48,58,23,9);p('M48 18V59 M33 32H63',4.7);break;
- case 10:arc(49,29,14,10);p('M38 76L48 29 58 76',5.2);arc(48,72,26,6);break;
  case 11:p(shield);arc(48,48,33,34,212,346);arc(48,48,33,34,30,155);break;
  case 12:arc(48,48,22,22,0,360,4.3);arc(48,48,32,11);arc(47,47,14,14,205,282);break;
  case 13:arc(48,69,30,9);arc(48,24,21,7);p('M36 27V69 M48 27V69 M60 27V69',4);break;
  case 14:blade(26,69,74,26);p('M12 44L41 40 M10 54L35 52 M16 64L28 63');break;
  case 15:for(let x of [18,35,52])p('M'+x+' 32l21 16 -21 16',4.5);break;
  case 16:blade(48,14,48,73);p('M17 27L48 48 79 27 M17 41L48 56 79 41');break;
- case 17:blade(24,64,18,24);blade(48,76,48,14);blade(72,64,78,24);arc(48,67,31,9,187,350);break;
  case 18:arc(48,48,20,20);blade(48,70,48,26);for(let j=0;j<12;j++)art+='<path transform="rotate('+30*j+' 48 48)" d="M48 24V'+(j%3?18:10)+'" stroke-width="3"/>';break;
  case 19:return $('.potion svg').outerHTML;
  }
  return '<svg aria-hidden="true" viewBox="0 0 96 96" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>';
 }
-function damage(i){return ({2:'33+33+49',8:'86 → 62',17:'42 × 3',19:'+240'})[i]||base[i][4]}
+function damage(i){return i===potion?'+240':i===4?'65 / 55':base[i][4]}
 const titles=['距离','冷却','消耗','伤害'];
-for(let i=0;i<19;i++){
+for(let i=0;i<potion;i++){
  const [en,range,cd,cost]=base[i], [cn,type]=info[i];
- const k=keys[i],upper=i>=11;
- const key=upper?'<span class="wide">'+k.toUpperCase()+'</span><span class="mobile">⇧'+(i-10)+'</span>':k;
+ const k=keys[i], key=k;
  const label=k+' · '+cn;
- $(upper?'.upper':'.lower').insertAdjacentHTML('beforeend','<button type="button" class="tile" style="--ink:'+inks[i]+'" data-s="'+i+'" aria-label="'+label+'" title="'+label+'">'+icon(i)+'<span class="key">'+key+'</span>'+(cost?'<span class="cost">'+cost+'</span>':'')+'</button>');
+ $('.row').insertAdjacentHTML('beforeend','<button type="button" class="tile" style="--ink:'+inks[i]+'" data-s="'+i+'" aria-label="'+label+'" title="'+label+'">'+icon(i)+'<span class="key">'+key+'</span>'+(cost?'<span class="cost">'+cost+'</span>':'')+'</button>');
  const values=[range+' m',cd+' s',cost,damage(i)];
  $('tbody').insertAdjacentHTML('beforeend','<tr data-row="'+i+'"><td>'+k+'</td><td><button type="button" data-s="'+i+'">'+cn+'<small lang="en">'+en+'</small></button></td><td>'+type+'</td>'+values.map((v,j)=>'<td data-label="'+titles[j]+'">'+v+'</td>').join('')+'</tr>');
 }
 function select(i){
  const [en,range,cd,cost,dmg,lock]=base[i], [cn,type,area,desc,variation]=info[i];
- const facts=[[i===19?'治疗上限':'伤害',damage(i)],['圣能消耗',cost],['冷却',cd+' s'],['施放距离',range?range+' m':'自身'],['作用范围',area]];
- let note=i===19?'即时生效':'动作时长 '+lock+' 秒';
+ const facts=[[i===potion?'治疗上限':i===4?'冲击 / 盾击':'伤害',damage(i)],['圣能消耗',cost],['冷却',cd+' s'],['施放距离',range?range+' m':'自身'],['作用范围',area]];
+ let note=i===potion?'即时生效':'动作时长 '+lock+' 秒';
  if(i<2)note+=' · 首次命中 +'+(i===0?10:15)+' 圣能';
- if(i===2||i===17)note+=' · 全中 '+(i===2?115:126)+' 点';
- if(i===8)note+=' · 每跳递减 6 点';
+ if(i===4)note+=' · 守护持续 5 秒';
  $('#detail').innerHTML='<div><div class="lead"><div class="big" style="--ink:'+inks[i]+'">'+icon(i)+'</div><div><div class="which">'+keys[i]+'　 /　'+type+'</div><h2 class="title">'+cn+'</h2><div class="eng" lang="en">'+en+'</div></div></div><p class="desc">'+desc+'</p><p class="variation">'+variation+'</p></div><div class="metrics">'+facts.map(([t,n],j)=>'<div class="metric'+(j===4?' area':'')+'"><span>'+t+'</span><strong>'+n+'</strong></div>').join('')+'<div class="variation" style="grid-column:1/-1">'+note+'</div></div>';
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i?'true':'false'));
  document.querySelectorAll('[data-row]').forEach(r=>r.classList.toggle('current',+r.dataset.row===i));
@@ -150,7 +151,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  let k=e.code.replace(/^(Digit|Key|Numpad)/,'');if(k==='Decimal')k='F';
- const i=keys.indexOf((e.shiftKey&&k!=='Q'?'Shift+':'')+k);
+ const i=keys.indexOf(k);
  if(i<0)return;
  e.preventDefault();select(i);
  if($('#detail').getBoundingClientRect().bottom<0)$('#skills').scrollIntoView({block:'start'});
