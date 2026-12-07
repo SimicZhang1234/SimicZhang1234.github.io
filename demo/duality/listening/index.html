@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1016">
+<title>Heroes and Monsters v8.0 · 配乐试听</title>
+<style>
+:root{color-scheme:dark;--gold:#d4b379;--ivory:#f4edde;--muted:#b0b5b9;--hair:#a8977744;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% -10%,#192638,transparent 62%),radial-gradient(ellipse at 96% 80%,#211d1b,transparent 50%),#090d12;color:var(--ivory);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}
+main{width:min(92%,1000px);margin:auto;padding:clamp(18px,5vw,60px) 0 38px}
+header,footer,.meta,.master,.controls,.number{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{flex-wrap:wrap;font-size:13px;color:var(--muted)}
+header{border-bottom:1px solid var(--hair);padding-bottom:16px}
+.brand{font:small-caps clamp(17px,3.5vw,23px) var(--serif);letter-spacing:.055em;color:var(--ivory)}
+.brand small{font:12px "Segoe UI",sans-serif;color:var(--gold);white-space:nowrap;letter-spacing:.06em;margin-left:6px}
+a{color:#dfbf88;text-underline-offset:.34em;text-decoration-color:#b69b696e}
+a:hover{text-decoration-color:currentColor;color:#ffe4ad}
+h1{font:400 clamp(32px,5vw,52px)/1.22 var(--serif);letter-spacing:.14em;margin:0}
+.lead{margin:clamp(30px,5vw,52px) 0 28px;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:22px}
+.lead p{margin:12px 0 0;font-size:14px;color:#bbc0c6;letter-spacing:.03em}
+.master{font-size:13px;color:#ddd4c6;gap:11px;padding:8px 0}
+output,.clock{font-variant-numeric:tabular-nums;font-size:13px;color:#ddd4c6;white-space:nowrap}
+output{min-width:38px;text-align:right}
+input{cursor:pointer;accent-color:#ddbc82;min-width:0;margin:0}
+.master input{width:106px}
+.tracklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{background:#10151c;box-shadow:0 10px 38px #0003;border:1px solid var(--hair);min-width:0}
+figure{margin:0;overflow:hidden;position:relative;border-bottom:1px solid var(--hair);background:#162332}
+figure svg{display:block;width:100%;height:auto}
+.number{position:absolute;left:19px;top:15px;color:#eee5ce;font:13px var(--serif);letter-spacing:.16em}
+.details{padding:clamp(18px,3.5vw,30px)}
+.meta{font-size:13px;color:var(--gold);letter-spacing:.1em}
+.meta span:last-child{letter-spacing:.03em;font-variant-numeric:tabular-nums}
+h2{font:normal clamp(25px,3.4vw,36px)/1.2 var(--serif);margin:10px 0 5px;letter-spacing:-.02em}
+.author{margin:0;color:#c3c7cd;font-size:14px}
+.controls{margin-top:23px;gap:14px}
+button{padding:0;background:none;color:var(--ivory);cursor:pointer;font:inherit}
+.play{flex:0 0 48px;width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;color:#11151b;background:#dec18d;display:grid;place-items:center}
+.play:hover{background:#f7dca7}
+.play svg{width:21px;height:21px;fill:currentColor}
+.play .pause,.play[aria-pressed=true] .start{display:none}
+.play[aria-pressed=true] .pause{display:block}
+.progress{flex:1;min-width:0}
+.progress input{display:block;width:100%;height:24px}
+.clock{display:flex;justify-content:space-between;font-size:12px;color:#c3c9ce}
+.credit{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--hair);margin-top:22px;padding-top:15px;font-size:13px}
+footer{margin-top:23px;align-items:start}
+footer p{margin:0}
+:focus-visible{outline:2px solid #8fd6fc;outline-offset:4px}
+audio{width:100%;margin:20px 0 0}
+[data-ready] audio,.custom{display:none}
+[data-ready] .custom{display:flex}
+.error{color:#f8ba91;margin:12px 0 0;font-size:13px}
+.error:empty{display:none}
+@media(max-width:720px){main{width:min(92%,500px)}.tracklist{grid-template-columns:1fr}.lead{gap:8px;margin:26px 0 16px}.master input{width:min(50vw,230px)}.details{padding:21px}header{gap:6px}footer{gap:7px}h2{font-size:31px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand" lang="en">Heroes and Monsters <small>v8.0</small></div><a href="https://simiczhang1234.github.io/demo/duality/">返回游戏演示 ↗</a></header>
+<div class="lead"><div><h1>配乐试听</h1><p>单独听两个起始关卡的原曲。切换曲目时，上一首会自动停止。</p></div>
+<label class="master custom">试听音量 <input id="level" aria-label="试听音量" type="range" min="0" max="100" value="70"><output for="level">70%</output></label></div>
+<div class="tracklist">
+<article>
+<figure>
+<svg viewBox="0 0 480 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="night" cy=".62" r=".72"><stop stop-color="#426889"/><stop offset=".55" stop-color="#1d3349"/><stop offset="1" stop-color="#101925"/></radialGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a2cff8"/><stop offset="1" stop-color="#426283"/></linearGradient>
+<g id="vault" stroke="url(#stone)" fill="none"><path d="M-69 184V109Q-69 57 0 13Q69 57 69 109V184M-61 184V111Q-61 60 0 24Q61 60 61 111V184M-48 184V115Q-48 68 0 36Q48 68 48 115V184"/><path d="M-42 181V135Q-41 119 -23 105Q-4 119 -4 135V181M42 181V135Q41 119 23 105Q4 119 4 135V181"/></g>
+<g id="rose"><ellipse cy="-25" rx="9" ry="21"/><path d="M0-63V-34M-3-54 0-60 3-54 0-51Z"/></g>
+</defs>
+<rect width="480" height="180" fill="url(#night)"/>
+<g opacity=".35"><use href="#vault" x="82" y="25"/><use href="#vault" x="398" y="25"/></g>
+<g opacity=".56"><use href="#vault" transform="translate(240 -33) scale(1.52)"/><use href="#vault" transform="translate(240 -83) scale(1.95)"/></g>
+<g transform="translate(240 90)" stroke="#c8e5f8" fill="none" stroke-width=".9">
+<circle r="68"/><circle r="64" stroke-opacity=".5"/><circle r="48"/><circle r="31" stroke-opacity=".5"/>
+<use href="#rose"/><use href="#rose" transform="rotate(30)"/><use href="#rose" transform="rotate(60)"/><use href="#rose" transform="rotate(90)"/><use href="#rose" transform="rotate(120)"/><use href="#rose" transform="rotate(150)"/><use href="#rose" transform="rotate(180)"/><use href="#rose" transform="rotate(210)"/><use href="#rose" transform="rotate(240)"/><use href="#rose" transform="rotate(270)"/><use href="#rose" transform="rotate(300)"/><use href="#rose" transform="rotate(330)"/>
+<circle r="18" fill="#213c55" stroke="#f8df9e"/><path fill="#ffedbc" stroke="none" d="M0-25 4-4 16 0 4 4 0 25-4 4-16 0-4-4Z"/>
+<path d="M-202 0H-75M202 0H75M-80 0l-5 3-5-3 5-3Zm160 0 5 3 5-3-5-3Z" stroke="#ddc392"/>
+</g></svg>
+<div class="number">I</div></figure>
+<div class="details">
+<div class="meta"><span>大法师 · 圣殿开场</span><span>MP3</span></div>
+<h2 lang="en">Fantasy Choir 1</h2><p class="author">César da Rocha</p>
+<audio controls preload="metadata" src="Fantasy-Choir-1.mp3" aria-label="圣殿开场"></audio>
+<div class="controls custom"><button class="play" type="button" aria-label="播放圣殿开场" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg></button><div class="progress"><input aria-label="圣殿开场进度" type="range" min="0" step="0.1" max="53" value="0"><div class="clock"><span>00:00</span><span>00:53</span></div></div></div>
+<p class="error" role="status"></p>
+<div class="credit"><a href="https://opengameart.org/content/fantasy-choir-3-orchestral-pieces">作者原页 ↗</a><a href="Fantasy-Choir-1.mp3">打开原音频 ↗</a></div>
+</div>
+</article>
+<article>
+<figure>
+<svg viewBox="0 0 480 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="ember" cy=".75" r=".78"><stop stop-color="#ac5f30"/><stop offset=".32" stop-color="#693e28"/><stop offset=".7" stop-color="#332420"/><stop offset="1" stop-color="#1e1919"/></radialGradient>
+<g id="rune"><path d="M0-62V-46M-4-54 0-59 4-54 0-48Z"/></g>
+<g id="mine"><path d="M0 182V0H150L131 18 116 20 89 61 81 60 67 93 64 80 40 127 49 134 17 164 26 182Z"/><path d="M3 39 73 13 116 20 85 35 67 77 64 58 24 122M0 167 20 156 47 129 64 80 24 102 18 127 0 140M3 86 44 46 67 33 33 48Z"/></g>
+</defs>
+<rect width="480" height="180" fill="url(#ember)"/>
+<g fill="#191a1e" stroke="#b67947" stroke-width=".75" opacity=".56"><use href="#mine"/><use href="#mine" transform="translate(480 0) scale(-1 1)"/></g>
+<g stroke="#ca8d55" opacity=".6" fill="none" stroke-width=".8"><path d="M122 184 138 123 129 111 161 41 197 0M358 184 342 123 351 111 319 41 283 0M59 182 83 158 102 142 129 111M421 182 397 158 378 142 351 111M102 142 106 172 123 180M378 142 374 172 357 180"/></g>
+<g transform="translate(240 90)" fill="none" stroke="#efc183" stroke-width=".95">
+<circle r="68"/><circle r="64" opacity=".55"/><circle r="44"/>
+<use href="#rune"/><use href="#rune" transform="rotate(30)"/><use href="#rune" transform="rotate(60)"/><use href="#rune" transform="rotate(90)"/><use href="#rune" transform="rotate(120)"/><use href="#rune" transform="rotate(150)"/><use href="#rune" transform="rotate(180)"/><use href="#rune" transform="rotate(210)"/><use href="#rune" transform="rotate(240)"/><use href="#rune" transform="rotate(270)"/><use href="#rune" transform="rotate(300)"/><use href="#rune" transform="rotate(330)"/>
+<path d="M0-37 24-10 16 18 0 38-16 18-24-10ZM0-37 10-9 0 38-10-9ZM-24-10-10-9 0-3 10-9 24-10M-16 18 0-3 16 18" fill="#3e2920"/>
+<path d="M0-22 5-7 0 16-5-7Z" fill="#ffcb79"/>
+<path d="M-202 0H-75M202 0H75M-80 0l-5 3-5-3 5-3Zm160 0 5 3 5-3-5-3Z"/>
+</g></svg>
+<div class="number">II</div></figure>
+<div class="details">
+<div class="meta"><span>圣骑士 · 哥布林巢穴</span><span>OGG</span></div>
+<h2 lang="en">Confined Spaces</h2><p class="author">Tsorthan Grove · A (Loop)</p>
+<audio controls preload="metadata" src="Confined-Spaces.ogg" aria-label="哥布林巢穴"></audio>
+<div class="controls custom"><button class="play" type="button" aria-label="播放哥布林巢穴" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg></button><div class="progress"><input aria-label="哥布林巢穴进度" type="range" min="0" step="0.1" max="154" value="0"><div class="clock"><span>00:00</span><span>02:34</span></div></div></div>
+<p class="error" role="status"></p>
+<div class="credit"><a href="https://opengameart.org/content/confined-spaces">作者原页 ↗</a><a href="Confined-Spaces.ogg">打开原音频 ↗</a></div>
+</div>
+</article>
+</div>
+<footer><p>两首原曲均由作者以 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> 发布。</p><p>本页音量独立于游戏设置。</p></footer>
+</main>
+<script>
+const cards=Array.from(document.querySelectorAll('article'));
+const level=document.querySelector('#level');
+const tracks=cards.map(card=>card.querySelector('audio'));
+const stamp=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+function gain(){
+  for(const track of tracks)track.volume=Number(level.value)/100;
+  document.querySelector('output').textContent=level.value+'%';
+}
+level.addEventListener('input',gain);
+gain();
+cards.forEach((card,i)=>{
+  const track=tracks[i], name=track.getAttribute('aria-label');
+  const play=card.querySelector('button'), bar=card.querySelector('.progress input');
+  const [time,end]=card.querySelectorAll('.clock span');
+  const error=card.querySelector('.error');
+  function sync(){
+    if(Number.isFinite(track.duration)&&track.duration>0){
+      bar.max=track.duration;
+      end.textContent=stamp(Math.round(track.duration));
+    }
+    bar.value=track.currentTime;
+    time.textContent=track.ended?end.textContent:stamp(track.currentTime);
+    bar.setAttribute('aria-valuetext',time.textContent+' / '+end.textContent);
+    play.setAttribute('aria-pressed',String(!track.paused));
+    play.setAttribute('aria-label',(track.paused?'播放':'暂停')+name);
+  }
+  function stopOthers(){
+    for(const other of tracks)if(other!==track){
+      other.pause();
+      if(other.readyState>0&&other.currentTime>0)other.currentTime=0;
+    }
+  }
+  function unavailable(){error.textContent='无法播放，请打开原音频或使用支持该格式的浏览器。'}
+  play.addEventListener('click',async()=>{
+    if(!track.paused){track.pause();return}
+    error.textContent='';
+    stopOthers();
+    try{await track.play()}catch(e){if(e.name!=='AbortError')unavailable()}
+  });
+  bar.addEventListener('input',()=>{
+    if(track.readyState>0){track.currentTime=Number(bar.value);sync()}
+  });
+  track.addEventListener('play',stopOthers);
+  track.addEventListener('error',unavailable);
+  for(const event of ['loadedmetadata','durationchange','play','pause','ended','timeupdate','seeked'])track.addEventListener(event,sync);
+  if(track.error)unavailable();
+  sync();
+});
+document.body.setAttribute('data-ready','');
+</script>
+</body>
+</html>
