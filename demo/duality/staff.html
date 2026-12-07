@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>法杖图鉴 · Archmage Gideon</title>
+<style>
+:root{--ink:#f3e9d7;--muted:#a9b4c7;--gold:#d9b77c;--line:#343b4b;--ground:#0b101a;--serif:Georgia,"Noto Serif SC","Songti SC","STSong",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 80% 460px at 78% 0,#1a2841,transparent),var(--ground);color:var(--ink);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1380px,93%);margin:auto;padding:25px 0 42px}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid #f7d496;outline-offset:4px}
+a{text-underline-offset:4px;color:var(--gold)}
+.mast,.intro,.filter,.row,.meta,.views,.footer,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mast{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--gold);font:16px var(--serif);letter-spacing:.19em}
+svg{width:36px;height:36px}
+small,.meta,.footer{font-size:13px;color:var(--muted)}
+.intro{justify-content:space-between;margin:30px 0 22px;align-items:flex-end}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:.04em}
+h1{font-size:clamp(34px,4vw,48px);line-height:1.35}
+.intro p{color:#bcc7d9;margin-top:7px}
+.filter{padding:4px;gap:2px;background:#0c121d;border:1px solid var(--line);border-radius:7px}
+.filter button,.views button{font-size:14px;border-radius:4px;padding:7px 14px;color:#bec8d9}
+.filter button[aria-pressed=true],.views button[aria-pressed=true]{background:#302b26;color:#f6d498;box-shadow:inset 0 0 0 1px #715c40}
+button:hover,a:hover{color:#fff5dc}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(115deg,#171f2c,#121824);display:flex;flex-direction:column;min-width:0}
+article.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(344px,1fr);align-items:center;border-color:#796348}
+.visual{min-width:0;background:#090c12;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.pic{width:100%;position:relative;display:block;aspect-ratio:16/9;cursor:zoom-in;overflow:hidden;background:#070a0f}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic:after{content:"⤢  放大";position:absolute;bottom:12px;right:12px;color:#f4e9d6;background:#0a0e17cc;font-size:12px;padding:4px 10px;border:1px solid #ffffff46;border-radius:4px}
+.views{justify-content:center;gap:6px;padding:9px;background:#101620;border-top:1px solid #2a303d}
+.views button{padding:5px 10px;font-size:13px}
+.copy{padding:clamp(19px,2vw,30px);display:flex;flex-direction:column;flex:1;gap:12px}
+.row,.meta,.footer,.bar{justify-content:space-between}
+.row{font-size:13px;color:var(--gold);letter-spacing:.045em;gap:6px}
+.row b{font:italic 20px var(--serif);margin-right:10px;border-right:1px solid #8d744f;padding-right:11px}
+.free{color:#a1d9c9}
+h2{font-size:clamp(25px,2.35vw,34px);line-height:1.25}
+h2 span{font:italic 18px/1.55 var(--serif);display:block;letter-spacing:.015em;color:var(--muted)}
+.copy p{color:#d6dce6}
+.copy .watch{font-size:14px;color:#acbacf;border-left:2px solid #7c6948;padding-left:12px}
+.facts{font-size:13px;color:#b1bfd5;margin-top:auto;padding-top:5px}
+.meta{padding-top:12px;border-top:1px solid #343d4e;gap:6px 12px}
+.meta a{font-size:14px;font-weight:600;text-decoration:none}
+.footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+dialog{padding:0;border:1px solid #6e5a3a;border-radius:9px;color:var(--ink);background:#0f141f;max-width:97vw;width:min(1600px,96vw);max-height:96dvh;overflow:auto}
+dialog::backdrop{background:#030508ed}
+dialog img{width:100%;max-height:74dvh;display:block;object-fit:contain;background:#030508}
+.bar{padding:10px 16px}
+.bar button,.bar a{padding:7px 10px;color:var(--gold)}
+.bar button{border:1px solid #495263;border-radius:4px}
+.bar h2{font-size:20px}
+.bar .group{display:flex;gap:9px}
+[hidden]{display:none!important}
+@media(max-width:960px){article.lead{display:flex}.lead .visual{width:100%}.lead .copy{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}.lead .copy>*:not(p){grid-column:1/-1}.intro{align-items:start;flex-direction:column}#gallery{gap:14px}}
+@media(max-width:740px){main{width:93%;padding-top:15px}.mast{gap:8px}.brand{font-size:13px;letter-spacing:.11em;gap:8px}.mast small{font-size:12px}.intro{margin:22px 0 15px}.intro p{font-size:14px}#gallery{grid-template-columns:1fr}.lead .copy{display:flex}.copy{gap:10px;padding:17px}.views{gap:2px;padding:7px 2px}.views button{font-size:12px;padding:6px 7px}.bar{gap:6px;padding:9px}.bar h2{font-size:16px}.bar button,.bar a{font-size:13px}.pic:after{bottom:6px;right:6px}.filter{width:100%}.filter button{flex:1;padding:6px 3px}.row{font-size:12px}.meta{gap:9px}h2 span{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast"><div class="brand"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="28" cy="28" r="22"/><circle cx="28" cy="28" r="15"/><ellipse cx="28" cy="28" rx="24" ry="9" transform="rotate(-32 28 28)"/><path d="M28 1 31 25 50 28 31 31 28 55 25 31 6 28 25 25Z" fill="#e9c88a" stroke="none"/><circle cx="28" cy="28" r="3" fill="#355d89"/></svg>ARCHMAGE GIDEON</div><small>装备美术研究　/　01</small></header>
+<section class="intro"><div><h1>法杖图鉴</h1><p>先看杖头的轮廓，再看转身时的厚度。点图可放大查看作者原图。</p></div>
+<nav class="filter" aria-label="筛选来源"><button data-filter="all" aria-pressed="true">全部 5</button><button data-filter="paid" aria-pressed="false">付费 3</button><button data-filter="free" aria-pressed="false">免费 2</button></nav></section>
+<div id="gallery" aria-live="polite"></div>
+<footer class="footer"><span>图片由原作者平台在线提供，需连接网络。全部为作者预览，尚未在游戏内试装。</span><span>Fab 价格和许可以商品页为准。免费款使用时需按 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名。</span></footer>
+</main>
+<dialog id="viewer" aria-labelledby="heading">
+<div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭大图">关闭 ×</button></div>
+<img id="large" alt="">
+<div class="bar"><div class="group"><button id="prev">← 上一张</button><button id="next">下一张 →</button></div><a id="source" target="_blank" rel="noopener">作者原页 ↗</a></div>
+</dialog>
+<script>
+const designs = [
+  {
+    "key": "A",
+    "title": "王庭星仪",
+    "name": "Royal Heart Staff",
+    "by": "Naked Singularity Studio - Fantasy",
+    "price": 11.99,
+    "link": "https://www.fab.com/listings/bd758e46-75cf-4f99-b8a9-bc41c907836a",
+    "tag": "首选 · 古金与深蓝",
+    "desc": "蓝色星核悬在镂空金环中。正面像一枚仪式印章，转到斜侧才看清内外环的层次。它和教堂的金色拱券很搭，法术熄灭后也还有轮廓。",
+    "check": "正侧面较薄。试装时，先看法师起手和收招时能否看见蓝色星核。",
+    "detail": "两套材质 · 4K 贴图 · 骨骼与静态网格",
+    "pics": [
+      [
+        "金蓝全貌",
+        "https://media.fab.com/image_previews/gallery_images/9d584e68-6a40-4f4f-8f7d-b181b167df00/981182ba-7a7c-4e52-a40d-fbe8e3ec4d75.png"
+      ],
+      [
+        "星环特写",
+        "https://media.fab.com/image_previews/gallery_images/ec23b388-2076-4a9d-a203-ada1eadabe1b/b5db8c6e-fc3f-41e8-b19d-b8128285511d.jpg"
+      ],
+      [
+        "双色对照",
+        "https://media.fab.com/image_previews/gallery_images/f5729e8e-767b-48db-be60-49fe38fe0c52/a3b9d48e-c0b5-4311-99da-353396344717.jpg"
+      ],
+      [
+        "银红全貌",
+        "https://media.fab.com/image_previews/gallery_images/d9304701-42e4-4aba-91d4-de8a01b02e1e/63045f4b-e534-4518-8acf-c2f93db43f13.png"
+      ]
+    ]
+  },
+  {
+    "key": "B",
+    "title": "霜脉龙翼",
+    "name": "Dragon Staff",
+    "by": "Naked Singularity Studio - Fantasy",
+    "price": 11.99,
+    "link": "https://www.fab.com/listings/2a36d5d6-266a-4b03-b21c-71eaaf5fb496",
+    "tag": "写实 · 冰火双相",
+    "desc": "张开的龙翼形成尖锐的 V 形。翼膜里细细的蓝光能把黑铁轮廓从暗处勾出来，切到赤红材质则像炭火从鳞片间透出。",
+    "check": "面向暗墙时，先看双翼外缘会不会与背景融在一起。",
+    "detail": "两套材质 · 4K 贴图 · 骨骼与静态网格",
+    "pics": [
+      [
+        "霜蓝全貌",
+        "https://media.fab.com/image_previews/gallery_images/bb39ec10-b406-4a77-acaa-e44d9f0abca2/373ec787-1dfd-40e3-ab5f-e88b05904915.png"
+      ],
+      [
+        "龙鳞特写",
+        "https://media.fab.com/image_previews/gallery_images/049e7364-8c26-4d98-812e-4b5494151dbb/8f5aaa5d-7a87-420c-9691-e865ab88326c.jpg"
+      ],
+      [
+        "熔火全貌",
+        "https://media.fab.com/image_previews/gallery_images/b5e8939c-6516-47fa-bb8d-5994b2dc9057/cf7f2ab7-27ce-450e-893c-86de27395f77.png"
+      ],
+      [
+        "逆光细节",
+        "https://media.fab.com/image_previews/gallery_images/006b342a-8c7a-4215-a1b9-1640f007b15a/2329c97a-74b2-4965-bf05-f27f309e50f9.jpg"
+      ]
+    ]
+  },
+  {
+    "key": "C",
+    "title": "星渊之眼",
+    "name": "Staff Cosmovis",
+    "by": "Wrotzal - [Stylized Fantasy]",
+    "price": 7.99,
+    "link": "https://www.fab.com/listings/56cb0dd6-92b7-4d6b-870a-861a6ee6ee0c",
+    "tag": "华丽 · 深空星芒",
+    "desc": "尖角围绕星核向外展开，蓝紫色从杖头一直延伸到尾端。三款付费候选里，这一款在远景最容易一眼认出。",
+    "check": "颜色偏亮。要留意施法时星核和法术光效会不会叠成一片。",
+    "detail": "7,248 个三角面 · 4K 贴图 · 含自发光贴图",
+    "pics": [
+      [
+        "作者全貌",
+        "https://media.fab.com/image_previews/gallery_images/5cf650f5-6c4e-45f4-b0da-e52213c07146/f836e844-1ada-4ad0-a2b2-e9e9436f584c.jpg"
+      ]
+    ]
+  },
+  {
+    "key": "D",
+    "title": "浮冰王冠",
+    "name": "Stylized Magical Ice Staff",
+    "by": "Nexus Assets",
+    "uid": "d98a534be7ef4b1e8de76182e355ce0b",
+    "link": "https://sketchfab.com/3d-models/stylized-magical-ice-staff-game-ready-d98a534be7ef4b1e8de76182e355ce0b",
+    "tag": "免费首选 · 冰蓝",
+    "desc": "中央尖晶和周围浮冰形成一顶立体的冠。浅青色环线把晶体串在一起，俯视时也能分清杖头和握柄。",
+    "check": "杖身相对短，试装时要先核对握点与整杖比例。",
+    "detail": "19,898 个三角面 · 手绘材质",
+    "pics": [
+      [
+        "作者全貌",
+        "https://media.sketchfab.com/models/d98a534be7ef4b1e8de76182e355ce0b/thumbnails/c8a2e41c89ed4e9e95a2c095fea16bab/fb7669188a1e43358f22d889b83bec99.jpeg"
+      ]
+    ]
+  },
+  {
+    "key": "E",
+    "title": "月辉与绯羽",
+    "name": "Moonlight Warstaff · Weaponcraft",
+    "by": "Joan Tieu",
+    "uid": "559f3f12440f45738c8524958e199605",
+    "link": "https://sketchfab.com/3d-models/moonlight-warstaff-weaponcraft-559f3f12440f45738c8524958e199605",
+    "tag": "手绘 · 银月与红羽",
+    "desc": "留空的弯月包住一点冷蓝，底下坠着几片红羽。弧形开口与暖色细节让它更像古老的礼器，适合偏神秘的法师。",
+    "check": "作者说明部分效果由 Photoshop 制作，预览里的光雾不能当成现成游戏特效。",
+    "detail": "3,234 个三角面 · 手绘材质",
+    "pics": [
+      [
+        "杖头特写",
+        "https://media.sketchfab.com/models/559f3f12440f45738c8524958e199605/thumbnails/1dc05a5c48fd4ec9b308b0627e7927ef/4b327d2b1f0a4c758ce12b4c027f3398.jpeg"
+      ]
+    ]
+  }
+];
+const gallery=document.querySelector('#gallery'),viewer=document.querySelector('#viewer');
+let selected, sequence=[], cursor=0;
+const pos=Object.fromEntries(designs.map(x=>[x.key,0]));
+function zoom(model,n){
+  cursor=sequence.findIndex(([d,i])=>d===model && i===n);
+  show();
+  if(!viewer.open)viewer.showModal();
+}
+function show(){
+  const [d,n]=sequence[cursor];
+  document.querySelector('#heading').textContent=d.key+'　'+d.title+' · '+d.pics[n][0];
+  document.querySelector('#large').src=d.pics[n][1];
+  document.querySelector('#large').alt=d.name+' — '+d.by;
+  document.querySelector('#source').href=d.link;
+}
+function step(dir){cursor=(cursor+dir+sequence.length)%sequence.length;show()}
+document.querySelector('#close').onclick=()=>viewer.close();
+document.querySelector('#next').onclick=()=>step(1);
+document.querySelector('#prev').onclick=()=>step(-1);
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+function draw(mode){
+  selected=designs.filter(d=>mode==='all'||(mode==='paid')===Boolean(d.price));
+  sequence=selected.flatMap(d=>d.pics.map((p,i)=>[d,i]));
+  gallery.replaceChildren();
+  selected.forEach((d,n)=>{
+    const card=document.createElement('article');
+    if(n===0 && selected.length%2)card.className='lead';
+    const source=d.price?'Fab':'Sketchfab';
+    const fee=d.price?'付费 · US$'+d.price+' 起':'免费 · CC BY 4.0';
+    card.id=d.key;
+    card.innerHTML='<div class="visual"><button class="pic" aria-label="放大查看'+d.title+'"><img alt="'+d.name+'"></button><div class="views"></div></div>'+
+      '<div class="copy"><div class="row"><span><b>'+d.key+'</b>'+d.tag+'</span><span class="'+(d.price?'':'free')+'">'+fee+'</span></div>'+
+      '<h2>'+d.title+'<span lang="en">'+d.name+'</span></h2><p>'+d.desc+'</p><p class="watch">'+d.check+'</p><div class="facts">'+d.detail+'</div>'+
+      '<div class="meta"><span>'+d.by+'</span><a href="'+d.link+'" target="_blank" rel="noopener">在 '+source+' 查看 ↗</a></div></div>';
+    const nav=card.querySelector('.views'),img=card.querySelector('img');
+    nav.hidden=d.pics.length<2;
+    img.onerror=()=>{img.alt='图片暂时无法载入，可通过下方链接访问 '+source+' 作者原页'};
+    const pick=i=>{
+      pos[d.key]=i;
+      img.src=d.pics[i][1];
+      img.alt=d.title+' · '+d.pics[i][0]+'，作者 '+d.by;
+      Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+    };
+    d.pics.forEach(([title,url],i)=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>pick(i);nav.append(b)});
+    card.querySelector('.pic').onclick=()=>zoom(d,pos[d.key]);
+    pick(pos[d.key]);
+    gallery.append(card);
+  });
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-filter]').forEach(other=>other.setAttribute('aria-pressed',b===other));
+  draw(b.dataset.filter)
+});
+draw('all');
+</script>
+</body>
+</html>

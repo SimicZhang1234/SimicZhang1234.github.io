@@ -36,11 +36,11 @@ footer{margin-top:21px;line-height:1.9}footer a{float:right}
 <main id="top">
 <header class="head"><div><div class="eyebrow" lang="en">GIDEON DUALITY　 /　 CHAMPION</div><h1>圣骑士技能手册</h1></div><nav><a href="#keys">操作指南</a><a href="#list">技能一览</a></nav></header>
 <section id="skills" aria-label="游戏默认技能栏">
-<div class="barhead"><b>技能 1–0、F　 · 　药水 Q</b><span>选择图标或按默认键查看<span class="wide">　·　右下角为圣能消耗</span></span></div>
+<div class="barhead"><b>技能 1–0　 · 　药水 Q</b><span>选择图标或按默认键查看<span class="wide">　·　右下角为圣能消耗</span></span></div>
 <div class="rack">
 <div class="orb life"><div><b>400</b><small>生命</small></div></div>
-<button class="potion" data-s="11" aria-label="Q 生命药水"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M37 21h22v8H37zM41 29v10a20 20 0 1 0 14 0V29M28 55q9-5 20 0t20 0M48 58v13m-6-7h12"/></svg><span class="key">Q</span></button>
-<div class="bar"><div class="row" aria-label="11 个技能"></div></div>
+<button class="potion" data-s="10" aria-label="Q 生命药水"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M37 21h22v8H37zM41 29v10a20 20 0 1 0 14 0V29M28 55q9-5 20 0t20 0M48 58v13m-6-7h12"/></svg><span class="key">Q</span></button>
+<div class="bar"><div class="row" aria-label="10 个技能"></div></div>
 <div class="orb faith"><div><b>100</b><small>圣能</small></div></div>
 </div>
 </section>
@@ -52,12 +52,12 @@ footer{margin-top:21px;line-height:1.9}footer a{float:right}
 <div class="tip"><b>绕后与突进</b>想击杀特定敌人，用 Tab 选中后按 3 绕到它背后。想穿过一整列敌人，调整朝向后按 4，突进方向由角色当前朝向决定。</div>
 <div class="tip"><b>选地施法</b>按 7 发射爆珠或按 9 选择跃击落点，金色角标标出当前技能。移动光圈后左键确认，右键或 Esc 取消。</div>
 <div class="tip"><b>拾取补给</b>靠近到 2.8 米内可自动吸取。红球恢复 40 生命，金球恢复 33 圣能。相应数值已满时，球留在地上，掉落 40 秒后消失。</div>
-<details class="tip" style="grid-column:1/-1"><summary style="color:var(--gold);cursor:pointer">哪些招式能触发斩首？</summary>只有平砍中的两种横挥，以及闪步斩绕后落位的剑击有机会触发。最后一击要由实体剑直接命中并致死。先平砍，再由爆珠、奉献或其他法术收尾，不会触发。盾击和剑气也不会触发。</details>
+<details class="tip" style="grid-column:1/-1"><summary style="color:var(--gold);cursor:pointer">哪些招式能触发斩首？</summary>只有平砍中的两种横挥，以及闪步斩绕后落位的剑击有机会触发。最后一击要由实体剑直接命中并致死。先平砍，再由爆珠、奉献或其他法术收尾，不会触发。盾击也不会触发。</details>
 <details class="tip" style="grid-column:1/-1"><summary style="color:var(--gold);cursor:pointer">哥布林什么时候掉落补给？</summary>通常每击败 3 名敌人掉落红球，生命低于 40% 时每次击杀都掉落。金球通常每击败 7 名敌人掉落一次，圣能低于 25% 时改为每 4 名掉落一次。</details>
 </section>
-<section id="list" aria-labelledby="all"><div class="tr"><h2 id="all">11 招一览</h2><small>点任意一行查看详情 <a href="#skills">回到技能栏 ↑</a></small></div>
+<section id="list" aria-labelledby="all"><div class="tr"><h2 id="all">10 招一览</h2><small>点任意一行查看详情 <a href="#skills">回到技能栏 ↑</a></small></div>
 <table><thead><tr><th>默认键</th><th>技能</th><th>定位</th><th>距离</th><th>冷却</th><th>消耗</th><th>伤害</th></tr></thead><tbody></tbody></table></section>
-<footer><a href="#top">返回顶部 ↑</a>距离为技能表的施放距离，实际命中还取决于动作接触、目标移动和洞壁遮挡。范围数字表示作用半径或形状。伤害为未受剩余生命限制的理论值。<br>本页采用默认按键，游戏内改键以当前技能栏为准。数字小键盘 1–0 也能施放对应技能，小数点键对应 F。按 Esc 打开菜单，进入 Key Bindings 修改技能键。</footer>
+<footer><a href="#top">返回顶部 ↑</a>距离为技能表的施放距离，实际命中还取决于动作接触、目标移动和洞壁遮挡。范围数字表示作用半径或形状。伤害为未受剩余生命限制的理论值。<br>本页采用默认按键，游戏内改键以当前技能栏为准。数字小键盘 1–0 也能施放对应技能。按 Esc 打开菜单，进入 Key Bindings 修改技能键。</footer>
 </main>
 <script>
 'use strict';
@@ -71,7 +71,6 @@ const base=[
   ["Radiant Orb",15,4.5,21,110,1.24],
   ["Pillar of Radiance",15.2,5,22,118,1.1],
   ["Heaven's Fall",14.5,6,26,135,1.25],
-  ["Blade Beam",9.3,2.7,12,70,0.91],
   ["Divine Judgement",12.2,10,40,178,1.48],
   ["Health Potion",0,30,0,0,0]
 ];
@@ -85,13 +84,12 @@ const info=[
 ['圣光爆珠','选地爆发','爆炸半径 2.85 米','按 7 后把光圈放在敌群将要经过的地面，左键确认。右键或 Esc 取消。','凝聚约 0.72 秒，光球再飞行约 0.32 秒。面对迎面跑来的敌人，可把落点放在它们前方。'],
 ['圣光天柱','定点范围','天柱半径 2.75 米','选定敌人或指向可见空地，按 8 直接召唤天柱。','约 0.77 秒后，天柱落在印记中心。适合打击聚在狭窄路口的敌人。'],
 ['天堂一击','选地跃击','落地半径 3.9 米','按 9 选择最远 14.5 米的落点，左键确认起跳。展翼跃入敌阵，对落点周围造成伤害。右键或 Esc 取消。','选择能站稳、途中没有障碍的位置。想留在原地远攻时可改用 7 号爆珠。'],
-['剑气','直线穿透','宽 1.96 米的直线','向前发出一道剑气，沿途的不同敌人各受一次伤害。适合守住狭长的通道。','剑气以每秒 17.1 米向前推进，遇到洞壁会被挡住。角色留在原地。'],
-['神圣裁决','大范围终结','爆发半径 4.12 米','等敌人向同一处聚拢后，按 F 对整片区域发动一次高伤害攻击。','展翼后，六道光枪和中央天柱接连出现，约 0.93 秒后统一结算伤害。'],
+['神圣裁决','大范围终结','爆发半径 4.12 米','等敌人向同一处聚拢后，按 0 对整片区域发动一次高伤害攻击。','展翼后，六道光枪和中央天柱接连出现，约 0.93 秒后统一结算伤害。'],
 ['生命药水','即时治疗','自身','瞬间恢复最大生命值的 60%，即最多 240 点。满血时不能使用。','按 Q 或点击左侧药瓶。使用后独立冷却 30 秒，不消耗圣能。']
 ];
-const keys=['1','2','3','4','5','6','7','8','9','0','F','Q'];
-const artwork=[0,1,14,15,11,9,12,13,16,6,18,19];
-const inks=['#ffb642','#ff7545','#64f5ed','#ab93ff','#73caff','#ff883d','#ffc148','#ff883c','#ff8b54','#ffbf54','#ffca58','#ff9184'];
+const keys=['1','2','3','4','5','6','7','8','9','0','Q'];
+const artwork=[0,1,14,15,11,9,12,13,16,18,19];
+const inks=['#ffb642','#ff7545','#64f5ed','#ab93ff','#73caff','#ff883d','#ffc148','#ff883c','#ff8b54','#ffca58','#ff9184'];
 const potion=keys.length-1;
 const $=s=>document.querySelector(s);
 const shield='M48 20L71 30 67 58 48 76 29 58 25 30Z M48 32V62 M36 43H60';
@@ -150,7 +148,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
- let k=e.code.replace(/^(Digit|Key|Numpad)/,'');if(k==='Decimal')k='F';
+ let k=e.code.replace(/^(Digit|Key|Numpad)/,'');
  const i=keys.indexOf(k);
  if(i<0)return;
  e.preventDefault();select(i);
