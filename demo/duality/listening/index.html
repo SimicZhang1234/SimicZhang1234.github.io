@@ -55,13 +55,19 @@ audio{width:100%;margin:20px 0 0}
 .error{color:#f8ba91;margin:12px 0 0;font-size:13px}
 .error:empty{display:none}
 @media(max-width:720px){main{width:min(92%,500px)}.tracklist{grid-template-columns:1fr}.lead{gap:8px;margin:26px 0 16px}.master input{width:min(50vw,230px)}.details{padding:21px}header{gap:6px}footer{gap:7px}h2{font-size:31px}}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,22px);margin:0 0 18px}
+.quick button{padding:14px 4px;font-weight:600;font-size:clamp(14px,2vw,18px);border:1px solid #e4cc9c;background:linear-gradient(160deg,#f6dfae,#ceac70);color:#211909}
+.quick button[aria-pressed=true]{background:#233342;color:#f4dfb6}
+.quick button:hover{filter:brightness(1.08)}
+article:has(.play[aria-pressed=true]){border-color:#c6a86e}
 </style>
 </head>
 <body>
 <main>
 <header><div class="brand" lang="en">Heroes and Monsters <small>v8.0</small></div><a href="https://simiczhang1234.github.io/demo/duality/">返回游戏演示 ↗</a></header>
-<div class="lead"><div><h1>配乐试听</h1><p>单独听两个起始关卡的原曲。切换曲目时，上一首会自动停止。</p></div>
-<label class="master custom">试听音量 <input id="level" aria-label="试听音量" type="range" min="0" max="100" value="70"><output for="level">70%</output></label></div>
+<div class="lead"><div><h1>背景音乐试听</h1><p>选择关卡，直接试听原曲。再次点击可暂停。</p></div>
+<label class="master custom">试听音量 <input id="level" aria-label="试听音量" type="range" min="0" max="100" value="90"><output for="level">90%</output></label></div>
+<div class="quick custom"><button type="button">▶ 圣殿开场</button><button type="button">▶ 哥布林巢穴</button></div>
 <div class="tracklist">
 <article>
 <figure>
@@ -138,6 +144,8 @@ cards.forEach((card,i)=>{
   const play=card.querySelector('button'), bar=card.querySelector('.progress input');
   const [time,end]=card.querySelectorAll('.clock span');
   const error=card.querySelector('.error');
+  const shortcut=document.querySelectorAll('.quick button')[i];
+  shortcut.addEventListener('click',()=>play.click());
   function sync(){
     if(Number.isFinite(track.duration)&&track.duration>0){
       bar.max=track.duration;
@@ -146,6 +154,8 @@ cards.forEach((card,i)=>{
     bar.value=track.currentTime;
     time.textContent=track.ended?end.textContent:stamp(track.currentTime);
     bar.setAttribute('aria-valuetext',time.textContent+' / '+end.textContent);
+    shortcut.textContent=(track.paused?'▶ ':'Ⅱ ')+name;
+    shortcut.setAttribute('aria-pressed',String(!track.paused));
     play.setAttribute('aria-pressed',String(!track.paused));
     play.setAttribute('aria-label',(track.paused?'播放':'暂停')+name);
   }
