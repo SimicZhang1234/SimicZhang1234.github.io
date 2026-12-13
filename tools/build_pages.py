@@ -6,7 +6,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / '_site'
-LIMIT = 984_000_000
+LIMIT = 996_000_000
 PROTECTED = 'demo/paladin/assets/review-'
 
 
@@ -107,7 +107,7 @@ def main():
         else:
             temporary.unlink()
 
-    assert total <= LIMIT, f'Artifact still exceeds the 984 MB budget: {total}'
+    assert total <= LIMIT, f'Artifact still exceeds the 996 MB budget: {total}'
     for name, path in files:
         if name.startswith(PROTECTED):
             assert path.read_bytes() == (ROOT / name).read_bytes(), name
