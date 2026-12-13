@@ -1,0 +1,38 @@
+Heroes and Monsters | Paladin opening level
+
+Cave music
+Fantasy Choir 2, from Fantasy Choir (3 orchestral pieces), by César da Rocha. CC0.
+https://opengameart.org/content/fantasy-choir-3-orchestral-pieces
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Goblin voices
+Goblin Cackle, Goblin Death, Goblin Scream and Goblin Breathing by spookymodem. CC BY 3.0. The game adapts the recordings with pitch changes, filtering, level adjustments and short echoes.
+https://opengameart.org/content/goblin-cackle
+https://opengameart.org/content/goblin-death
+https://opengameart.org/content/goblin-scream
+https://opengameart.org/content/goblin-breathing
+https://creativecommons.org/licenses/by/3.0/
+
+Goblins Sound Pack by artisticdude. CC0. Edited for the goblin voice bank.
+https://opengameart.org/content/goblins-sound-pack
+
+Recovery motion
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. The two rises use Carnegie Mellon University Graphics Lab captures 140_01 and 140_08, converted to BVH by Bruce Hahn, retargeted and adjusted for the goblin rigs.
+https://mocap.cs.cmu.edu/search.php?subjectnumber=140
+https://github.com/Shriinivas/cmubvh
+
+Victory fanfare
+Victory Fanfare Short by cynicmusic. CC0. A short excerpt plays as Stonejaw falls.
+
+Paladin's final judgment sword
+The Unparalleled Holy Sword by Bl4ckGh0st. CC BY 4.0. The model and its appearance were adapted for the Paladin's ability.
+https://sketchfab.com/3d-models/the-unparalleled-holy-sword-192120774a404d76a5b945aad268d847
+https://creativecommons.org/licenses/by/4.0/
+
+Camp motion
+Eating and carrying use Carnegie Mellon University Graphics Lab captures 79_12 and 111_36, retargeted for the goblin. NSF EIA-0196217.
+https://mocap.cs.cmu.edu/
+
+Lantern keepers
+Elf character by Grab3D. CC0. Adapted for the three keepers. The source package identifies the base mesh and textures as AI-assisted.
+https://creativecommons.org/publicdomain/zero/1.0/
