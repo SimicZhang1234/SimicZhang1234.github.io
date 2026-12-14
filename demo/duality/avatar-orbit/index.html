@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e1c">
+  <meta name="description" content="Heroes and Monsters 圣骑士化身实机展示：面部正面、左右侧面，以及背面和全身环绕。">
+  <title>圣骑士化身 · 全方位展示 | Heroes and Monsters</title>
+  <link rel="icon" href="../../../img/icon.png">
+  <style>
+    :root { color-scheme: dark; --night: #0b0e1c; --marble: #eee7d7; --dim: #b9b2a3; --gold: #dfbe79; --line: #735c38; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--night) radial-gradient(ellipse 100% 65% at 50% 0, #1d2944, transparent) no-repeat; color: var(--marble); font: 400 16px/1.7 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    main { width: min(1080px, 100%); margin: auto; padding: 28px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); }
+    header, footer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; color: var(--dim); font-size: 14px; }
+    header { margin-bottom: 32px; }
+    a { color: var(--gold); text-underline-offset: .22em; text-decoration-color: #735c38; }
+    a:hover { text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid #a6e0ff; outline-offset: 5px; }
+    .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 12px; letter-spacing: .18em; }
+    h1 { margin: 0 0 12px; font: 600 clamp(25px, 5vw, 40px)/1.35 "Noto Serif SC", "Songti SC", "STZhongsong", "SimSun", serif; letter-spacing: .05em; }
+    .intro { max-width: 42em; margin: 0 0 24px; color: #d6cebf; }
+    figure { margin: 0; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 22px 55px #0005; }
+    figcaption { margin-top: 12px; color: var(--dim); font-size: 14px; }
+    .chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 22px 0 0; padding: 0; list-style: none; color: #d6cebf; font-size: 14px; }
+    .chapters li { display: flex; gap: 12px; }
+    .chapters time { flex: 0 0 3.2em; color: var(--gold); font-variant-numeric: tabular-nums; }
+    footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid #dfbe7933; }
+    @media (max-width: 520px) { main { padding-top: 20px; } header { margin-bottom: 24px; } .intro { font-size: 15px; } .chapters { grid-template-columns: 1fr; } footer { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="../../">← 演示目录</a><span>UE 5.8 实机 · 1080p</span></header>
+    <p class="eyebrow">HEROES AND MONSTERS</p>
+    <h1>圣骑士化身 · 全方位展示</h1>
+    <p class="intro">29 秒实机演示，从常态变身到面部近景，再以全身环绕展示化身的正面、左右侧面与背面。</p>
+    <figure>
+      <video aria-label="圣骑士化身的面部与全身环绕实机演示" controls playsinline preload="metadata" width="1920" height="1080" poster="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@098938eedb10972206ea58067059180b7f4d739c/avatar-orbit.jpg">
+        <source src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@098938eedb10972206ea58067059180b7f4d739c/avatar-orbit.mp4" type="video/mp4">
+        <source src="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/098938eedb10972206ea58067059180b7f4d739c/avatar-orbit.mp4" type="video/mp4">
+        当前浏览器无法播放视频，请使用下方下载链接观看。
+      </video>
+      <figcaption>面部与发型细节 · 正面与侧面轮廓 · 背面及全身 360° 环绕</figcaption>
+    </figure>
+    <ol class="chapters" aria-label="视频章节">
+      <li><time datetime="PT0S">00:00</time><span>常态正面</span></li>
+      <li><time datetime="PT3S">00:03</time><span>化身变身</span></li>
+      <li><time datetime="PT5S">00:05</time><span>面部正面 → 右侧脸</span></li>
+      <li><time datetime="PT8S">00:08</time><span>右侧脸 → 左侧脸</span></li>
+      <li><time datetime="PT12S">00:12</time><span>镜头拉远</span></li>
+      <li><time datetime="PT15S">00:15</time><span>全身 360° 环绕</span></li>
+      <li><time datetime="PT26S">00:26</time><span>挥剑动作</span></li>
+      <li><time datetime="PT27S">00:27</time><span>回到游戏镜头</span></li>
+    </ol>
+    <footer><a href="../">返回 Heroes and Monsters</a><a href="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/098938eedb10972206ea58067059180b7f4d739c/avatar-orbit.mp4" download>下载 1080p 视频</a></footer>
+  </main>
+</body>
+</html>
