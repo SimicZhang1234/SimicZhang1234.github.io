@@ -1,0 +1,11 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:2
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MAP:URI="low-init.mp4"
+#EXTINF:2.000000,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/367d2a99dd6b01c258efc95f12ae3cd562915341/stream/final-verdict/low/part-000.m4s
+#EXTINF:1.833333,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/367d2a99dd6b01c258efc95f12ae3cd562915341/stream/final-verdict/low/part-001.m4s
+#EXT-X-ENDLIST
