@@ -1,0 +1,11 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:2
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MAP:URI="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cbbb423b2b1b333d3b928d2fd4befe3d741050b3/stream/final-verdict/low/init.mp4"
+#EXTINF:2.000000,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cbbb423b2b1b333d3b928d2fd4befe3d741050b3/stream/final-verdict/low/part-000.m4s
+#EXTINF:0.866667,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cbbb423b2b1b333d3b928d2fd4befe3d741050b3/stream/final-verdict/low/part-001.m4s
+#EXT-X-ENDLIST
