@@ -37,10 +37,11 @@ function choose(id,play){
  if(hls){hls.destroy();hls=null;}
  byId('quality').hidden=true;
  v.pause();source=row.src;v.removeAttribute('src');v.load();
- if(!row.src.endsWith('.m3u8')||v.canPlayType('application/vnd.apple.mpegurl')){
+ const adaptive=window.Hls&&Hls.isSupported();
+ if(!row.src.endsWith('.m3u8')||(!adaptive&&v.canPlayType('application/vnd.apple.mpegurl'))){
   v.src=row.src;v.load();if(play)desiredPlay();return;
  }
- if(!window.Hls||!Hls.isSupported()){v.src=row.master;v.load();if(play)desiredPlay();return;}
+ if(!adaptive){v.src=row.master;v.load();if(play)desiredPlay();return;}
  const level=Number(byId('level').value);
  const firstLevel=level<0&&innerWidth>=900&&!navigator.connection?.saveData?1:level;
  hls=new Hls({capLevelToPlayerSize:false,startLevel:firstLevel,startPosition:row.start||0,abrEwmaDefaultEstimate:6500000,maxBufferLength:14});
