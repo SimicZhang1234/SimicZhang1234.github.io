@@ -48,7 +48,7 @@ def main():
         old_size = path.stat().st_size
         temporary = path.with_name(path.name + '.optimized')
         with Image.open(path) as image:
-            image.convert('RGB').save(temporary, 'JPEG', quality=85, optimize=True)
+            image.convert('RGB').save(temporary, 'JPEG', quality=82, optimize=True)
         new_size = temporary.stat().st_size
         if new_size < old_size:
             temporary.replace(path)
