@@ -166,21 +166,47 @@ const rows=[{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234
 const $=selector=>document.querySelector(selector);
 const all=selector=>Array.from(document.querySelectorAll(selector));
 const movie=$('video');
-let current,alternate=false,timer;
+let current,alternate=false,timer,version=0,requested=false,started=false,tried=false;
 const ordinal=i=>String(i).padStart(2,'0');
-const clear=()=>{clearTimeout(timer);$('.help').hidden=true;};
-function offer(){
-  clear();
-  timer=setTimeout(()=>{if(movie.readyState<3){$('.help').hidden=false;}},4700);
+const clear=()=>{clearTimeout(timer);timer=undefined;$('.help').hidden=true;};
+function help(message){
+  clear();$('#status').textContent=message;$('.help').hidden=false;
+}
+function recover(){
+  if(!requested)return;
+  if(!alternate&&!tried&&!started&&movie.currentTime<0.1){
+    tried=alternate=true;
+    stream(true);
+    help('已自动切换至备用线路。');
+  }else help(movie.error?'本线路暂时无法播放。':'加载较慢？');
+}
+function watch(){
+  if(timer!==undefined||!requested)return;
+  const id=version;
+  timer=setTimeout(()=>{
+    if(id!==version)return;
+    timer=undefined;
+    if(!movie.paused&&(!started||movie.readyState<3))recover();
+  },5200);
+}
+function playMovie(){
+  const id=version;
+  requested=true;
+  movie.play().catch(e=>{
+    if(version!==id||!requested||e.name==='AbortError')return;
+    if(e.name==='NotAllowedError')help('请点播放继续。');
+    else recover();
+  });
+  watch();
 }
 function stream(play){
-  clear();
+  ++version;requested=started=false;clear();
   movie.pause();
   movie.style.aspectRatio=current.width+'/'+current.height;movie.poster=current.poster;
   movie.src=alternate?current.fallback:current.movie;
   movie.setAttribute('aria-label',current.title+' · '+(current.group==='live'?'实战':'同屏对照'));
   $('.alternate').textContent=alternate?'切回主线路':'切换备用线路';
-  if(play) movie.play().catch(()=>{});
+  if(play)playMovie();
 }
 function show(hash,play=false,returnToVideo=false){
   const row=rows.find(v=>'#'+v.slug===hash)||rows[0];
@@ -204,8 +230,8 @@ function show(hash,play=false,returnToVideo=false){
   $('#prev').href='#'+rows[(i+rows.length-1)%rows.length].slug;
   $('#next').href='#'+rows[(i+1)%rows.length].slug;
   document.title=row.title+' · '+(live?'圣骑士实战':'技能特效对照')+' · Heroes and Monsters';
-  if(switched){alternate=false;stream(play);}
-  else if(play){if(movie.ended)movie.currentTime=0;movie.play().catch(()=>{});}
+  if(switched){alternate=tried=false;stream(play);}
+  else if(play){if(movie.ended)movie.currentTime=0;playMovie();}
   const choice=$('.choice[aria-current=true]'), set=choice.parentElement;
   if(set.scrollHeight>set.clientHeight+2){
     const a=choice.getBoundingClientRect(),s=set.getBoundingClientRect();
@@ -221,11 +247,12 @@ all('.tab,.choice,.transport a').forEach(el=>el.addEventListener('click',e=>{
   if(location.hash!==el.hash) history.pushState({},'',el.hash);
   show(el.hash,!el.matches('.tab'),true);
 }));
-$('.alternate').addEventListener('click',()=>{alternate=!alternate;stream(true);});
-movie.addEventListener('error',()=>{if(!movie.error)return;clear();$('#status').textContent='本线路暂时无法播放。';$('.help').hidden=false;});
-movie.addEventListener('waiting',()=>{$('#status').textContent='加载较慢？';offer();});
-movie.addEventListener('playing',clear);
-movie.addEventListener('canplay',clear);
+$('.alternate').addEventListener('click',()=>{tried=true;alternate=!alternate;stream(true);});
+movie.addEventListener('play',()=>{if(!movie.paused){requested=true;watch();}});
+movie.addEventListener('waiting',watch);
+movie.addEventListener('error',()=>{if(movie.error)recover();});
+movie.addEventListener('playing',()=>{if(!movie.paused){started=true;clear();}});
+movie.addEventListener('pause',()=>{if(movie.paused&&!movie.error){requested=false;clear();}});
 window.addEventListener('hashchange',()=>show(location.hash));
 show(location.hash);
 </script>
