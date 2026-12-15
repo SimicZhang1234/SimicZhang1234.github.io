@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10130f">
+<title>盾击与双光环 · Heroes and Monsters</title>
+<link rel="icon" href="../../../img/icon.png">
+<link rel="stylesheet" href="../combat/review.css">
+<style>
+:root{--gold:#e0c48a;--ink:#f1ecde;--muted:#aeb4a8;--line:#373c33}
+body{background:radial-gradient(ellipse 80% 50% at 22% 0,#20241b 0,transparent 72%),#10130f;color:var(--ink)}
+main,nav{width:min(1410px,94%)}nav{border-color:#44483c}
+header{align-items:end;padding:clamp(24px,3.8vw,52px) 0 23px}
+h1,h2{font-family:"STIX Two Text","Songti SC",SimSun,serif}
+h1{font-size:clamp(30px,3.15vw,48px)}
+header p{font-size:14px;font-variant-numeric:tabular-nums}
+.eyebrow{font:600 12px/1.4 Georgia,"Microsoft YaHei",serif;letter-spacing:.17em;color:var(--gold);margin:0 0 .8em}
+.layout{grid-template-columns:minmax(0,1fr) clamp(286px,23vw,338px);gap:clamp(18px,2vw,32px)}
+figure{margin:0}
+figure[hidden]{display:none}
+video{height:auto;border-color:#555143;background:#0b0c09;box-shadow:0 12px 34px #0003;object-fit:contain}
+figcaption{padding:18px 0 3px}
+figcaption h2{font-size:25px;line-height:1.3;letter-spacing:.05em}
+figcaption p{font-size:16px;color:#cfcec3;margin:8px 0;max-width:46em;line-height:1.8}
+.line a{font-size:14px;white-space:nowrap}
+aside{max-height:none;overflow:visible}
+.choices{display:grid}
+.choice{display:grid;grid-template-columns:103px 1fr;gap:14px;align-items:center;padding:15px 8px 15px 12px;color:#e1e4da;border-top:1px solid var(--line);box-shadow:inset 2px 0 transparent;text-decoration:none}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.choice:hover{background:#ffffff08}
+.choice[aria-current=true]{background:linear-gradient(100deg,#c9a66721,transparent);box-shadow:inset 2px 0 var(--gold);color:#f5d899}
+.choice img{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:cover;border-radius:2px}
+.choice b,.choice small{display:block}
+.choice b{font-size:17px;font-weight:550}.choice small{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);margin-top:2px}
+.guide{margin-top:22px;padding-left:10px;color:#c5c7bc;font-size:14px;line-height:2.1}
+.guide p{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.8}
+kbd{display:inline-block;text-align:center;font:15px/1.4 Consolas,monospace;min-width:1.65em;border:1px solid #686c5c;border-bottom-width:2px;border-radius:4px;color:var(--ink);background:#20261e}
+footer{display:flex;flex-wrap:wrap;gap:9px 2em;width:100%;margin-top:20px;font-size:14px}
+@media(max-width:930px){
+.layout{grid-template-columns:1fr;gap:14px}
+.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice{grid-template-columns:1fr;gap:6px;padding:8px 0;border:none;align-items:start;box-shadow:inset 0 2px var(--line)}
+.choice:last-child{border:none}
+.choice[aria-current=true]{background:linear-gradient(#c9a66714,transparent);box-shadow:inset 0 2px var(--gold)}
+.choice b{font-size:15px}.choice small{font-size:12px}
+.guide{margin-top:14px;padding:10px 0 0;border-top:1px solid var(--line)}
+.guide p{margin-top:5px}
+}
+@media(max-width:600px){
+nav,main{width:92%}header{padding:23px 0 16px}
+header p{font-size:13px}.eyebrow{font-size:11px}
+figcaption{padding:15px 0 0}figcaption h2{font-size:21px}figcaption p{font-size:15px}
+.line a{font-size:13px}.choice small{font-size:11px}
+.choices{gap:8px}.choice b{font-size:14px}
+}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="../../">Heroes and Monsters</a><div><a href="../../">演示目录</a></div></nav>
+<main>
+<header><div><p class="eyebrow">圣骑士　/　PALADIN</p><h1>盾击与双光环</h1></div>
+<p>洞穴实战　·　1080p　·　<time datetime="2026-12-15">2026-12-15</time></p></header>
+<div class="layout">
+<div id="films" aria-live="polite">
+<figure data-clip="shield-stun">
+<video controls playsinline preload="none" width="1920" height="1080" poster="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/shield-stun.jpg" aria-label="盾击眩晕游戏实录"><source src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/shield-stun.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/shield-stun.mp4" type="video/mp4"></video>
+<figcaption><div class="line"><h2>盾击眩晕</h2><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-auras-fdb12438b8e8/shield-stun.mp4">下载原画质 MP4</a></div><p>近身普攻会穿插盾击。命中哥布林战士或萨满时，有 45% 的概率使其眩晕 1.95 秒。首领免疫。</p></figcaption>
+</figure>
+<figure data-clip="zeal">
+<video controls playsinline preload="none" width="1920" height="1080" poster="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/zeal.jpg" aria-label="狂热光环游戏实录"><source src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/zeal.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/zeal.mp4" type="video/mp4"></video>
+<figcaption><div class="line"><h2>狂热光环</h2><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-auras-fdb12438b8e8/zeal.mp4">下载原画质 MP4</a></div><p>狂热使普攻速度提高 30%，移速提高 20%。实测跑速从 5.60 升到 6.72 米/秒，同一剑式从 0.567 秒缩短至 0.433 秒。</p></figcaption>
+</figure>
+<figure data-clip="aegis">
+<video controls playsinline preload="none" width="1920" height="1080" poster="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/aegis.jpg" aria-label="守护光环游戏实录"><source src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/aegis.mp4" type="video/mp4"><source src="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/aegis.mp4" type="video/mp4"></video>
+<figcaption><div class="line"><h2>守护光环</h2><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-auras-fdb12438b8e8/aegis.mp4">下载原画质 MP4</a></div><p>未开光环时，圣骑士承受了全部 22 点伤害。开启守护后，来袭方向浮现盾影，后两击的伤害分别从 19 降至 14.25、从 15 降至 11.25，均减伤 25%。</p></figcaption>
+</figure>
+</div>
+<aside aria-label="选择演示">
+<div class="choices">
+<a class="choice" href="#shield-stun"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/shield-stun.jpg" width="320" height="180" alt=""><span><b>盾击眩晕</b><small>近身普攻 · 6.2 秒</small></span></a>
+<a class="choice" href="#zeal"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/zeal.jpg" width="320" height="180" alt=""><span><b>狂热光环</b><small>攻速与移速 · 6.4 秒</small></span></a>
+<a class="choice" href="#aegis"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6105ec5bfd4eaa826063e5789bd2e4bf93e25a70/aegis.jpg" width="320" height="180" alt=""><span><b>守护光环</b><small>承伤对比 · 7.3 秒</small></span></a>
+</div>
+<div class="guide"><kbd>[</kbd> 狂热光环　　 <kbd>]</kbd> 守护光环
+<p>两种光环可互相切换，再按同一键关闭。</p></div>
+</aside>
+</div>
+<footer><a href="../../">返回全部演示</a><a href="../combat/">圣骑士战斗实录</a><a href="../avatar-regalia/">化身印记与礼甲</a></footer>
+</main>
+<script>
+const cards = [...document.querySelectorAll('.choice')];
+const films = [...document.querySelectorAll('figure')];
+function selectFilm(hash, play = false) {
+  const selected = cards.find(a => a.hash === hash) || cards[0];
+  const index = cards.indexOf(selected);
+  cards.forEach((a,i) => a.setAttribute('aria-current', String(i === index)));
+  films.forEach((film,i) => {
+    const video = film.querySelector('video');
+    if (i !== index) video.pause();
+    film.hidden = i !== index;
+    if (i === index && play) {
+      if (video.ended) video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  });
+  document.title = selected.querySelector('b').textContent + ' · 盾击与双光环 · Heroes and Monsters';
+}
+cards.forEach(a => a.addEventListener('click', e => {
+  if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.button !== 0) return;
+  e.preventDefault();
+  if (location.hash !== a.hash) history.pushState({}, '', a.hash);
+  selectFilm(a.hash, true);
+}));
+window.addEventListener('hashchange', () => selectFilm(location.hash));
+selectFilm(location.hash);
+</script>
+</body>
+</html>
