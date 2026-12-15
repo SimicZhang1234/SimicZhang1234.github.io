@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101412">
+<title>圣骑士实战与特效对照 · Heroes and Monsters</title>
+<link rel="icon" href="../../../img/icon.png">
+<style>
+:root{color-scheme:dark;--gold:#eaca8e;--ink:#f5f0e3;--muted:#b7bbb2;--line:#393f38;--aqua:#a7daca;--serif:"STIX Two Text",Georgia,"Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(ellipse 78% 60% at 24% 0%,#24291f 0%,transparent 83%),#101412;min-height:100vh}
+h1,h2,h3,p,figure{margin:0}
+main,.top{width:min(1450px,94%);margin:auto}
+a,button{color:inherit;font:inherit;text-underline-offset:.3em}a{text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+a:hover,button:hover{color:#ffde9b}button{cursor:pointer}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;padding:17px 0 15px;border-bottom:1px solid #484e41}
+.brand{font:700 clamp(17px,1.5vw,22px)/1.3 var(--serif)}
+.back,footer a,.download,.alternate{font-size:14px;color:var(--gold)}
+.back span{margin-left:.35em}
+.title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:clamp(20px,2.4vw,40px) 0 22px}
+.eyebrow{font:600 12px/1.3 var(--serif);letter-spacing:.19em;color:var(--gold);margin-bottom:10px}
+h1{font:500 clamp(28px,3.3vw,47px)/1.25 var(--serif);letter-spacing:.045em}
+.date{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;gap:clamp(20px,4vw,56px);border-bottom:1px solid var(--line);margin-bottom:21px}
+.tab{display:flex;align-items:baseline;gap:9px;font-size:17px;color:#bdc1b4;padding:4px 1px 12px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab span{font:13px Georgia,serif;color:#a9ad9e}
+.tab[aria-current=true],.tab[aria-current=true] span{color:var(--gold);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,24vw,356px);gap:clamp(16px,2.3vw,35px);align-items:start}
+.grid>*{min-width:0}
+.context,.playlist-heading{display:flex;align-items:center;min-height:26px;font-size:14px;color:var(--muted);margin-bottom:11px;gap:14px}
+.context strong{color:var(--aqua);font-weight:500;white-space:nowrap}.lab .context strong{color:var(--gold)}
+.context strong:before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);margin:0 .65em 2px 2px;background:currentColor}
+.context .keys{display:flex;align-items:center;gap:.35em;font-size:13px}
+kbd{display:inline-block;font:14px/1.45 Consolas,monospace;padding:0 .4em;border:1px solid #62695d;border-bottom-width:2px;border-radius:3px;background:#232920;color:#f7f0dc}
+kbd+kbd{margin-left:.5em}
+.context .pair{display:flex;gap:.65em;align-items:center}
+.pair i{font-style:normal;opacity:.5}
+.screen{position:relative;background:#090c0b;border:1px solid #65604f;border-radius:3px;overflow:hidden;box-shadow:0 8px 30px #0004}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background-color:#090c0b}
+.watch{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0 8px}
+h2{font:500 clamp(22px,2.1vw,29px)/1.25 var(--serif);letter-spacing:.055em}
+.download,.alternate{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:none;border:none;padding:0;text-decoration:underline;text-decoration-color:#87794f}
+#desc{color:#d0d4c9;max-width:48em;font-size:16px;line-height:1.8}
+.help{display:flex;align-items:center;flex-wrap:wrap;gap:5px 11px;margin-top:9px;font-size:13px;color:var(--muted)}
+.help .alternate{font-size:13px}
+.playlist-heading{justify-content:space-between;font-variant-numeric:tabular-nums}
+.playlist-heading h3{font-size:15px;font-weight:500;color:#e1dfd3}
+.set{max-height:min(63vh,calc((94vw - 392px)*.56 + 95px));min-height:240px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#787459 #232820}
+.choice{display:grid;grid-template-columns:104px minmax(0,1fr) 21px;gap:14px;align-items:center;color:#e6e9e1;padding:13px 11px 13px 12px;border-top:1px solid var(--line);box-shadow:inset 2px 0 transparent}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.choice:hover{background:#ffffff08}
+.choice[aria-current=true]{background:linear-gradient(90deg,#c9a96c23,transparent);box-shadow:inset 2px 0 var(--gold);color:#ffdc96}
+.thumb{display:block;position:relative;overflow:hidden;border-radius:2px;background:#171914}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.thumb span{position:absolute;right:3px;bottom:3px;padding:1px 4px;color:#f1f0e3;background:#090b0cce;font-size:11px;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:2px}
+.txt b,.txt small{display:block}.txt b{font-size:17px;font-weight:550}.txt small{margin-top:2px;font-size:13px;color:var(--muted)}
+.num{font:italic 14px Georgia,serif;color:#acaf9a;text-align:right}
+.transport{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.transport a{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:14px;padding:6px 0}
+.transport a:hover{color:#fff3c4}
+.note{border-top:1px solid var(--line);padding-top:15px;margin-top:18px;font-size:14px;color:var(--muted);line-height:1.8}
+footer{display:flex;gap:28px;flex-wrap:wrap;padding:18px 0 24px;margin-top:25px;border-top:1px solid var(--line)}
+@media(max-width:1010px){
+.grid{grid-template-columns:1fr;gap:18px}
+.set{max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;min-height:0}
+.choice{grid-template-columns:104px 1fr 22px}
+.choice:last-child{border-bottom:none}
+.title{margin-bottom:17px}.tabs{margin-bottom:15px}.watch{margin-top:14px}
+.context,.playlist-heading{margin-bottom:9px}
+.screen{scroll-margin-top:54px}.transport{margin-top:10px}
+}
+@media(max-width:680px){
+.top,main{width:92%}.top{padding:15px 0}.title{display:block;margin:20px 0 12px}
+.eyebrow{font-size:11px;margin-bottom:6px}.date{font-size:12px;margin-top:6px}
+h1{font-size:clamp(22px,6.5vw,31px)}.tabs{justify-content:space-between;gap:4px;margin-bottom:12px}
+.tab{font-size:14px;gap:4px;padding-bottom:9px}.tab span{font-size:11px}
+.context{font-size:13px;justify-content:space-between;gap:6px}
+.context .keys{font-size:12px}.context .pair{gap:.45em}
+.watch{gap:10px;margin:13px 0 6px}
+.download{font-size:13px}.help{font-size:12px}.grid{gap:14px}
+#desc{font-size:15px;line-height:1.7}
+.playlist-heading{margin-bottom:6px}
+.set{display:block}.choice{padding:10px 10px;grid-template-columns:100px 1fr 21px}
+.txt b{font-size:16px}.txt small{font-size:13px}
+.note{font-size:13px;margin-top:9px;padding-top:11px}.transport{margin-top:0}
+footer{margin-top:18px;gap:8px 20px}footer a{font-size:13px}
+}
+@media(max-width:380px){.tab{font-size:13px}.tab span{display:none}.context,.context .keys{font-size:12px}.context kbd{font-size:12px}.choice{gap:10px}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="../../">Heroes and Monsters</a><a class="back" href="../../">演示目录<span aria-hidden="true">↗</span></a></nav>
+<main>
+<header class="title">
+<div><p class="eyebrow">圣骑士　/　PALADIN</p><h1>盾击、双光环与技能特效</h1></div>
+<p class="date">洞穴实录　·　1080p　·　<time datetime="2026-12-15">2026-12-15</time></p>
+</header>
+<noscript><p>以下为原画下载。两组对照中的实验特效尚未实装。</p><ol><li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/shield-stun.mp4">正式实战 · 盾击眩晕</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/zeal.mp4">正式实战 · 狂热光环</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/aegis.mp4">正式实战 · 守护光环</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/selector.mp4">正式实战 · 光环切换</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/sword.mp4">圣骑士对照 · 剑盾普攻</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/vanguard.mp4">圣骑士对照 · 先锋冲锋</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/shield.mp4">圣骑士对照 · 神圣之盾</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/seal.mp4">圣骑士对照 · 奉献</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/pillar.mp4">圣骑士对照 · 天柱</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/orb.mp4">圣骑士对照 · 圣光爆珠</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/fall.mp4">圣骑士对照 · 天堂重击</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/divine.mp4">圣骑士对照 · 神圣裁决</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/mercy.mp4">圣骑士对照 · 圣疗</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/avatar.mp4">圣骑士对照 · 黎明化身</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/blade.mp4">化身对照 · 破晓之刃</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/corona.mp4">化身对照 · 日冕爆裂</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/flight.mp4">化身对照 · 瞬光突袭</a></li>
+<li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/verdict.mp4">化身对照 · 终极裁决</a></li></ol></noscript>
+<nav class="tabs" aria-label="影片分类"><a class="tab" href="#shield-stun" data-group="live">正式实战 <span>04</span></a><a class="tab" href="#sword" data-group="paladin">圣骑士对照 <span>10</span></a><a class="tab" href="#blade" data-group="avatar">化身对照 <span>04</span></a></nav>
+<div class="grid">
+<figure>
+<div class="context"><strong id="badge">已实装</strong>
+<span class="keys"><kbd>[</kbd> 狂热　<kbd>]</kbd> 守护</span>
+<span class="pair" hidden>左侧 原版 <i>／</i> 右侧 实验版</span></div>
+<div class="screen"><video controls playsinline preload="none" width="1920" height="1080" aria-label="游戏实录"></video></div>
+<figcaption>
+<div class="watch"><h2 aria-live="polite" id="name"></h2><a class="download" href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下载原画 MP4</a></div>
+<p id="desc"></p>
+<div class="help" hidden role="status"><span id="status">加载较慢？</span><button class="alternate" type="button">切换备用线路</button></div>
+</figcaption>
+</figure>
+<aside>
+<div class="playlist-heading"><h3 id="group"></h3><span id="count"></span></div>
+<div class="set" data-set="live" aria-label="正式实战" hidden>
+<a class="choice" href="#shield-stun"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/shield-stun.jpg" width="224" height="126" loading="lazy" alt=""><span>7.1s</span></span><span class="txt"><b>盾击眩晕</b><small>近身普攻</small></span><span class="num">01</span></a>
+<a class="choice" href="#zeal"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/zeal.jpg" width="224" height="126" loading="lazy" alt=""><span>6.2s</span></span><span class="txt"><b>狂热光环</b><small>攻速与移速</small></span><span class="num">02</span></a>
+<a class="choice" href="#aegis"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/aegis.jpg" width="224" height="126" loading="lazy" alt=""><span>6.5s</span></span><span class="txt"><b>守护光环</b><small>承伤与盾影</small></span><span class="num">03</span></a>
+<a class="choice" href="#selector"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/selector.jpg" width="224" height="126" loading="lazy" alt=""><span>6.2s</span></span><span class="txt"><b>光环切换</b><small>常态与化身</small></span><span class="num">04</span></a>
+</div>
+<div class="set" data-set="paladin" aria-label="圣骑士对照" hidden>
+<a class="choice" href="#sword"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/sword.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>剑盾普攻</b><small>刃光与火花</small></span><span class="num">01</span></a>
+<a class="choice" href="#vanguard"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/vanguard.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>先锋冲锋</b><small>掠风与突进轨迹</small></span><span class="num">02</span></a>
+<a class="choice" href="#shield"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/shield.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>神圣之盾</b><small>盾面纹章</small></span><span class="num">03</span></a>
+<a class="choice" href="#seal"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/seal.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>奉献</b><small>地面波纹</small></span><span class="num">04</span></a>
+<a class="choice" href="#pillar"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/pillar.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>天柱</b><small>金丝与晶羽</small></span><span class="num">05</span></a>
+<a class="choice" href="#orb"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/orb.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>圣光爆珠</b><small>炽星轨道与火流</small></span><span class="num">06</span></a>
+<a class="choice" href="#fall"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/fall.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>天堂重击</b><small>落点与地裂</small></span><span class="num">07</span></a>
+<a class="choice" href="#divine"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/divine.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>神圣裁决</b><small>剑阵纹饰</small></span><span class="num">08</span></a>
+<a class="choice" href="#mercy"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/mercy.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>圣疗</b><small>花瓣与升光</small></span><span class="num">09</span></a>
+<a class="choice" href="#avatar"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/avatar.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>黎明化身</b><small>展翼与仪式纹饰</small></span><span class="num">10</span></a>
+</div>
+<div class="set" data-set="avatar" aria-label="化身对照" hidden>
+<a class="choice" href="#blade"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/blade.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>破晓之刃</b><small>双层弧光</small></span><span class="num">01</span></a>
+<a class="choice" href="#corona"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/corona.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>日冕爆裂</b><small>花冠冲击波</small></span><span class="num">02</span></a>
+<a class="choice" href="#flight"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/flight.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>瞬光突袭</b><small>流光轨迹</small></span><span class="num">03</span></a>
+<a class="choice" href="#verdict"><span class="thumb"><img src="https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/verdict.jpg" width="224" height="126" loading="lazy" alt=""><span>6.8s</span></span><span class="txt"><b>终极裁决</b><small>日轮与星芒</small></span><span class="num">04</span></a>
+</div>
+<div class="transport"><a href="#" id="prev"><span aria-hidden="true">←</span> 上一段</a><a href="#" id="next">下一段 <span aria-hidden="true">→</span></a></div>
+<p class="note" id="guide"></p>
+</aside>
+</div>
+<footer><a href="../../">全部演示</a><a href="../paladin-auras/">上一版盾击与光环</a><a href="../combat/">圣骑士战斗实录</a></footer>
+</main>
+<script>
+const rows=[{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/shield-stun.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/shield-stun.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/shield-stun.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/shield-stun.mp4","duration":7.1,"slug":"shield-stun","group":"live","title":"盾击眩晕","desc":"近身普攻会穿插盾击。哥布林战士和萨满若在盾击后存活，有 45% 的概率眩晕 1.95 秒。首领免疫。","ordinal":1,"count":4,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/zeal.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/zeal.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/zeal.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/zeal.mp4","duration":6.166667,"slug":"zeal","group":"live","title":"狂热光环","desc":"移速提高 20%，从每秒 5.60 米升至 6.72 米。普攻速度提高 45%，片中同一剑式的间隔从 0.57 秒缩短至 0.40 秒。","ordinal":2,"count":4,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/aegis.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/aegis.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/aegis.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/aegis.mp4","duration":6.466667,"slug":"aegis","group":"live","title":"守护光环","desc":"守护减伤 25%，受击时盾影迎着攻击显现。两次伤害从 22 和 18 降至 16.5 和 13.5，头顶数字取整显示为 17 和 14。","ordinal":3,"count":4,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/selector.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/selector.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/selector.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/selector.mp4","duration":6.2,"slug":"selector","group":"live","title":"光环切换","desc":"对照圣骑士常态与化身时的光环控件。可点击图标，也可用键盘切换。","ordinal":4,"count":4,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/sword.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/sword.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/sword.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/sword.mp4","duration":6.8,"slug":"sword","group":"paladin","title":"剑盾普攻","desc":"留意挥剑时的刃光，以及命中瞬间迸出的火花。","ordinal":1,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/vanguard.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@fbedf4f485a8903227c823a3ab827ff0a0eccb74/vanguard.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/vanguard.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/vanguard.mp4","duration":6.8,"slug":"vanguard","group":"paladin","title":"先锋冲锋","desc":"从蓄力到冲刺，观察掠过角色两侧的气流和身后的突进轨迹。","ordinal":2,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/shield.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/shield.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/shield.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/shield.mp4","duration":6.8,"slug":"shield","group":"paladin","title":"神圣之盾","desc":"观察盾面浮现的纹章，以及举盾时光纹的变化。","ordinal":3,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/seal.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/seal.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/seal.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/seal.mp4","duration":6.8,"slug":"seal","group":"paladin","title":"奉献","desc":"看波纹如何沿地面一层层铺开。","ordinal":4,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/pillar.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/pillar.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/pillar.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/pillar.mp4","duration":6.8,"slug":"pillar","group":"paladin","title":"天柱","desc":"对照光柱边缘环绕的金丝和晶羽。","ordinal":5,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/orb.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/orb.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/orb.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/orb.mp4","duration":6.8,"slug":"orb","group":"paladin","title":"圣光爆珠","desc":"观察爆珠周围的炽星轨道和飞行中的火流。","ordinal":6,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/fall.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/fall.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/fall.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/fall.mp4","duration":6.8,"slug":"fall","group":"paladin","title":"天堂重击","desc":"留意落地的一瞬，地裂从重击点向外扩散。","ordinal":7,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/divine.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@6cf32bd410cc9983e3cdf0b4d5e30139551a2fc4/divine.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/divine.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/divine.mp4","duration":6.8,"slug":"divine","group":"paladin","title":"神圣裁决","desc":"观察剑阵成形时的纹饰和落剑时的轮廓。","ordinal":8,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/mercy.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/mercy.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/mercy.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/mercy.mp4","duration":6.8,"slug":"mercy","group":"paladin","title":"圣疗","desc":"看花瓣和细光如何从脚下升起，掠过铠甲。","ordinal":9,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/avatar.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/avatar.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/avatar.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/avatar.mp4","duration":6.8,"slug":"avatar","group":"paladin","title":"黎明化身","desc":"对比变身时双翼展开的瞬间，以及角色周围的仪式纹饰。","ordinal":10,"count":10,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/blade.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/blade.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/blade.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/blade.mp4","duration":6.8,"slug":"blade","group":"avatar","title":"破晓之刃","desc":"挥剑时，两层弧光先后划过刃尖。","ordinal":1,"count":4,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/corona.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/corona.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/corona.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/corona.mp4","duration":6.8,"slug":"corona","group":"avatar","title":"日冕爆裂","desc":"观察冲击波从角色身边向外绽开时的花冠轮廓。","ordinal":2,"count":4,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/flight.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/flight.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/flight.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/flight.mp4","duration":6.8,"slug":"flight","group":"avatar","title":"瞬光突袭","desc":"留意瞬移的起点、路径和落点之间的流光。","ordinal":3,"count":4,"width":1920,"height":1080},{"poster":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/verdict.jpg","movie":"https://cdn.jsdelivr.net/gh/SimicZhang1234/simiczhang1234.github.io@e4f19c6b643dc6e055c2ec64bdcb22fd3adcf01e/verdict.mp4","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/67e529c9dc4d828fdb1d97005e92d87054484712/verdict.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-paladin-lab-8457b6077959/verdict.mp4","duration":6.8,"slug":"verdict","group":"avatar","title":"终极裁决","desc":"对比日轮展开和星芒迸出的时机。","ordinal":4,"count":4,"width":1920,"height":1080}];
+const $=selector=>document.querySelector(selector);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const movie=$('video');
+let current,alternate=false,timer;
+const ordinal=i=>String(i).padStart(2,'0');
+const clear=()=>{clearTimeout(timer);$('.help').hidden=true;};
+function offer(){
+  clear();
+  timer=setTimeout(()=>{if(movie.readyState<3){$('.help').hidden=false;}},4700);
+}
+function stream(play){
+  clear();
+  movie.pause();
+  movie.style.aspectRatio=current.width+'/'+current.height;movie.poster=current.poster;
+  movie.src=alternate?current.fallback:current.movie;
+  movie.setAttribute('aria-label',current.title+' · '+(current.group==='live'?'实战':'同屏对照'));
+  $('.alternate').textContent=alternate?'切回主线路':'切换备用线路';
+  if(play) movie.play().catch(()=>{});
+}
+function show(hash,play=false,returnToVideo=false){
+  const row=rows.find(v=>'#'+v.slug===hash)||rows[0];
+  const i=rows.indexOf(row);
+  const live=row.group==='live';
+  const switched=current!==row;
+  current=row;
+  document.body.classList.toggle('lab',!live);
+  all('.tab').forEach(t=>t.setAttribute('aria-current',String(t.dataset.group===row.group)));
+  all('.set').forEach(set=>{set.hidden=set.dataset.set!==row.group;});
+  all('.choice').forEach(el=>el.setAttribute('aria-current',String(el.hash==='#'+row.slug)));
+  $('#count').textContent=ordinal(row.ordinal)+' / '+ordinal(row.count);
+  $('#group').textContent=live?'实战片单':(row.group==='avatar'?'化身四招':'圣骑士技能');
+  $('#badge').textContent=live?'已实装':'实验特效 · 未实装';
+  $('.keys').hidden=!live;
+  $('.pair').hidden=live;
+  $('#name').textContent=row.title;
+  $('#desc').textContent=row.desc;
+  $('.download').href=row.master;
+  $('#guide').textContent=live?'按 [ 开启狂热，按 ] 开启守护。再按当前光环的快捷键可关闭。点击徽章可切换光环，重复点击已选徽章会保持开启。化身期间也可操作。':'前半段左右对照，后半段单独回放实验版。游戏中仍使用左侧原版效果。';
+  $('#prev').href='#'+rows[(i+rows.length-1)%rows.length].slug;
+  $('#next').href='#'+rows[(i+1)%rows.length].slug;
+  document.title=row.title+' · '+(live?'圣骑士实战':'技能特效对照')+' · Heroes and Monsters';
+  if(switched){alternate=false;stream(play);}
+  else if(play){if(movie.ended)movie.currentTime=0;movie.play().catch(()=>{});}
+  const choice=$('.choice[aria-current=true]'), set=choice.parentElement;
+  if(set.scrollHeight>set.clientHeight+2){
+    const a=choice.getBoundingClientRect(),s=set.getBoundingClientRect();
+    if(a.top<s.top||a.bottom>s.bottom)set.scrollTop+=a.top-s.top;
+  }
+  if(returnToVideo&&matchMedia('(max-width:1010px)').matches&&$('.tabs').getBoundingClientRect().top<0){
+    $('.tabs').scrollIntoView({block:'start'});
+  }
+}
+all('.tab,.choice,.transport a').forEach(el=>el.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  if(location.hash!==el.hash) history.pushState({},'',el.hash);
+  show(el.hash,!el.matches('.tab'),true);
+}));
+$('.alternate').addEventListener('click',()=>{alternate=!alternate;stream(true);});
+movie.addEventListener('error',()=>{if(!movie.error)return;clear();$('#status').textContent='本线路暂时无法播放。';$('.help').hidden=false;});
+movie.addEventListener('waiting',()=>{$('#status').textContent='加载较慢？';offer();});
+movie.addEventListener('playing',clear);
+movie.addEventListener('canplay',clear);
+window.addEventListener('hashchange',()=>show(location.hash));
+show(location.hash);
+</script>
+</body>
+</html>
+
