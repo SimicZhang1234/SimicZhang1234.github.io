@@ -1,0 +1,15 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:2
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-MAP:URI="high-init.mp4"
+#EXTINF:2.000000,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/selector/high/part-000.m4s
+#EXTINF:2.000000,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/selector/high/part-001.m4s
+#EXTINF:2.000000,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/selector/high/part-002.m4s
+#EXTINF:0.466667,
+https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/selector/high/part-003.m4s
+#EXT-X-ENDLIST

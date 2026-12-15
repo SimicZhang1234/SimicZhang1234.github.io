@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101412">
+<title>哥布林巢穴重制预览 · Heroes and Monsters</title>
+<link rel="icon" href="../../../img/icon.png">
+<style>
+:root{color-scheme:dark;--gold:#eaca8e;--ink:#f5f0e3;--muted:#b7bbb2;--line:#393f38;--aqua:#a7daca;--serif:"STIX Two Text",Georgia,"Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(ellipse 78% 60% at 24% 0%,#24291f 0%,transparent 83%),#101412;min-height:100vh}
+h1,h2,h3,p,figure{margin:0}
+main,.top{width:min(1450px,94%);margin:auto}
+a,button{color:inherit;font:inherit;text-underline-offset:.3em}a{text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+a:hover,button:hover{color:#ffde9b}button{cursor:pointer}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;padding:17px 0 15px;border-bottom:1px solid #484e41}
+.brand{font:700 clamp(17px,1.5vw,22px)/1.3 var(--serif)}
+.back,footer a,.download,.alternate{font-size:14px;color:var(--gold)}
+.back span{margin-left:.35em}
+.title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:clamp(20px,2.4vw,40px) 0 22px}
+.eyebrow{font:600 12px/1.3 var(--serif);letter-spacing:.19em;color:var(--gold);margin-bottom:10px}
+h1{font:500 clamp(28px,3.3vw,47px)/1.25 var(--serif);letter-spacing:.045em}
+.date{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,25vw,356px);gap:clamp(16px,2.3vw,35px);align-items:start}
+.grid>*{min-width:0}
+.context,.playlist-heading{display:flex;align-items:center;min-height:26px;font-size:14px;color:var(--muted);margin-bottom:11px;gap:14px}
+.context strong{color:var(--aqua);font-weight:500;white-space:nowrap}.lab .context strong{color:var(--gold)}
+.context strong:before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);margin:0 .65em 2px 2px;background:currentColor}
+.context .keys{display:flex;align-items:center;gap:.35em;font-size:13px}
+kbd{display:inline-block;font:14px/1.45 Consolas,monospace;padding:0 .4em;border:1px solid #62695d;border-bottom-width:2px;border-radius:3px;background:#232920;color:#f7f0dc}
+kbd+kbd{margin-left:.5em}
+.context .pair{display:flex;gap:.65em;align-items:center}
+.pair i{font-style:normal;opacity:.5}
+.screen{position:relative;background:#090c0b;border:1px solid #65604f;border-radius:3px;overflow:hidden;box-shadow:0 8px 30px #0004}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background-color:#090c0b}
+.start{position:absolute;inset:0;display:grid;place-items:center;padding:0;border:0;width:100%;height:100%;background:#090c0b;color:var(--gold)}
+.start img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.start svg{position:relative;width:clamp(50px,6.5vw,74px);height:auto;background:#0a0d0bb3;border-radius:50%;border:1px solid #ffeaadcc;transition:background .18s}
+.start:hover svg{background:#161a12ee}
+.start:focus-visible{outline-offset:-4px}
+.watch{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0 8px}
+h2{font:500 clamp(22px,2.1vw,29px)/1.25 var(--serif);letter-spacing:.055em}
+.download,.alternate{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:none;border:none;padding:0;text-decoration:underline;text-decoration-color:#87794f}
+#desc{color:#d0d4c9;max-width:48em;font-size:16px;line-height:1.8}
+.help{display:flex;align-items:center;flex-wrap:wrap;gap:5px 11px;margin-top:9px;font-size:13px;color:var(--muted)}
+.help .alternate{font-size:13px}
+.playlist-heading{justify-content:space-between;font-variant-numeric:tabular-nums}
+.playlist-heading h3{font-size:15px;font-weight:500;color:#e1dfd3}
+.set{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#787459 #232820}
+.choice{display:grid;grid-template-columns:104px minmax(0,1fr) 16px;gap:14px;align-items:center;color:#e6e9e1;padding:13px 11px 13px 12px;border-top:1px solid var(--line);box-shadow:inset 2px 0 transparent}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.choice:hover{background:#ffffff08}
+.choice[aria-current=true]{background:linear-gradient(90deg,#c9a96c23,transparent);box-shadow:inset 2px 0 var(--gold);color:#ffdc96}
+.thumb{display:block;position:relative;overflow:hidden;border-radius:2px;background:#171914}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.thumb span{position:absolute;right:3px;bottom:3px;padding:1px 4px;color:#f1f0e3;background:#090b0cce;font-size:11px;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:2px}
+.txt b,.txt small{display:block}.txt b{font-size:17px;font-weight:550}.txt small{margin-top:2px;font-size:13px;color:var(--muted)}
+.num{font:italic 14px Georgia,serif;color:#acaf9a;text-align:right}
+.transport{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.transport a{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:14px;padding:6px 0}
+.transport a:hover{color:#fff3c4}
+.note{border-top:1px solid var(--line);padding-top:15px;margin-top:18px;font-size:14px;color:var(--muted);line-height:1.8}
+footer{display:flex;gap:28px;flex-wrap:wrap;padding:18px 0 24px;margin-top:25px;border-top:1px solid var(--line)}
+@media(max-width:1010px){
+.grid{grid-template-columns:1fr;gap:18px}
+.set{max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;min-height:0}
+.choice{grid-template-columns:104px 1fr 22px}
+.choice:last-child{border-bottom:none}
+.title{margin-bottom:17px}.watch{margin-top:14px}
+.context,.playlist-heading{margin-bottom:9px}
+.screen{scroll-margin-top:54px}.transport{margin-top:10px}
+}
+@media(max-width:680px){
+.top,main{width:92%}.top{padding:15px 0}.title{display:block;margin:20px 0 12px}
+.eyebrow{font-size:11px;margin-bottom:6px}.date{font-size:12px;margin-top:6px}
+h1{font-size:clamp(22px,6.5vw,31px)}
+.context{font-size:13px;justify-content:space-between;gap:6px}
+.context .keys{font-size:12px}.context .pair{gap:.45em}
+.watch{gap:10px;margin:13px 0 6px}
+.download{font-size:13px}.help{font-size:12px}.grid{gap:14px}
+#desc{font-size:15px;line-height:1.7}
+.playlist-heading{margin-bottom:6px}
+.set{display:block}.choice{padding:10px 10px;grid-template-columns:100px 1fr 21px}
+.txt b{font-size:16px}.txt small{font-size:13px}
+.note{font-size:13px;margin-top:9px;padding-top:11px}.transport{margin-top:0}
+footer{margin-top:18px;gap:8px 20px}footer a{font-size:13px}
+}
+@media(max-width:380px){.context,.context .keys{font-size:12px}.context kbd{font-size:12px}.choice{gap:10px}}
+.choice{gap:12px}.lab .context strong{color:#ebce96}.context{justify-content:space-between}.context span{font-variant-numeric:tabular-nums}
+.keynote{font-size:14px;color:var(--muted);margin-top:10px}
+.set{overflow:visible}.txt b{line-height:1.55}.choice[data-live] small{color:var(--aqua)}
+@media(min-width:681px) and (max-width:1010px){.set{grid-template-columns:repeat(3,1fr)}.choice{grid-template-columns:31% 1fr;padding:9px;gap:10px}.txt b{font-size:15px}.txt small{font-size:12px}.num{display:none}}
+@media(max-width:365px){.choice{grid-template-columns:84px 1fr 15px;padding:8px 9px}.txt b{font-size:15px}}
+#quality{font:inherit;color:var(--gold);background:#181e19;border:1px solid #54594d;padding:1px 4px;border-radius:3px;max-width:108px}
+.film-info{display:flex;gap:12px;align-items:center}
+#quality:focus-visible{outline:2px solid var(--aqua)}
+.compare{margin-top:25px;padding-top:21px;border-top:1px solid var(--line)}
+.compare-head,.compare-foot,.places,.full-links{display:flex;align-items:center;gap:15px}
+.compare-head,.compare-foot{justify-content:space-between;flex-wrap:wrap}
+.compare-head h2{font-size:clamp(19px,2vw,25px)}
+.places{gap:3px}
+.places button{border:none;border-bottom:2px solid transparent;color:var(--muted);background:transparent;padding:7px 15px;font-size:15px}
+.places button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:linear-gradient(transparent,#eaca8e12)}
+.places button:hover{color:var(--ink)}
+.instructions,.compare-foot{font-size:13px;color:var(--muted)}
+.instructions{margin:6px 0 12px}
+.compare-foot{margin-top:10px;gap:5px}
+.full-links a{color:var(--gold);text-decoration:underline;text-decoration-color:#87794f}
+.layers{--cut:50%;aspect-ratio:16/9;background:#0b0e0c;position:relative;overflow:hidden;border:1px solid #65604f;border-radius:3px;isolation:isolate;user-select:none}
+.layers img,.layers input{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0}
+.layers img{pointer-events:none;object-fit:contain}
+.layers img:last-child{clip-path:inset(0 0 0 var(--cut))}
+.layers input{appearance:none;-webkit-appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.layers input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1px;height:100%}
+.layers input::-moz-range-thumb{width:1px;height:100%;border:0}
+.layers:focus-within{outline:2px solid var(--aqua);outline-offset:3px}
+.marker{position:absolute;inset:0 auto 0 var(--cut);width:2px;background:#ffefc2;transform:translateX(-1px);box-shadow:0 0 6px #0b0a08aa;pointer-events:none}
+.marker svg{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;color:var(--gold);background:#101412d9;border-radius:50%;border:1px solid #ffefc2}
+.labels{position:absolute;left:0;right:0;top:0;padding:12px;display:flex;justify-content:space-between;gap:12px}
+.labels span{padding:3px 10px;border-radius:2px;background:#0c100ed9;color:#fbf4df;font-size:13px}
+.labels span+span{color:var(--gold)}
+@media(max-width:680px){
+ .compare{margin-top:16px;padding-top:10px}.places button{padding:9px 10px;font-size:14px}.compare-head{gap:5px}
+ .instructions{font-size:12px;margin:4px 0 8px}.compare-foot{font-size:12px}.full-links{gap:10px}
+ .labels{padding:7px}.labels span{font-size:12px;padding:2px 7px}.marker svg{width:32px;height:32px}
+}
+</style>
+</head>
+<body>
+<nav class="top"><a class="brand" href="../../">Heroes and Monsters</a><a class="back" href="../../">演示目录<span aria-hidden="true">↗</span></a></nav>
+<main>
+<header class="title">
+<div><p class="eyebrow">场景与战斗　/　PALADIN</p><h1>哥布林巢穴重制预览</h1></div>
+<p class="date">游戏实录　·　3 段影片　·　<time datetime="2026-12-15">2026-12-15</time></p>
+</header>
+<noscript><p>以下链接可下载原画。巢穴重制与天堂重击的新特效仍为实验预览。</p><ol><li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-stoneveil-cfd8bb680f76/cavern.mp4">哥布林巢穴 · 场景重制 · 未实装</a></li><li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-stoneveil-cfd8bb680f76/fall.mp4">天堂重击 · 落地特效 · 实验版</a></li><li><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-stoneveil-cfd8bb680f76/selector.mp4">光环标识 · 界面更新 · 已实装</a></li></ol></noscript>
+<div class="grid">
+<div>
+<figure>
+<div class="context"><strong id="badge">场景预览 · 未实装</strong><span class="film-info"><span id="runtime"></span><select id="quality" aria-label="播放清晰度" hidden><option value="-1">自动</option><option value="1">1080p</option><option value="0">540p</option></select></span></div>
+<div class="screen"><video controls playsinline preload="none" poster="media/cavern/poster.jpg" width="1920" height="1080" aria-label="游戏实录"></video>
+<button class="start" type="button" aria-label="播放哥布林巢穴预览" hidden><img src="media/cavern/poster.jpg" alt="" width="800" height="450"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M26 19.5 46 32 26 44.5Z"/></svg></button></div>
+<figcaption>
+<div class="watch"><h2 aria-live="polite" id="name"></h2><a class="download" href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-stoneveil-cfd8bb680f76/cavern.mp4"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下载原画 MP4</a></div>
+<p id="desc"></p>
+<p class="keynote" hidden><kbd>[</kbd> 狂热　<kbd>]</kbd> 守护　再按当前光环的快捷键可关闭。</p>
+<div class="help" hidden role="status"><span id="status">加载较慢？</span><button class="alternate" type="button">切换备用线路</button></div>
+</figcaption>
+</figure>
+<section class="compare" hidden aria-labelledby="comparison">
+<div class="compare-head"><h2 id="comparison">同机位对照</h2>
+<div class="places" role="group" aria-label="选择对照场景">
+<button type="button" data-place="ground" data-frame="00:06.80" aria-pressed="true">地面</button>
+<button type="button" data-place="camp" data-frame="00:23.60" aria-pressed="false">营地</button>
+<button type="button" data-place="altar" data-frame="00:32.00" aria-pressed="false">祭坛</button>
+</div></div>
+<p class="instructions" id="hint">左右拖动分界线，对比左侧原版与右侧重制试拍。</p>
+<div class="layers">
+<div class="stills"></div>
+<div class="labels" aria-hidden="true"><span>原版</span><span>重制试拍</span></div>
+<div class="marker" aria-hidden="true"><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="m14 13-5 5 5 5m8-10 5 5-5 5"/></svg></div>
+<input type="range" min="0" max="100" step="1" value="50" aria-label="左侧原版画面占比" aria-describedby="hint">
+</div>
+<div class="compare-foot"><span id="image-state" role="status"></span><div class="full-links"><a id="old" target="_blank" rel="noopener">查看原版原图</a><a id="new" target="_blank" rel="noopener">查看试拍原图</a></div></div>
+</section>
+</div>
+<aside>
+<div class="playlist-heading"><h3 id="group">本期片单</h3><span id="count"></span></div>
+<div class="set"><a class="choice" href="#cavern"><span class="thumb"><img src="media/cavern/poster.jpg" width="224" height="126" alt=""><span>1:04</span></span><span class="txt"><b>哥布林巢穴</b><small>场景重制 · 未实装</small></span><span class="num">01</span></a><a class="choice" href="#fall"><span class="thumb"><img src="media/fall/poster.jpg" width="224" height="126" alt=""><span>7.5 秒</span></span><span class="txt"><b>天堂重击</b><small>落地特效 · 实验版</small></span><span class="num">02</span></a><a class="choice" href="#selector" data-live><span class="thumb"><img src="media/selector/poster.jpg" width="224" height="126" alt=""><span>6.5 秒</span></span><span class="txt"><b>光环标识</b><small>界面更新 · 已实装</small></span><span class="num">03</span></a></div>
+<div class="transport"><a href="#" id="prev"><span aria-hidden="true">←</span> 上一段</a><a href="#" id="next">下一段 <span aria-hidden="true">→</span></a></div>
+<p class="note">巢穴重制与天堂重击的新落地效果仍在试验，游戏中沿用原版。光环的新标识已实装。</p>
+</aside>
+</div>
+<footer><a href="../../">全部演示</a><a href="../paladin-lab/">盾击、双光环与技能对照</a><a href="../combat/">圣骑士战斗实录</a></footer>
+</main>
+<script src="../journey/hls.light.min.js"></script>
+<script>
+const rows=[{"slug":"cavern","title":"哥布林巢穴","live":false,"status":"场景重制 · 未实装","desc":"从狭窄的通道到开阔的洞厅，看看沿途岩壁、地面和光线的变化。","runtime":"1:04","width":1920,"height":1080,"poster":"media/cavern/poster.jpg","movie":"media/cavern/stream.m3u8","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/cavern/fast.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-stoneveil-cfd8bb680f76/cavern.mp4"},{"slug":"fall","title":"天堂重击","live":false,"status":"落地特效 · 实验版","desc":"留意圣骑士落地的一刻，以及冲击如何从落点向四周扩散。","runtime":"7.5 秒","width":1920,"height":1080,"poster":"media/fall/poster.jpg","movie":"media/fall/stream.m3u8","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/fall/fast.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-stoneveil-cfd8bb680f76/fall.mp4"},{"slug":"selector","title":"光环标识","live":true,"status":"界面更新 · 已实装","desc":"切换狂热与守护时，可直接从界面确认当前生效的光环。","runtime":"6.5 秒","width":1920,"height":1080,"poster":"media/selector/poster.jpg","movie":"media/selector/stream.m3u8","fallback":"https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/selector/fast.mp4","master":"https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-stoneveil-cfd8bb680f76/selector.mp4"}];
+const $=selector=>document.querySelector(selector);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const movie=$('video'),quality=$('#quality');
+let imageSeq=0,place='';
+const slider=$('.layers input');
+function split(){
+  $('.layers').style.setProperty('--cut',slider.value+'%');
+  slider.setAttribute('aria-valuetext','原版 '+slider.value+'%，试拍 '+(100-Number(slider.value))+'%');
+  $('.labels span').style.visibility=Number(slider.value)<18?'hidden':'';
+  $('.labels span+span').style.visibility=Number(slider.value)>75?'hidden':'';
+}
+slider.addEventListener('input',split);
+async function choosePlace(button){
+  const key=button.dataset.place,caption=button.textContent;
+  const seq=++imageSeq;
+  place=key;
+  all('.places button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  $('.stills').setAttribute('aria-busy','true');
+  $('.stills').dataset.quality='pending';
+  $('.stills').dataset.place='';
+  $('.stills').replaceChildren();
+  slider.value=50;split();
+  const sides=['old','new'];
+  const originals=sides.map(side=>'https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/46a111864fc2973ff2b7b671085be5cc6ccf2d69/compare/'+key+'-'+side+'.jpg');
+  $('#old').href=originals[0];$('#new').href=originals[1];
+  const state=$('#image-state');
+  state.textContent='正在加载'+caption+'对照…';
+  async function swap(urls,full){
+    const loaded=await Promise.all(urls.map(async (url,i)=>{
+      const picture=new Image();picture.alt=caption+(i?'重制试拍':'原版');picture.draggable=false;picture.src=url;
+      await picture.decode();return picture;
+    }));
+    if(imageSeq!==seq)return;
+    $('.stills').replaceChildren(...loaded);
+    $('.stills').setAttribute('aria-busy','false');
+    $('.stills').dataset.place=key;
+    $('.stills').dataset.quality=full?'full':'preview';
+    state.textContent='片中 '+button.dataset.frame+'　·　'+(full?loaded[0].naturalHeight+'p 原图':'预览图');
+  }
+  try{await swap(sides.map(s=>'media/compare/'+key+'-'+s+'.webp'),false);}catch{}
+  if(imageSeq!==seq)return;
+  try{await swap(originals,true);}
+  catch{
+    if(seq!==imageSeq)return;
+    $('.stills').setAttribute('aria-busy','false');
+    if(!$('.stills img')){state.textContent='载入失败，请重选场景。';place='';}
+  }
+}
+all('.places button').forEach(button=>button.addEventListener('click',()=>choosePlace(button)));
+let current,alternate=false,timer,version=0,requested=false,started=false,tried=false,hls=null;
+const ordinal=i=>String(i).padStart(2,'0');
+const clear=()=>{clearTimeout(timer);timer=undefined;$('.help').hidden=true;};
+function help(message){
+  clear();$('#status').textContent=message;$('.help').hidden=false;
+}
+function recover(){
+  if(!requested)return;
+  if(!alternate&&!tried&&!started&&movie.currentTime<0.1){
+    tried=alternate=true;
+    stream(true);
+    help('已自动切换至备用线路。');
+  }else help(movie.error?'本线路暂时无法播放。':'加载较慢？');
+}
+function watch(){
+  if(timer!==undefined||!requested)return;
+  const id=version;
+  timer=setTimeout(()=>{
+    if(id!==version)return;
+    timer=undefined;
+    if(!movie.paused&&(!started||movie.readyState<3))recover();
+  },5800);
+}
+function playMovie(){
+  const id=version;
+  $('.start').hidden=true;
+  requested=true;
+  if(hls)hls.startLoad();
+  movie.play().catch(e=>{
+    if(version!==id||!requested||e.name==='AbortError')return;
+    if(e.name==='NotAllowedError')help('请点播放继续。');
+    else recover();
+  });
+  watch();
+}
+function stream(play,resume=0){
+  const id=++version;
+  requested=started=false;clear();
+  movie.pause();
+  if(hls){hls.destroy();hls=null;}
+  movie.onloadedmetadata=null;
+  movie.removeAttribute('src');movie.load();
+  if(resume>0.25)movie.onloadedmetadata=()=>{
+    if(id!==version||!Number.isFinite(movie.duration))return;
+    movie.currentTime=Math.min(resume,Math.max(movie.duration-.15,0));
+    movie.onloadedmetadata=null;
+  };
+  movie.style.aspectRatio=current.width+'/'+current.height;movie.poster=current.poster;
+  $('.start img').src=current.poster;
+  $('.start').setAttribute('aria-label','播放'+current.title);
+  $('.start').hidden=play||resume>0;
+  movie.setAttribute('aria-label',current.title+' · '+current.status);
+  quality.hidden=true;
+  const target=alternate?current.fallback:current.movie;
+  if(target.endsWith('.m3u8')){
+    if(window.Hls&&Hls.isSupported()){
+      const level=Number(quality.value);
+      const first=level<0?0:level;
+      hls=new Hls({autoStartLoad:false,startLevel:first,startPosition:resume,maxBufferLength:15,abrEwmaDefaultEstimate:7100000});
+      hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+        if(id!==version)return;
+        quality.hidden=false;
+        if(Number(quality.value)>=0)hls.loadLevel=Number(quality.value);
+      });
+      hls.on(Hls.Events.ERROR,(_,event)=>{
+        if(id!==version||!event.fatal)return;
+        if(requested)recover();
+        else {alternate=tried=true;stream(false);}
+      });
+      hls.loadSource(target);hls.attachMedia(movie);
+    }else if(movie.canPlayType('application/vnd.apple.mpegurl'))movie.src=target;
+    else {alternate=tried=true;movie.src=current.fallback;}
+  }else movie.src=target;
+  $('.alternate').textContent=alternate?'切回主线路':'切换备用线路';
+  if(play)playMovie();
+}
+function show(hash,play=false,returnToVideo=false){
+  const row=rows.find(v=>'#'+v.slug===hash)||rows[0];
+  const i=rows.indexOf(row),switched=current!==row;
+  current=row;
+  document.body.classList.toggle('lab',!row.live);
+  all('.choice').forEach(el=>el.setAttribute('aria-current',String(el.hash==='#'+row.slug)));
+  $('#count').textContent=ordinal(i+1)+' / '+ordinal(rows.length);
+  $('#badge').textContent=row.status;
+  $('#runtime').textContent=row.runtime;
+  $('.keynote').hidden=!row.live;
+  $('.compare').hidden=row.slug!=='cavern';
+  if(row.slug==='cavern'&&!place)choosePlace($('.places button'));
+  $('#name').textContent=row.title;
+  $('#desc').textContent=row.desc;
+  $('.download').href=row.master;
+  $('#prev').href='#'+rows[(i+rows.length-1)%rows.length].slug;
+  $('#next').href='#'+rows[(i+1)%rows.length].slug;
+  document.title=row.title+' · Heroes and Monsters';
+  if(switched){alternate=tried=false;stream(play);}
+  else if(play){if(movie.ended)movie.currentTime=0;playMovie();}
+  if(returnToVideo&&matchMedia('(max-width:1010px)').matches&&$('.context').getBoundingClientRect().top<0){
+    $('.context').scrollIntoView({block:'start'});
+  }
+}
+all('.choice,.transport a').forEach(el=>el.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  if(location.hash!==el.hash) history.pushState({},'',el.hash);
+  show(el.hash,true,true);
+}));
+$('.start').addEventListener('click',playMovie);
+quality.addEventListener('change',()=>{if(hls){if(requested)hls.currentLevel=Number(quality.value);else hls.loadLevel=Number(quality.value);}});
+$('.alternate').addEventListener('click',()=>{tried=true;alternate=!alternate;stream(true,movie.currentTime);});
+movie.addEventListener('play',()=>{if(!movie.paused){$('.start').hidden=true;if(!requested&&hls)hls.startLoad();requested=true;watch();}});
+movie.addEventListener('waiting',watch);
+movie.addEventListener('error',()=>{if(movie.error)recover();});
+movie.addEventListener('playing',()=>{if(!movie.paused){started=true;clear();if(alternate)help('正在使用备用线路。');}});
+movie.addEventListener('pause',()=>{if(movie.paused&&!movie.error){requested=false;clear();}});
+window.addEventListener('hashchange',()=>show(location.hash));
+show(location.hash);
+</script>
+</body>
+</html>
