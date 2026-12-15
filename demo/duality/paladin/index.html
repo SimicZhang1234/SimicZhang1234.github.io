@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121410"><title>圣骑士 · 完整实机试玩 | Heroes and Monsters</title>
+<style>
+:root{color-scheme:dark;--ink:#f5eee0;--gold:#eed09a;--under:#bcb8ad;--line:#343831}
+*{box-sizing:border-box}html{background:#101210;color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 64% -20%,#28281e 0,transparent 60%);min-height:100vh}main,nav,footer{width:min(1240px,94vw);margin:auto}nav,footer{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}nav{justify-content:space-between;border-bottom:1px solid var(--line);padding:16px 0}
+a{color:var(--gold);text-underline-offset:.28em;text-decoration-color:#887554}a:hover{color:white}nav a{text-decoration:none}nav>a:first-child{font:600 20px Georgia,serif;color:var(--ink)}header{display:flex;align-items:end;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;margin:23px 0 18px}
+h1{margin:0;font:600 clamp(30px,4.2vw,49px)/1.25 Georgia,"Songti SC",SimSun,serif;letter-spacing:.04em}small,footer,.meta,#note{color:var(--under);font-size:14px}video{display:block;aspect-ratio:16/9;width:100%;max-height:75vh;background:#050605;object-fit:contain;border-radius:4px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 23px;margin:18px 0 0}label{display:flex;align-items:center;gap:10px;min-width:0}select,button{cursor:pointer;min-height:42px;background:#1b1e18;border:1px solid #504c3b;border-radius:5px;color:var(--ink);font:inherit;line-height:1.3;padding:7px 12px;min-width:0}button:hover,select:hover{border-color:#b99a67}
+[hidden]{display:none!important}select{max-width:100%}button{color:var(--gold)}.original{margin-left:auto}#note:empty{display:none}#note{margin:12px 0}p{margin:22px 0}footer{padding:18px 0 32px;border-top:1px solid var(--line)}footer a:last-child{margin-left:auto}
+@media(max-width:750px){nav{gap:10px;padding:14px 0}nav>a:first-child{font-size:17px}nav a{font-size:14px}header{display:block;margin:18px 0 14px}.meta{margin-top:5px}.controls{gap:10px 15px}#chapterLabel{width:100%}select#chapters{flex:1;width:0}.original,footer a:last-child{margin-left:0}video{max-height:none}label,button,.original{font-size:15px}footer{gap:12px 20px}}
+@media(orientation:landscape) and (max-height:550px){video{max-height:95vh}}
+</style>
+</head>
+<body>
+<nav><a href="../../">Heroes and Monsters</a><a href="../../">全部演示 ↗</a></nav>
+<main><header><h1>圣骑士 · 冬岭烽灯</h1><div class="meta">完整实机剪辑　·　5:54　·　1080p　·　<time datetime="2026-12-15">2026-12-15</time></div></header>
+<video id="player" controls playsinline preload="none" poster="paladin-d6bdec9cf2f3/poster.jpg" aria-label="圣骑士完整实机试玩" data-stream="paladin-d6bdec9cf2f3/stream.m3u8" data-file="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/8f4fc63a4b2a7131e9a6d4d5f022716e786522a6/mobile.mp4"></video>
+<div class="controls">
+<label id="chapterLabel">章节<select id="chapters"><option value="0.0">0:00　选择圣骑士</option><option value="8.567">0:08　序幕 · 冬夜的信标</option><option value="27.533">0:27　深入矿洞 · 狂热光环与盾击</option><option value="37.5">0:37　格挡反击与巡逻队</option><option value="40.8">0:40　神圣裁决与奉献</option><option value="47.1">0:47　圣光爆珠与圣疗</option><option value="60.467">1:00　萨满与天柱</option><option value="66.333">1:06　招魂 · 复生与拾刀</option><option value="70.833">1:10　化身 · 破晓之翼</option><option value="76.333">1:16　瞬移、终极裁决与守护光环</option><option value="94.0">1:34　裂隙与矿坑</option><option value="122.067">2:02　哥布林营地</option><option value="156.8">2:36　天堂重击 · 剑锋与冲击波</option><option value="187.333">3:07　地下祭坛</option><option value="210.767">3:30　天堂重击 · 越过水潭</option><option value="217.667">3:37　深入地牢</option><option value="243.767">4:03　营救第一名守灯人</option><option value="268.967">4:28　第二处牢笼</option><option value="290.567">4:50　最后一名守灯人</option><option value="306.467">5:06　白骨王座 · 石颚现身</option><option value="323.5">5:23　石颚狂怒与终极裁决</option><option value="328.4">5:28　尾声 · 山脊的烽火</option></select></label>
+<label id="qualityLabel" hidden>画质<select id="quality"><option value="-1">自动</option></select></label>
+<button type="button" id="backup">备用线路</button>
+<a class="original" href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-journey-d6bdec9cf2f3/Paladin-Gameplay-1080p-d6bdec9cf2f3.mp4">下载原画（883.9 MiB）</a>
+</div>
+<div id="note" role="status" aria-live="polite"></div>
+<p>穿过哥布林营地，救出三位守灯人，在白骨王座前迎战石颚。可通过章节菜单直接跳到想看的片段。</p>
+</main>
+<footer><a href="../journey/">上一版完整试玩</a><a href="../../skills/">技能短片</a><a href="../journey/credits.txt">音乐与素材署名</a></footer>
+<script src="../journey/hls.light.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const video = $("#player"), chapters = $("#chapters"), quality = $("#quality");
+  const backup = $("#backup"), qualityLabel = $("#qualityLabel"), note = $("#note");
+  const manifest = new URL(video.dataset.stream,document.baseURI).href;
+  const initial = Number(new URL(location.href).searchParams.get("t"));
+  let point = Number.isFinite(initial) && initial > 0 ? initial : null;
+  let mode = "", engine = null, generation = 0, timer = 0, recovery = 0;
+  let requested = false, played = false, switched = false;
+  function stopTimer() { clearTimeout(timer); timer = 0; }
+  function jump() {
+    if (point === null || !Number.isFinite(video.duration) || video.readyState < 1) return;
+    const seek = Math.min(Math.max(0,point), Math.max(0,video.duration-.15));
+    point = null;
+    video.currentTime = seek;
+  }
+  function start() {
+    requested = true;
+    const id = generation;
+    video.play().catch(e => {
+      if (id !== generation || e.name === "AbortError") return;
+      if (e.name === "NotAllowedError") {
+        requested = false; stopTimer(); note.textContent = "请点击视频继续播放。";
+      } else fail(id);
+    });
+    arm(id);
+  }
+  function arm(id) {
+    if (timer || !requested || played || switched || mode === "mp4") return;
+    timer = window.setTimeout(() => {
+      timer = 0;
+      if (id === generation && requested && !played) fail(id);
+    }, 14500);
+  }
+  function fail(id) {
+    if (id !== generation) return;
+    if (!requested || switched || mode === "mp4") {
+      stopTimer();
+      note.textContent = mode === "mp4" ? "备用线路暂时不可用，可切回主线路或下载原画。" : "主线路暂时不可用，可切换至备用线路。";
+      return;
+    }
+    switched = true;
+    open("mp4", true);
+  }
+  function open(next,resume) {
+    if (point === null && video.currentTime > 0) point = video.currentTime;
+    const id = ++generation;
+    stopTimer(); played = false; recovery = 0; requested = resume;
+    video.onerror = null;
+    if (engine) { engine.destroy(); engine = null; }
+    if (mode) { video.pause(); video.removeAttribute("src"); video.load(); }
+    mode = next;
+    qualityLabel.hidden = true;
+    quality.length = 1; quality.options[0].text = "自动"; quality.value = "-1";
+    if (mode === "hls" && window.Hls && Hls.isSupported()) {
+      const h = engine = new Hls({
+        autoStartLoad: false,
+        startPosition: point === null ? -1 : point,
+        abrEwmaDefaultEstimate: 4200000, maxBufferLength: 24, backBufferLength: 14,
+        enableWorker: true
+      });
+      h.on(Hls.Events.MANIFEST_PARSED,() => {
+        if (generation !== id) return;
+        h.levels.forEach((level,i) => quality.add(new Option(level.height + "p",i)));
+        qualityLabel.hidden = false;
+        if (requested) h.startLoad(point ?? (video.currentTime || -1));
+      });
+      h.on(Hls.Events.LEVEL_SWITCHED,(_, data) => {
+        if (generation === id && h.levels[data.level]) quality.options[0].text = "自动（" + h.levels[data.level].height + "p）";
+      });
+      h.on(Hls.Events.ERROR,(_, data) => {
+        if (id !== generation || !data.fatal) return;
+        if (data.type === Hls.ErrorTypes.MEDIA_ERROR && recovery++ === 0) h.recoverMediaError();
+        else fail(id);
+      });
+      h.loadSource(manifest);
+      h.attachMedia(video);
+    } else {
+      if (mode === "hls" && !video.canPlayType("application/vnd.apple.mpegurl")) mode = "mp4";
+      video.onerror = () => fail(id);
+      video.src = mode === "hls" ? manifest : video.dataset.file;
+    }
+    backup.textContent = mode === "hls" ? "备用线路" : "切回主线路";
+    note.textContent = mode === "hls" ? "" : "正在使用省流备用线路，可随时切回主线路。";
+    if (resume) start();
+  }
+  video.addEventListener("loadedmetadata",jump);
+  video.addEventListener("durationchange",jump);
+  video.addEventListener("play",() => {
+    requested = true;
+    if (engine && engine.levels.length && !played) engine.startLoad(point ?? (video.currentTime || -1));
+    arm(generation);
+  });
+  video.addEventListener("playing",() => { played = true; stopTimer(); });
+  video.addEventListener("pause",() => { if (video.paused && !video.error) { requested = false; stopTimer(); } });
+  video.addEventListener("ended",() => { requested = false; stopTimer(); });
+  video.addEventListener("timeupdate",() => {
+    if (video.seeking || point !== null || document.activeElement === chapters) return;
+    for (let i=chapters.length-1;i>=0;i--) {
+      if (Number(chapters.options[i].value) <= video.currentTime+.001) { chapters.selectedIndex=i; break; }
+    }
+  });
+  chapters.addEventListener("change",() => { point = Number(chapters.value); jump(); start(); });
+  quality.addEventListener("change",() => { if (engine) engine.currentLevel = Number(quality.value); });
+  backup.addEventListener("click",() => {
+    switched = true;
+    const resume = requested || !video.paused;
+    if (mode === "mp4" && !(window.Hls && Hls.isSupported()) && !video.canPlayType("application/vnd.apple.mpegurl")) {
+      note.textContent = "此浏览器仅支持备用线路，也可下载原画。"; return;
+    }
+    open(mode === "hls" ? "mp4" : "hls",resume);
+  });
+  open("hls",false);
+})();
+
+</script>
+</body></html>
