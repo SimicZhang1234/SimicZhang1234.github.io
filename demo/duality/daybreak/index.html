@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111c20"><title>霜河谷 · 晨风 | Heroes and Monsters</title>
+<style>
+:root{color-scheme:dark;--sun:#efc58f;--mist:#a8b9bb;--edge:#38474b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top left,#24413e,transparent 58%),#0e161a;color:#f8f1e8;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
+main{width:min(1470px,93%);margin:auto;padding-bottom:34px}
+nav,header,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer,details{color:var(--mist);font-size:13px}nav{padding:18px 0;border-bottom:1px solid var(--edge)}
+nav span{font:14px Georgia,serif;color:var(--sun);letter-spacing:2px}
+header{margin:28px 0 22px;align-items:end}
+h1,p{margin:0}h1{font:600 clamp(32px,4.2vw,61px)/1.25 STSong,SimSun,serif;letter-spacing:.06em}
+header p{color:var(--mist);font-size:13px}a{color:inherit;text-decoration:none}
+a:hover,button:hover,summary:hover,button[aria-current=true]{color:var(--sun)}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,18vw,285px);gap:26px}
+video{width:100%;display:block;background:#0b1115;aspect-ratio:16/9;object-fit:contain;box-shadow:0 14px 34px #0005}
+#cues{display:grid;gap:0;align-self:start}
+#cues button{border:0;border-bottom:1px solid var(--edge);font:inherit;color:var(--mist);padding:clamp(6px,.72vw,12px) 8px;background:none;text-align:left;cursor:pointer}
+#cues button:hover,#cues button[aria-current=true]{color:var(--sun);background:#fff1}
+#cues time{font-size:12px;font-variant-numeric:tabular-nums;margin-right:18px}
+#cues .rate{color:var(--sun);border:0;font-size:13px}.links{margin-top:17px;letter-spacing:.05em}
+#save,#notice{color:var(--sun);font-size:14px}#save{border-bottom:1px solid var(--sun)}
+details{margin:26px 0 18px;border-top:1px solid var(--edge);padding-top:14px}summary{cursor:pointer}
+details p{margin-top:5px}footer{margin-top:18px}small{font-size:12px}small a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:950px){#layout{grid-template-columns:1fr;gap:12px}#cues{grid-template-columns:repeat(3,1fr);font-size:13px}#cues button{padding:10px 3px}#cues time{margin-right:8px}header{margin:21px 0 16px}nav span{letter-spacing:1px;font-size:12px}.links{font-size:14px}#cues .rate{grid-column:1/-1}}
+@media(max-width:410px){#cues{grid-template-columns:repeat(2,1fr)}#cues .rate{grid-column:auto}}
+</style></head>
+<body><main>
+<nav><a href="../../">← 全部演示</a><span>HEROES AND MONSTERS</span></nav>
+<header><h1>霜河谷 · 晨风</h1><p>UE5 外景试片　1080p　01:00　2026.12.16</p></header>
+<div id="layout">
+<section>
+<video id="movie" playsinline controls preload="metadata" aria-label="霜河谷 · 晨风"></video>
+<p id="notice" role="status"></p>
+<div class="links"><span>8K 云层 / 板岩河岸 / 林间微风</span><a id="save">下载 1080p 原片</a></div>
+</section>
+<aside id="cues" aria-label="跳转到场景与播放速度"></aside>
+</div>
+<details><summary>圣骑士 · 圣能消耗调整</summary>
+<p>圣能上限 100，每秒恢复 5。普攻、盾击与化身普攻每次命中恢复 10，同时击中多个目标只计算一次。</p>
+<p>普攻、冲锋和每 5–8 次命中触发的奉献或天柱免费。圣盾 20，圣疗 30，圣光爆珠 45，天堂重击 50，神圣裁决 60，化身 80。</p>
+<p>化身期间仅终极裁决消耗 50 圣能，其余三招免费。</p>
+</details>
+<footer><a href="../vale/#vale">回看上一版霜河谷 ↗</a><span>英雄与怪物 · 圣骑士篇</span></footer>
+ <p style="margin:12px 0 32px;line-height:1.75;color:#acb5b7"><small>林犬脚步声来自 <a href="https://opengameart.org/content/dog-running-0">Dog running · congusbongus</a>，原录音 <a href="https://freesound.org/people/sabotovat/sounds/414350/">Wolf run.wav · sabotovat</a>，按 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> 剪辑、变速、均衡、空间处理与混音。</small></p>
+<p><small>环境录音来自 <a href="https://opengameart.org/content/park-ambiences">Thimras</a>、<a href="https://opengameart.org/content/crows-singing">IgnasD</a>、<a href="https://opengameart.org/content/large-wings-flap">AntumDeluge 与 dave.des</a>、<a href="https://opengameart.org/content/tree-creaking">AntumDeluge 与 Department64</a>（CC0）及 <a href="https://commons.wikimedia.org/wiki/File:Hemlock_stream.ogg">Dirtslayer</a>（公有领域）。</small></p>
+</main>
+<script src="../journey/hls.light.min.js"></script>
+<script>
+const films=[{"slug": "vale", "title": "霜河谷 · 晨风", "sub": "8K 云层 / 板岩河岸 / 林间微风", "desc": "从雪线沿着花径下山，过木桥，看晨光照进河谷。", "duration": "1:00", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/c6ab151dd57d201b8fd6ad5f976fa0ecc9b54ae5/vale/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-daybreak-83386e779915/vale.mp4", "cues": [[0, "雪线"], [6, "烽火台"], [13, "花径"], [19, "河面"], [26, "上桥"], [32, "林犬"], [39, "飞鸟"], [46, "浅滩"], [53, "俯瞰山谷"]]}], f=films[0], el=id=>document.getElementById(id), m=el('movie'), jump=el('cues');
+function drawCues(f){
+ jump.replaceChildren();m.playbackRate=1;
+ const steps=f.cues||[];
+ for(const [s,title] of steps){
+  const b=document.createElement('button'),t=document.createElement('time');
+  t.textContent=Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');b.append(t,title);
+  b.onclick=()=>{m.currentTime=s;m.play().catch(()=>{})};jump.append(b)
+ }
+ const rate=document.createElement('button');rate.className='rate';jump.append(rate);
+ m.onratechange=()=>{rate.textContent=m.playbackRate===1?'半速细看':'恢复原速'};
+ rate.onclick=()=>{m.playbackRate=m.playbackRate===1 ? 0.5 : 1};m.onratechange();
+ m.ontimeupdate=()=>steps.forEach(([s],n)=>jump.children[n].setAttribute('aria-current',String(m.currentTime>=s&&(!steps[n+1]||m.currentTime<steps[n+1][0]))))
+}
+const url='media/'+f.slug+'/stream.m3u8';
+m.poster='media/'+f.slug+'/poster.jpg';el('save').href=f.download;drawCues(f);
+let hls=null;
+function rescue(){
+ const at=m.currentTime||0, playing=!m.paused;
+ if(hls){const prior=hls;hls=null;prior.destroy()}
+ m.onerror=()=>{el('notice').textContent='播放遇到问题，可下载原片观看。'};
+ m.src=f.fallback;
+ if(at)m.currentTime=at;
+ if(playing)m.play().catch(()=>{})
+}
+if(m.canPlayType('application/vnd.apple.mpegurl')){m.onerror=rescue;m.src=url}
+else if(window.Hls && Hls.isSupported()){
+ const h=hls=new Hls({startLevel:1,capLevelToPlayerSize:false,maxBufferLength:25});
+ h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&hls===h)rescue()});h.loadSource(url);h.attachMedia(m)
+}else rescue()
+</script></body></html>
