@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b20">
+<title>霜河谷 · 千峰道 | Heroes and Monsters</title>
+<style>
+:root{color-scheme:dark;--gold:#e5c092;--mist:#a8bbbd;--line:#b3cece29}
+*{box-sizing:border-box}body{margin:0;color:#f5f1e6;background:radial-gradient(ellipse at 24% 0%,#243c40,transparent 65%),#0d161b;min-height:100vh;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1580px;width:93%;margin:auto;padding-bottom:40px}
+a,button{color:inherit;text-decoration:none}a:hover,button:hover,summary:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+nav,header,footer,.bar,nav span{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav,footer,.bar{font-size:13px;color:var(--mist)}
+nav{padding:18px 0;border-bottom:1px solid var(--line)}
+nav span{font:14px Georgia,serif;letter-spacing:.17em;color:var(--gold)}
+header{align-items:end;flex-wrap:wrap;margin:25px 0 20px}
+h1,p{margin:0}h1{font:550 clamp(32px,4.5vw,59px)/1.24 STSong,SimSun,serif;letter-spacing:.07em}
+header p{color:var(--mist);font-size:14px;word-spacing:3px}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,19vw,280px);gap:clamp(20px,2vw,34px)}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111b1e;box-shadow:0 12px 34px #0005}
+.bar{padding:15px 0;flex-wrap:wrap}
+#current{font:18px STSong,SimSun,serif;color:#fff1d7;letter-spacing:.05em}
+#save,#notice{color:var(--gold)}
+#cues{display:grid;grid-template-rows:repeat(12,1fr);align-self:stretch}
+button{font:inherit;cursor:pointer;border:none;background:none}
+#cues button{display:grid;grid-template-columns:28px 1fr auto;align-items:center;font-size:14px;line-height:1.35;padding:5px 10px;border-bottom:1px solid var(--line);text-align:left}
+#cues button:first-child{border-top:1px solid var(--line)}
+#cues b{color:var(--gold);font:italic 14px Georgia}
+#cues time{color:var(--mist);font:12px ui-monospace,monospace}
+#cues button[aria-current=true]{color:#ffe4b9;background:linear-gradient(90deg,#94754149,#9475410a);box-shadow:inset 2px 0 var(--gold)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;flex-wrap:wrap}
+details{font-size:12px;color:var(--mist);margin-top:15px}summary{cursor:pointer}details a{color:var(--gold)}details p{max-width:80em;margin-top:5px}
+@media(max-width:970px){article{grid-template-columns:1fr;gap:8px}#cues{grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:0 10px}#cues button{padding:12px 7px}#cues button:first-child{border-top:none}nav span{font-size:11px;letter-spacing:.1em}header{margin:20px 0 15px}}
+@media(max-width:660px){#cues{grid-template-columns:repeat(2,1fr)}#cues button{font-size:13px;grid-template-columns:21px 1fr auto}#cues time{font-size:11px}header p{font-size:12px}nav svg{width:34px}.bar{font-size:12px}#current{font-size:16px}}
+</style></head><body><main>
+<nav><span><svg width="48" height="23" viewBox="0 0 48 23" aria-hidden="true" fill="none" stroke="currentColor"><path d="M1 20 13 8l4 4L24 2l8 11 4-5 11 12H1ZM9 20l8-8m15 1 6 7M20 8l4 2 3-3"/></svg>HEROES AND MONSTERS</span><a href="../../">全部演示 ↗</a></nav>
+<header><h1>霜河谷 · 千峰道</h1><p>UE5 外景试片　1.44 km²　/　1080p　/　01:12</p></header>
+<article>
+<section>
+<video id="movie" poster="media/vale/poster.jpg" playsinline controls preload="metadata" aria-label="霜河谷 · 千峰道"></video>
+<p id="notice" role="status"></p>
+<div class="bar"><span id="current"></span><button id="rate">半速细看</button><a id="save">下载 1080p 原片 ↓</a></div>
+</section>
+<aside id="cues" aria-label="十二处风景"></aside>
+</article>
+<footer><a href="../daybreak/">← 上一部　霜河谷 · 晨风</a><span>1,200 m × 1,200 m　 /　2026.12.16</span></footer>
+<details><summary>自然录音与声音设计</summary>
+<p>风声、林鸟和流水来自 Thimras 的 <a href="https://opengameart.org/content/park-ambiences">Park ambiences</a>。另使用 IgnasD 的 <a href="https://opengameart.org/content/crows-singing">Crows singing</a>、AntumDeluge 整理的 <a href="https://opengameart.org/content/large-wings-flap">Large Wings Flap</a> 和 <a href="https://opengameart.org/content/tree-creaking">Tree Creaking</a>（以上均为 CC0），以及 Dirtslayer 的公有领域录音 <a href="https://commons.wikimedia.org/wiki/File:Hemlock_stream.ogg">Hemlock stream</a>。洞中水滴与空间混响为本片制作。</p></details>
+</main>
+<script src="../journey/hls.light.min.js"></script>
+<script>
+const films=[{"slug": "vale", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/4b0979bdcea1f9dd92d4c0aa3b05388ccc259d4a/vale/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-highvale-4af7c6ad84a7/vale.mp4", "cover": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/4b0979bdcea1f9dd92d4c0aa3b05388ccc259d4a/vale/cover.jpg", "cues": [[0, "千峰晨光"], [6, "逆流入峡"], [12, "瀑布"], [18, "林中旧道"], [24, "林间溪桥"], [30, "风过花原"], [36, "松影山坳"], [42, "石窟入口"], [48, "洞中回望"], [54, "雪线"], [60, "日照曲流"], [66, "千峰全景"]]}], f=films[0], el=id=>document.getElementById(id), m=el('movie'), jump=el('cues');
+const url='media/'+f.slug+'/stream.m3u8',rate=el('rate'),cover=new Image(),pad=n=>String(n).padStart(2,'0');
+cover.onload=()=>{if(!m.currentTime)m.poster=f.cover};cover.src=f.cover;
+el('save').href=f.download;
+m.onratechange=()=>{rate.textContent=m.playbackRate===1?'半速细看':'恢复原速'};
+rate.onclick=()=>{m.playbackRate=m.playbackRate===1 ? .5 : 1};
+let active=-1,hls=null;
+function select(t){
+ const i=Math.max(0,Math.min(f.cues.length-1,Math.floor((t||0)/6)));
+ if(i===active)return;
+ if(active>=0)jump.children[active].setAttribute('aria-current','false');
+ active=i;jump.children[i].setAttribute('aria-current','true');
+ el('current').textContent=pad(i+1)+'　'+f.cues[i][1]
+}
+for(const [i,[s,title]] of f.cues.entries()){
+ const b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('time');
+ n.textContent=pad(i+1);t.textContent=Math.floor(s/60)+':'+pad(s%60);b.append(n,title,t);
+ b.onclick=()=>{select(s);m.currentTime=s;m.play().catch(()=>{})};jump.append(b)
+}
+m.ontimeupdate=()=>select(m.currentTime);select(0);
+function rescue(){
+ const at=m.currentTime||0, playing=!m.paused;
+ if(hls){const prior=hls;hls=null;prior.destroy()}
+ m.onerror=()=>{el('notice').textContent='播放遇到问题，可下载原片观看。'};
+ m.src=f.fallback;
+ if(at)m.currentTime=at;
+ if(playing)m.play().catch(()=>{})
+}
+if(m.canPlayType('application/vnd.apple.mpegurl')){m.onerror=rescue;m.src=url}
+else if(window.Hls&&Hls.isSupported()){
+ const h=hls=new Hls({startLevel:1,capLevelToPlayerSize:false,maxBufferLength:22});
+ h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&hls===h)rescue()});h.loadSource(url);h.attachMedia(m)
+}else rescue()
+</script></body></html>
