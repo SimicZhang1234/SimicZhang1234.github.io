@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111513"><title>哥布林矿牢 · Heroes and Monsters</title>
+<style>
+:root{color-scheme:dark;--c:#e5c08c;--s:#a7afa7;--line:#414239}*{box-sizing:border-box}
+body{margin:0;background:#101310;color:#f3ece1;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1510px,94%);margin:auto;padding-bottom:50px}a{color:inherit;text-decoration:none}a:hover{color:var(--c)}
+nav,header,footer,.details,.toolbar{display:flex;justify-content:space-between;gap:20px;align-items:center}
+nav{padding:21px 0;border-bottom:1px solid var(--line);color:var(--s);font-size:13px;letter-spacing:1px}nav span,.tag{color:var(--c);font:15px Georgia,serif;letter-spacing:2.5px}
+header{padding:34px 0 27px;align-items:end}h1,h2,p{margin:0}h1,h2{font-family:STSong,SimSun,serif;letter-spacing:.03em;font-weight:600}
+h1{font-size:clamp(32px,4.7vw,64px);line-height:1.2}h2{font-size:26px}.meta{color:var(--s);font-size:13px}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,26vw,380px);gap:27px}
+video{width:100%;aspect-ratio:16/9;display:block;background:black;object-fit:contain;box-shadow:0 14px 34px #0006}
+#player{min-width:0}.details{margin:21px 0 8px;flex-wrap:wrap;gap:8px}
+#desc{color:#c8c9bd;max-width:56em}.toolbar a{font-size:14px;color:var(--c);border-bottom:1px solid #9e754b}
+button{cursor:pointer;color:inherit;border:0;font:inherit;background:none;padding:0;text-align:left}button:focus-visible,a:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+#list{border-top:1px solid var(--line)}.pick{width:100%;display:grid;align-items:center;grid-template-columns:36% auto;gap:15px;padding:15px 7px;border-bottom:1px solid var(--line)}
+.pick:hover{background:#ffffff08}.pick[aria-current=true]{background:#2a2a20;box-shadow:inset 3px 0 var(--c)}.pick[aria-current=true] b{color:var(--c)}
+.cover{position:relative}.cover img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.cover small{position:absolute;right:4px;bottom:4px;background:#111b;color:white;font:12px/1.5 ui-monospace,monospace;padding:1px 5px}
+.pick b{display:block;font-size:17px;font-weight:550}.pick em{font-size:12px;font-style:normal;color:var(--s);display:block;margin-bottom:3px}.toolbar{margin:4px 0}.toolbar button{color:var(--s);font-size:14px}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:17px;font-size:13px;color:var(--s)}
+#notice{font-size:14px;color:var(--c);margin-top:10px}#notice:empty{display:none}
+#cues{display:flex;flex-wrap:wrap;gap:8px 17px;margin-top:16px;font-size:14px;color:#dad6ca}
+#cues button{border-bottom:1px solid #43463d;padding-bottom:3px}#cues button:hover,#cues button[aria-current=true]{border-color:var(--c);color:var(--c)}
+#cues time{color:var(--c);font-size:13px;font-variant-numeric:tabular-nums;margin-right:6px}#cues .rate{margin-left:auto;color:var(--c)}
+@media(max-width:930px){#layout{grid-template-columns:1fr;gap:21px}.pick{grid-template-columns:132px auto}.pick b{font-size:16px}.pick em{font-size:13px}.pick{padding:12px 9px}nav span{letter-spacing:1px;font-size:13px}nav{padding:16px 0}header{padding:21px 0 17px}.meta{font-size:12px}.details{margin-top:13px}h2{font-size:22px}.meta span{display:none}main{width:93%}footer{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head><body><main>
+<nav><a href="../../">← 全部演示</a><span>HEROES AND MONSTERS</span></nav>
+<header><h1>哥布林矿牢</h1><div class="meta"><span>UE5 试映 &nbsp; / &nbsp; </span>2026.12.16</div></header>
+<div id="layout"><section id="player">
+<video id="movie" playsinline controls preload="metadata" aria-label="矿牢预览"></video>
+<p id="notice" role="status"></p>
+<div class="details"><h2 id="title"></h2><div class="toolbar"><button id="next">下一段 →</button><a id="save">下载 1080p</a></div></div>
+<p id="desc"></p><div id="cues" role="group" aria-label="片段与播放速度"></div></section>
+<aside id="list" aria-label="选择片段"></aside></div>
+<footer><span>独立预览，未替换正式游戏。战斗片段包含虚构怪物的断肢画面。</span><span>英雄与怪物 · 圣骑士篇</span></footer>
+</main>
+<script src="../journey/hls.light.min.js"></script>
+<script>
+const films=[{"slug": "fighters", "title": "战士的三副面孔", "sub": "模型 · 动作对照", "desc": "左边是当前版，右边是新版。看覆面守卫怎样转头警戒、巡卫怎样打盹，再看轻装斥候进食和守卫出手。", "duration": "0:14", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cf50aeaa285c3f31fc69a50385b907c0eaaf979c/fighters/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-boneclan-61e101ff4b87/fighters.mp4", "cues": [[0, "警戒"], [2.64, "打盹"], [5.64, "进食"], [8.81, "近身突袭"]]}, {"slug": "shamans", "title": "矿井里的巫术", "sub": "萨满 · 施法对照", "desc": "两位萨满，三种法术。留意施法的起手、飞行轨迹和倒下的同伴重新站起的过程。", "duration": "0:47", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cf50aeaa285c3f31fc69a50385b907c0eaaf979c/shamans/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-boneclan-61e101ff4b87/shamans.mp4", "cues": [[0, "营地萨满"], [2.5, "原版毒弹"], [5.37, "新版毒弹"], [8.3, "原版蚀魂"], [10.33, "新版蚀魂"], [12.2, "打断施法"], [13.73, "祭坛萨满"], [16.23, "毒弹对照"], [19.17, "蚀魂对照"], [21.8, "原版招魂"], [31.17, "新版招魂"], [41.63, "营地受击"], [44.43, "祭坛受击"]]}, {"slug": "staff", "title": "近身交锋", "sub": "萨满 · 杖击对照", "desc": "保留萨满原有的杖击动作。对照两版造型在挥杖、命中和收势时的轮廓。", "duration": "0:10", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cf50aeaa285c3f31fc69a50385b907c0eaaf979c/staff/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-boneclan-61e101ff4b87/staff.mp4", "cues": [[0, "原版格挡与命中"], [4.433, "新版近身杖击"], [6.767, "双画面慢放"]]}, {"slug": "impact", "title": "落刃与重压", "sub": "战斗 · 击杀反馈", "desc": "冲锋下劈、天柱重压和化身横斩各有一段慢放。含怪物肢解画面。", "duration": "0:13", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cf50aeaa285c3f31fc69a50385b907c0eaaf979c/impact/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-boneclan-61e101ff4b87/impact.mp4", "cues": [[0, "冲锋下劈"], [3.067, "纵向慢放"], [4.767, "天柱重压"], [6.767, "重压慢放"], [8.667, "化身横断"], [10.633, "横断慢放"]]}, {"slug": "depths", "title": "深入矿牢", "sub": "洞穴 · 探索实录", "desc": "入口只有几名守卫。穿过营地和吊桥，萨满开始接连唤回倒下的战士。这趟实录里，萨满一共完成了 8 次复活。", "duration": "2:28", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cf50aeaa285c3f31fc69a50385b907c0eaaf979c/depths/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-boneclan-61e101ff4b87/depths.mp4", "cues": [[0, "雾岩入口"], [8.4, "初次招魂"], [22.9, "战旗营地"], [31.5, "连续复活"], [39.8, "重拾武器"], [63.4, "吊桥伏击"], [94.7, "祭坛围攻"], [124.1, "赤岩长廊"]]}, {"slug": "beacon", "title": "烽灯熄灭时", "sub": "序章 · 实时过场", "desc": "一辆送药的马车停在山下。圣骑士必须进矿，找回三位失踪的掌灯人。", "duration": "0:19", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cf50aeaa285c3f31fc69a50385b907c0eaaf979c/beacon/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-boneclan-61e101ff4b87/beacon.mp4", "cues": [[0, "烽灯"], [3.2, "药车"], [6.45, "矿牢"], [13.16, "进山"]]}, {"slug": "return", "title": "山口重燃", "sub": "尾声 · 实时过场", "desc": "三位掌灯人终于走出矿井。山脊上的烽灯再次亮起，山下的药车有了方向。", "duration": "0:11", "fallback": "https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/cf50aeaa285c3f31fc69a50385b907c0eaaf979c/return/fast.mp4", "download": "https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-boneclan-61e101ff4b87/return.mp4", "cues": [[0, "出井"], [4.85, "重燃"], [7.77, "启程"]]}], el=id=>document.getElementById(id), m=el('movie'), list=el('list');
+let current=-1, hls=null, fallback=false;
+const jump=el('cues');
+function drawCues(f){
+ jump.replaceChildren();m.playbackRate=1;
+ const steps=f.cues||[];
+ for(const [s,title] of steps){
+  const b=document.createElement('button'),t=document.createElement('time');
+  t.textContent=Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');b.append(t,title);
+  b.onclick=()=>{m.currentTime=s;m.play().catch(()=>{})};jump.append(b)
+ }
+ const rate=document.createElement('button');rate.className='rate';jump.append(rate);
+ m.onratechange=()=>{rate.textContent=m.playbackRate===1?'半速细看':'恢复原速'};
+ rate.onclick=()=>{m.playbackRate=m.playbackRate===1 ? 0.5 : 1};m.onratechange();
+ m.ontimeupdate=()=>steps.forEach(([s],n)=>jump.children[n].setAttribute('aria-current',String(m.currentTime>=s&&(!steps[n+1]||m.currentTime<steps[n+1][0]))))
+}
+for(const [i,f] of films.entries()){
+ const b=document.createElement('button');b.className='pick';b.innerHTML='<span class="cover"><img alt="" src="media/'+f.slug+'/poster.jpg"><small>'+f.duration+'</small></span><span><em>'+String(i+1).padStart(2,'0')+'　'+f.sub+'</em><b>'+f.title+'</b></span>';
+ b.onclick=()=>choose(i);list.append(b)
+}
+function choose(i){history.pushState(null,'','#'+films[i].slug);select(i,true);if(innerWidth<=930)el('player').scrollIntoView({block:'start'})}
+function fromHash(){return Math.max(0,films.findIndex(f=>'#'+f.slug===location.hash))}
+function select(i,play){
+ if(i===current){if(play)m.play().catch(()=>{});return}
+ current=i;const f=films[i];m.pause();if(hls){hls.destroy();hls=null}m.onerror=null;m.removeAttribute('src');m.load();fallback=false;
+ for(const [j,b] of Array.from(list.children).entries())b.setAttribute('aria-current',String(i===j))
+ el('title').textContent=f.title;el('desc').textContent=f.desc;el('notice').textContent='';el('save').href=f.download;
+ el('next').textContent=i===films.length-1?'回到首段 ↺':'下一段 →';m.poster='media/'+f.slug+'/poster.jpg';m.setAttribute('aria-label',f.title);
+ drawCues(f);const url='media/'+f.slug+'/stream.m3u8';
+ function start(){if(play&&i===current)m.play().catch(()=>{})}
+ function rescue(){if(i!==current)return;if(fallback){el('notice').textContent='播放遇到问题，可下载原片观看。';return}
+ fallback=true;if(hls){hls.destroy();hls=null}m.src=f.fallback;m.onerror=()=>{if(i===current)el('notice').textContent='播放遇到问题，可下载原片观看。'};start()}
+ if(m.canPlayType('application/vnd.apple.mpegurl')){m.src=url;m.onerror=rescue;start()}
+ else if(window.Hls&&Hls.isSupported()){const h=hls=new Hls({startLevel:1,capLevelToPlayerSize:false,maxBufferLength:25});h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal&&hls===h)rescue()});h.loadSource(url);h.attachMedia(m);start()}
+ else rescue()
+}
+el('next').onclick=()=>choose((current+1)%films.length);window.onpopstate=()=>select(fromHash(),false);window.onhashchange=window.onpopstate;select(fromHash(),false)
+</script></body></html>
+
