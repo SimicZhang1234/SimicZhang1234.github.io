@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨夜追踪 · 神圣骑士的第一关 / 霜河谷</title>
+<style>
+:root{color-scheme:dark;--gold:#dfbd86;--fog:#abc3c9;--line:#a5cbd633}
+body{margin:0;color:#e3edeb;background:radial-gradient(ellipse at 25% -15%,#25424d,transparent 56%),#090f15;font:16px/1.8 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:clamp(20px,4vw,60px) 5vw 8vh}
+nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer,summary{font-size:14px;color:var(--fog)}
+a{color:var(--gold);text-decoration:none}a:hover,a:focus-visible{text-decoration:underline}
+small{letter-spacing:.23em;font-size:11px}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;font-weight:500;margin:0}
+h1{font-size:clamp(30px,4.3vw,63px);letter-spacing:.08em;line-height:1.35;margin:35px 0 12px}
+h1 span{font-size:.49em;letter-spacing:.09em;color:var(--gold);display:inline-block}
+p{margin:0 0 18px;color:var(--fog)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#02060a;box-shadow:0 15px 50px #0006;outline:1px solid var(--line)}
+.chapters{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0}
+button{color:var(--fog);background:transparent;border:0;border-bottom:2px solid transparent;font:inherit;font-size:14px;padding:6px 0;cursor:pointer}
+button time{font-variant-numeric:tabular-nums;opacity:.78;margin-right:6px}
+button:hover,button[aria-current=true]{color:var(--gold);border-bottom-color:currentColor}
+footer{padding:18px 0 24px}
+details{border-block:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;color:var(--gold)}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:16px 5%;padding:24px 0 4px}
+h2{font-size:23px;margin-bottom:12px}b{color:#f1e7d5;font-weight:500}section p{font-size:15px}
+</style></head>
+<body><main>
+<nav><a href="../../">‹ 全部演示</a><small>HEROES AND MONSTERS</small></nav>
+<h1>雨夜追踪 <span>神圣骑士的第一关</span></h1>
+<p>霜河谷的雨夜。山脚下散落的货物，让骑士认出了失踪车队的去向。</p>
+<video id="film" aria-label="雨夜追踪 · 神圣骑士的第一关" poster="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/e664278d8057a1ed600f43cfecc601099d0e967f/p.jpg" playsinline controls preload="metadata"></video>
+<div class="chapters" role="group" aria-label="跳转到章节"><button type="button" data-at="0.000"><time>0:00</time>雨夜追踪</button><button type="button" data-at="9.500"><time>0:09</time>车队遇袭</button><button type="button" data-at="24.000"><time>0:24</time>第一人称入洞</button><button type="button" data-at="48.067"><time>0:48</time>石颚现身</button><button type="button" data-at="84.067"><time>1:24</time>打开牢笼</button><button type="button" data-at="88.867"><time>1:28</time>晨光归谷</button></div>
+<footer><span>雨夜开场　/　第一人称入洞与实战剪辑　/　营救结局</span><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/hm-rainwatch-8f5a9c40ccc2/Rainwatch.mp4">下载原片 ↓</a></footer>
+<details><summary>查看两段过场的分镜与触发点（含结局）</summary>
+<article><section><h2>雨夜 · 开场 24 秒</h2>
+<p><b>0–9.5 秒 · 选择神圣骑士</b>　远景交代洞口，镜头跟近。雨落在甲片上，脚步停下，骑士俯身查看散落的货物。</p>
+<p><b>9.5–19 秒 · 车队遇袭</b>　切回载货马车和赶车人。车轮声被刀响打断，车队成员倒地，哥布林拖走女精灵。</p>
+<p><b>19–24 秒 · 回到洞口</b>　雨声重新盖过打斗声。骑士低声说 “Hold on. I’m coming.” 镜头转入第一人称，由玩家进洞。</p>
+</section><section><h2>归途 · 结尾 16.8 秒</h2>
+<p><b>0–4.8 秒 · 首领倒下后按 F 开笼</b>　笼门打开，乐声响起。镜头跟随女精灵起身，走出笼门。</p>
+<p><b>4.8–9.3 秒 · 天明</b>　切回同一处岩檐。两人走出洞口，山谷的环境声渐强。</p>
+<p><b>9.3–16.8 秒 · 回家</b>　女精灵轻声说 “Thank you.” 骑士答道 “Let’s get you home.” 镜头拉远，留下两人归谷的背影。</p>
+</section></article></details>
+</main><script src="../journey/hls.light.min.js"></script>
+<script>
+const v=document.getElementById("film"),p="https://raw.githubusercontent.com/SimicZhang1234/simiczhang1234.github.io/e664278d8057a1ed600f43cfecc601099d0e967f/",u=p+"a.m3u8";
+const buttons=[...document.querySelectorAll('[data-at]')];
+function mark(){const i=buttons.filter(b=>+b.dataset.at<=v.currentTime+.04).length-1;buttons.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)))}
+v.addEventListener('timeupdate',mark);mark();
+for(const b of buttons)b.onclick=()=>{
+ const jump=()=>{v.currentTime=+b.dataset.at};
+ if(v.readyState)jump();else v.addEventListener('loadedmetadata',jump,{once:true});
+ v.play().catch(()=>{});
+};
+let h,fallback=false;
+function mp4(){
+ if(fallback)return;
+ fallback=true;
+ const t=v.currentTime,playing=!v.paused;
+ v.onerror=null;
+ if(h)h.destroy();
+ v.src=p+"b.mp4";
+ if(t>0)v.currentTime=t;
+ if(playing)v.play().catch(()=>{});
+}
+if(window.Hls&&Hls.isSupported()){
+ h=new Hls({maxBufferLength:22});
+ h.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)mp4()});
+ h.loadSource(u);
+ h.attachMedia(v);
+}else if(v.canPlayType("application/vnd.apple.mpegurl")){v.onerror=mp4;v.src=u}
+else mp4();
+</script></body></html>
