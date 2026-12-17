@@ -43,7 +43,7 @@ def main():
     for name, path in files:
         if not name.startswith('demo/paladin/') or name.startswith(PROTECTED):
             continue
-        if path.suffix.lower() not in {'.jpg', '.jpeg'} or path.stat().st_size < 300_000:
+        if path.suffix.lower() not in {'.jpg', '.jpeg'} or path.stat().st_size < 150_000:
             continue
         old_size = path.stat().st_size
         temporary = path.with_name(path.name + '.optimized')
