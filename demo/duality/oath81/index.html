@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f11">
+<title>圣骑士 · 雨夜追踪 ｜ Heroes and Monsters 8.1</title>
+<style>
+*{box-sizing:border-box}html{background:#0b0f11;color:#ede9df;color-scheme:dark;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif;scroll-padding-top:20px}body{margin:auto;max-width:1250px;padding:0 clamp(14px,4vw,65px) 60px;background:radial-gradient(ellipse 76% 26% at 48% 0%,#223036,transparent)}
+a{color:#dfc294;text-underline-offset:5px;text-decoration-thickness:1px}nav,header,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}nav{font-size:14px;border-bottom:1px solid #b4aba637;padding:18px 0}nav a{text-decoration:none}nav b{font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.15em;color:#e2d7bd}header{align-items:end;margin:26px 0 16px}header div{color:#cfb58c;font-size:12px;font-weight:600;letter-spacing:.18em}h1,h2{font-family:"Songti SC","SimSun",serif;letter-spacing:.06em;font-weight:500;color:#f3e6cd;font-size:clamp(28px,4vw,45px);line-height:1.25;margin:6px 0 0}h2{font-size:clamp(23px,3vw,33px)}
+video{width:100%;max-height:73vh;background:#000;aspect-ratio:16/9;display:block;object-fit:contain;box-shadow:0 15px 38px #0006;outline:1px solid #e5c89735}
+section{margin-bottom:56px}section+section{border-top:1px solid #b4aba637}p{font-size:15px;color:#b8c3c4;margin:.35em 0 1em}
+label,small{color:#bac4c5;font-size:14px}button, select{border:1px solid #989b9661;font:inherit;background:#141b1f;color:#f1e7d2;cursor:pointer;border-radius:4px;padding:6px 12px}select{margin-left:6px}button:hover,button[aria-current],a:hover{color:#fed89d;border-color:#d3b87e;background:#4a40293d}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #e9c68b}
+.bar{margin:16px 0}.marks{display:flex;flex-wrap:wrap;gap:8px}button{font-size:14px}button span{font-variant-numeric:tabular-nums;color:#dcb87c;margin-right:9px}.msg:empty{display:none}.msg{color:#fec27f}figure{margin:0}figure img{width:100%;height:auto;display:block}figcaption{margin:12px 0 20px;color:#b7c0c1}footer{margin-top:25px}
+@media(max-width:650px){nav b{width:100%;font-size:12px}header{margin:20px 0 14px}.bar{margin:12px 0}.marks{display:grid;grid-template-columns:repeat(2,1fr)}button{text-align:left;padding:7px 9px;font-size:13px}section{margin-bottom:36px}small{font-size:13px}select{padding:5px}}
+</style>
+<nav><b>Heroes and Monsters &nbsp; / &nbsp; 8.1</b><a href="../../">← 全部视频</a><a href="#warren">巢穴精修预览 ↓</a><a href="#compare">同机位对比 ↓</a></nav>
+<main>
+<section id="oath">
+<header><div>PALADIN &nbsp; / &nbsp; 01<h1>圣骑士 · 雨夜追踪</h1></div><small>完整试玩　05:47</small></header>
+<video controls playsinline preload="metadata" poster="oath.jpg" aria-label="圣骑士第一关完整试玩"></video>
+<div class="bar"><small>游戏原声　·　最高 1080p</small></div>
+<div class="marks" aria-label="试玩章节"></div>
+</section>
+<section id="warren">
+<header><div>DEEP WARREN &nbsp; / &nbsp; 02<h2>哥布林巢穴 · 精修预览</h2></div><small>独立试拍　01:05</small></header>
+<p>这一版尚未实装。沿营地、地下祭坛和石拱门走进首领大厅，看看清理过的通道、王座与两侧挂旗。</p>
+<video controls playsinline preload="none" poster="warren.jpg" aria-label="巢穴与首领大厅精修预览"></video>
+<div class="bar"><small>环境原声　·　最高 1080p</small></div>
+<div class="marks" aria-label="巢穴章节"></div>
+</section>
+<figure id="compare"><h2>同机位对照</h2>
+<figcaption>左侧为游戏原版，右侧为精修预览。<a href="compare.jpg" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+<a href="compare.jpg"><img loading="lazy" src="compare.jpg" alt="四组巢穴同角度对照，左侧原版，右侧预览"></a></figure>
+</main><footer><a href="#oath">回到完整试玩 ↑</a></footer>
+<script src="../journey/hls.light.min.js"></script>
+<script>
+const marks={oath:[[0,'雨夜追踪'],[14.8,'进入巢穴'],[59.8,'天使化身'],[83.4,'营地遭遇'],[144,'地下祭坛'],[229.1,'矿牢深处'],[263.1,'石颚登场'],[303.6,'暴怒'],[333.8,'营救精灵'],[338.5,'重返河谷']],warren:[[0,'洞口'],[14,'营地'],[33,'地下祭坛'],[41,'石拱门'],[46,'首领大厅'],[58,'王座']]};
+const videos=[...document.querySelectorAll('video')];
+for(const v of videos){
+ const s=v.parentNode,id=s.id,src=id+'/stream.m3u8',bar=s.querySelector('.bar'),buttons=[],err=document.createElement('p');
+ err.className='msg';err.role='status';bar.after(err);
+ let player=null,waiting=null,ready=false,attempt=0;
+ function setpos(){if(waiting!==null&&v.readyState>=1){v.currentTime=waiting;waiting=null}}
+ v.addEventListener('loadedmetadata',setpos);
+ v.addEventListener('playing',()=>{err.textContent='';attempt=0});
+ v.addEventListener('play',()=>{for(const w of videos)if(w!==v)w.pause();if(player)player.startLoad(waiting??v.currentTime)});
+ function failure(){err.textContent='播放中断，请检查网络后刷新重试。'}
+ if(window.Hls&&Hls.isSupported()){
+   player=new Hls({autoStartLoad:false,startLevel:1,maxBufferLength:18,backBufferLength:18,maxMaxBufferLength:36});
+   const label=document.createElement('label');label.textContent='清晰度';
+   const q=document.createElement('select');q.add(new Option('自动','-1'));label.append(q);bar.append(label);
+   player.on(Hls.Events.MANIFEST_PARSED,()=>{ready=true;player.levels.forEach((l,i)=>q.add(new Option(l.height+'p',i)));if(!v.paused)player.startLoad(waiting??v.currentTime)});
+   q.onchange=()=>{player.nextLevel=+q.value};
+   player.on(Hls.Events.LEVEL_SWITCHED,(_,d)=>{q.options[0].text='自动 · '+player.levels[d.level].height+'p'});
+   player.on(Hls.Events.ERROR,(_,d)=>{if(!d.fatal)return;if(attempt++<2){if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&ready){player.startLoad(waiting??v.currentTime);return}if(d.type===Hls.ErrorTypes.MEDIA_ERROR){player.recoverMediaError();return}}failure()});
+   player.loadSource(src);player.attachMedia(v);
+ }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;v.addEventListener('error',failure)}else{err.textContent='请用 Safari、Chrome 或 Edge 播放。'}
+ marks[id].forEach(([t,title],i)=>{
+   const b=document.createElement('button'),c=document.createElement('span');c.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'); b.append(c,title);
+   b.onclick=()=>{waiting=t;setpos();v.play().catch(()=>{err.textContent='请轻触播放器继续。'});if(v.getBoundingClientRect().top<0)v.scrollIntoView({block:'center'})};
+   s.querySelector('.marks').append(b);buttons.push(b)
+ });
+ v.addEventListener('timeupdate',()=>buttons.forEach((b,i)=>{if(v.currentTime>=marks[id][i][0]&&v.currentTime<(marks[id][i+1]?.[0]??Infinity))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}));
+}
+</script>
+</html>
