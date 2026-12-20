@@ -43,12 +43,12 @@ def main():
     for name, path in files:
         if not name.startswith('demo/paladin/') or name.startswith(PROTECTED):
             continue
-        if path.suffix.lower() not in {'.jpg', '.jpeg'} or path.stat().st_size < 150_000:
+        if path.suffix.lower() not in {'.jpg', '.jpeg'} or path.stat().st_size < 88_000:
             continue
         old_size = path.stat().st_size
         temporary = path.with_name(path.name + '.optimized')
         with Image.open(path) as image:
-            image.convert('RGB').save(temporary, 'JPEG', quality=82, optimize=True)
+            image.convert('RGB').save(temporary, 'JPEG', quality=79, optimize=True, progressive=True)
         new_size = temporary.stat().st_size
         if new_size < old_size:
             temporary.replace(path)
