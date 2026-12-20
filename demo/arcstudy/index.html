@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arc Study · 三组特效对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0d12;color:#e2e7ef;font:15px/1.52 system-ui,'Microsoft Yahei',sans-serif}main{width:min(1800px,95vw);margin:0 auto;padding:25px 0 30px}header,nav,.tools,.controls,footer,.top{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{margin-bottom:19px}h1{margin:0;font-size:clamp(20px,2.1vw,33px);font-weight:570;letter-spacing:1px}small,.readout{color:#94a9c0;font:12px/1.5 Consolas,monospace;letter-spacing:1.4px}.brand{font:600 12px/1.8 Consolas,monospace;color:#90d7bd;letter-spacing:3px}a{color:#afc1e4;text-decoration:none}a:hover{color:white;text-decoration:underline}button,select{font:inherit;color:#c3d0e4;border:1px solid #2a3240;background-color:#111821;border-radius:6px;padding:8px 13px;cursor:pointer}button:hover,button:focus-visible,select:hover{border-color:#938cce;color:white}button[aria-pressed=true]{color:#e1dcff;background:#292740;border-color:#6c659c}nav button{border-radius:40px;font-size:14px;padding:9px 22px}.top{margin:12px 0}.top span{color:#8ddfc7}#now{font-size:17px}.screen{background:#06080b;border:1px solid #253144;border-radius:9px;overflow:hidden}video{display:block;width:100%;max-height:64vh;aspect-ratio:2560 / 776;background:black}.tools{padding:10px 14px;background:#111720}.controls{justify-content:flex-start}.tools button,.tools select{padding:6px 12px;background:#1b2330;font-size:14px}.tools button[aria-pressed=true]{color:#86dabf;border-color:#5c9b86}.tools input{width:100%;accent-color:#b8b0f7;margin:2px 0;cursor:pointer}.time{font:14px/1.3 Consolas,monospace;color:#aebbd2}section{margin-top:20px}#shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}.cue img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:#0b1016;margin-bottom:7px}.cue{padding:7px 8px 10px;display:flex;flex-direction:column;align-items:start;gap:2px;font-size:15px;text-align:left}.cue small{font-size:12px;letter-spacing:0}.cue[aria-pressed=true] small{color:#bbb0f0}footer{margin-top:24px;padding-top:15px;border-top:1px solid #283141;color:#8999b1;font-size:13px}footer nav{gap:18px}#alert{font-size:14px;color:#ffbe9f}#play{min-width:74px;color:#b8edda}#loop{min-width:94px}@media(max-width:680px){main{padding-top:12px}.tools{padding:7px}.tools button,.tools select,nav button{padding:6px 8px}.tools,.controls{gap:5px}.tools .time{font-size:12px}#shots{grid-template-columns:repeat(2,1fr)}.cue{font-size:14px}.readout{font-size:10px}}
+#stage{position:relative;cursor:pointer}#glass{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#stage:fullscreen{display:grid;place-items:center;background:#06080b}#stage:fullscreen video{max-height:100vh}#zoom{white-space:nowrap}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}video{object-fit:contain}a,button,select{touch-action:manipulation}button{user-select:none;-webkit-user-select:none}#glass{touch-action:none}
+.rail{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:14px;gap:8px}
+.rail a{padding:8px 0}.rail .highlight{color:#b0f0da;padding:9px 15px;background:#16352f;border:1px solid #316258;border-radius:50px}
+.hint{display:flex;align-items:center;justify-content:space-between;color:#9caec4;gap:8px;margin:9px 0 0;font-size:13px;flex-wrap:wrap}.hint a{padding:4px 0;color:#9ce1cc}
+#stage video:fullscreen{width:100%;height:100%;max-height:100vh;object-fit:contain}
+#stage video:-webkit-full-screen{width:100%;height:100%;max-height:100vh;object-fit:contain}
+#alert:not(:empty){margin:8px 0}
+@media(max-width:680px){
+ main{width:94vw;padding:8px 0 calc(20px + env(safe-area-inset-bottom))}
+ .rail{margin:0 0 5px}.rail .highlight{padding:9px 12px}.brand{font-size:10px;letter-spacing:2px}
+ header>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;flex-direction:row-reverse;justify-content:flex-end}
+ header{margin:0;gap:12px}#takes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+ #takes button{padding:5px 1px;font-size:clamp(12px,3.45vw,15px);min-height:41px}
+ .top{margin:10px 1px 7px}#now{font-size:15px}.readout{font-size:10px;letter-spacing:.5px}
+ .tools{padding:3px 7px 7px}.tools input{height:24px;margin:0}.tools button,.tools select{padding:3px;min-height:41px;min-width:0;font-size:14px;text-align:center}
+ .controls{display:grid;width:100%;grid-template-columns:repeat(3,1fr) auto}.controls+.controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tools .time{font-size:clamp(11px,3.25vw,14px);letter-spacing:-.6px;white-space:nowrap;text-align:right}
+ #play,#loop{min-width:0}.hint{font-size:12px}.hint a{padding:8px 2px}section{margin-top:10px}#shots{grid-template-columns:repeat(2,minmax(0,1fr))}.cue{min-width:0}.cue img{display:block;min-width:0}
+ footer nav{gap:10px 20px}footer a{padding:8px 0}
+}
+@media(max-width:350px){#takes button{font-size:11px}.tools button,.tools select{font-size:13px}.readout{letter-spacing:0}}
+dialog{border:1px solid #435165;border-radius:12px;background:#101623;color:#e4e8f5;width:min(96vw,1330px);max-width:96vw;padding:12px}dialog::backdrop{background:#02050be6}dialog nav{margin:0 0 12px}dialog a{font-size:13px}dialog button{min-height:40px}#reel{max-height:75dvh}video::-webkit-media-controls-panel{font-size:initial}
+</style></head>
+<body><main>
+<nav class="rail"><a href="../">← 演示目录</a><a class="highlight" href="#highlights" id="showReel">▶　29 秒精选</a></nav>
+<header><div><div class="brand">ARC STUDY　 /　 UE 5.8</div><h1>战斗特效对照</h1></div>
+<nav id="takes" aria-label="视频选择"><button data-k="A">A　技能与附魔</button><button data-k="B">B　元素与圣光</button><button data-k="D">C　龙与水盾</button></nav></header>
+<div class="top"><div id="now"></div><div class="readout" id="frame"></div></div>
+<div class="screen">
+<div id="stage"><video id="film" preload="metadata" playsinline webkit-playsinline aria-label="左侧参考录屏，右侧 UE 5.8 实拍"></video><canvas id="glass" hidden aria-hidden="true"></canvas></div>
+<div class="tools"><input id="bar" type="range" min="0" step="1" aria-label="逐帧定位">
+<div class="controls"><button id="play">播放</button><button id="back" title="上一帧">−1 帧</button><button id="next" title="下一帧">+1 帧</button>
+<span class="time" id="clock"></span></div>
+<div class="controls"><button id="loop" aria-pressed="false">单段循环</button>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value=".75">0.75 ×</option><option value="1" selected>1 ×</option></select>
+<select id="version" aria-label="清晰度与视角"><option value="Quick">流畅对照</option><option value="Compare">高清对照</option><option value="UE">单看 UE</option></select><button id="mute">静音</button><button id="zoom" aria-pressed="false" title="在任意一侧移动鼠标，同步放大左右画面">局部 2.5×</button><button id="fit">全屏</button></div></div></div>
+<div class="hint"><span id="legend">左侧 · 原片录屏　 /　 右侧 · UE 5.8</span><a id="direct" href="#">下载本版 MP4 ↓</a></div>
+<noscript><p>请启用 JavaScript 查看全部对照。<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/Highlights.mp4">下载 29 秒精选</a>　<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/DragonPreview.mp4">下载巨龙片段</a></p></noscript>
+<div id="alert" role="status"></div>
+<section><div id="shots" aria-label="技能章节"></div></section>
+<footer><div>参考录屏已静音。UE 特效独立制作，音效为原创合成。开启局部放大后，在任一侧拖动即可同步查看。电脑上可按空格播放，方向键逐帧。</div>
+<nav><a href="../">返回目录</a><a id="youtube" target="_blank" rel="noopener">原片 ↗</a><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/DragonPreview.mp4">巨龙 MP4 ↓</a><a id="board">整组截图</a></nav></footer></main>
+<dialog id="reelBox" aria-labelledby="reelTitle"><nav><strong id="reelTitle">29 秒精选</strong><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/Highlights.mp4">下载 MP4 ↓</a><button id="closeReel">返回对照</button></nav><video id="reel" controls playsinline preload="none"></video><p id="reelStatus" role="status"></p></dialog>
+<script src="../duality/journey/hls.light.min.js"></script>
+<script>
+const cuts={
+ A:{id:'AZiuNvRrM3E',first:105,end:1671,shots:[[105,'绯红连斩'],[236,'雷击 · 正面'],[340,'雷击 · 反打'],[450,'弓手连射'],[557,'连环陨石'],[773,'紫焰连斩'],[977,'金色投枪'],[1105,'冰晶爆发'],[1225,'重锤裂地'],[1352,'血球射线'],[1459,'附魔 · 三刃'],[1569,'附魔 · 翼与链']]},
+ B:{id:'7rOs5R8lTnA',first:132,end:1836,shots:[[132,'引力火球'],[343,'冰风暴'],[696,'熔岩弓'],[875,'水球爆裂'],[1040,'金翼降临'],[1210,'炎刃地裂'],[1440,'圣印重锤'],[1645,'冰枪雷暴']]},
+ D:{id:'HTPbHeqstT0',first:0,end:1479,shots:[[0,'双臂速射'],[112,'机甲光束炮'],[204,'绯红三连击'],[304,'星涡投射'],[477,'潮汐护盾'],[649,'巨龙召唤'],[967,'俯视 · 绯红飞弹'],[1089,'俯视 · 星涡投射'],[1194,'白光贯射'],[1260,'俯视 · 潮汐护盾']]}
+};
+const get=id=>document.getElementById(id), v=get('film'), bar=get('bar');
+let key='A',shot=0,loop=false,last=0,loaded=false;
+const fmt=n=>String(Math.floor(n/1800)).padStart(2,'0')+':'+String(Math.floor(n/30)%60).padStart(2,'0')+'.'+String(Math.floor(100*(n%30)/30)).padStart(2,'0');
+const mediaBase='https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/';
+function stem(k,mode){return k==='D'?{Quick:'CompareQuick',Compare:'LeftRight',UE:'ArcStudy_All'}[mode]:k+'_'+mode}
+function path(k,mode){const name=stem(k,mode);return mediaBase+name+(name==='CompareQuick'?'.mp4':'/index.m3u8')}
+let stream=null,generation=0,playingBlob='',abortStream;
+async function mp4Blob(src,signal){
+ async function bytes(address){
+  const r=await fetch(address,{signal});if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();
+ }
+ if(src.endsWith('.mp4'))return new Blob([await bytes(src)],{type:'video/mp4'});
+ const manifest=new TextDecoder().decode(await bytes(src));
+ const files=['init.mp4',...manifest.trim().split(/\r?\n/).filter(s=>/^f\d+\.m4s$/.test(s))];
+ if(files.length<2)throw Error('Missing fragments');
+ const chunks=[];let pos=0;
+ async function worker(){while(pos<files.length){const i=pos++;chunks[i]=await bytes(new URL(files[i],src))}}
+ await Promise.all([worker(),worker(),worker()]);
+ return new Blob(chunks,{type:'video/mp4'});
+}
+function stopStream(){
+ if(stream){stream.destroy();stream=null}
+ if(playingBlob){URL.revokeObjectURL(playingBlob);playingBlob=''}
+ if(abortStream){abortStream.abort();abortStream=null}
+}
+function startStream(src,autoplay){
+ const ticket=++generation;
+ v.onerror=null;stopStream();
+ const alert=get('alert');
+ let fellBack=false;
+ const fail=async()=>{
+  if(ticket!==generation||fellBack)return;
+  fellBack=true;
+  const resume=!v.paused||autoplay;
+  loaded=false;v.onerror=null;stopStream();
+  alert.textContent='正在缓冲完整片段，请稍候…';
+  try{
+   abortStream=new AbortController();
+   const b=await mp4Blob(src,abortStream.signal);
+   if(ticket!==generation)return;
+   alert.textContent='';
+   v.onerror=()=>{alert.textContent='播放失败，请切回流畅版或下载 MP4。'};
+   playingBlob=URL.createObjectURL(b);
+   v.src=playingBlob;v.load();if(resume)run()
+  }catch{if(ticket===generation)alert.textContent='视频加载失败，请检查网络后点上方组名重试。'}
+ };
+ v.onerror=fail;
+ if(src.endsWith('.m3u8')&&window.Hls&&Hls.isSupported()){
+  stream=new Hls({maxBufferLength:14,backBufferLength:14,startPosition:last/30,startFragPrefetch:true});
+  stream.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)fail()});
+  stream.loadSource(src);stream.attachMedia(v)
+ }else if(src.endsWith('.mp4')||v.canPlayType('application/vnd.apple.mpegurl')){
+  v.src=src;v.load()
+ }else fail();
+}
+get('direct').onclick=async e=>{
+ e.preventDefault();
+ const link=get('direct'),ticket=generation,mode=get('version').value;
+ if(link.dataset.busy==='1')return;
+ link.dataset.busy='1';link.textContent='准备文件…';
+ try{
+  const b=await mp4Blob(path(key,mode));if(ticket!==generation)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=stem(key,mode)+'.mp4';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),120000);
+ }catch{get('alert').textContent='文件准备失败，请检查网络后重试。'}
+ finally{link.dataset.busy='';link.textContent='下载本版 MP4 ↓'}
+};
+const reel=get('reel'), reelBox=get('reelBox');
+function showReel(play){
+ v.pause();
+ reelBox.showModal();
+ if(!reel.src){reel.poster=mediaBase+'Highlights.jpg';reel.src=mediaBase+'Highlights.mp4'}
+ if(play)reel.play().catch(()=>{});
+}
+get('showReel').onclick=e=>{e.preventDefault();showReel(true)};
+get('closeReel').onclick=()=>reelBox.close();
+reelBox.onclose=()=>{reel.pause();if(location.hash==='#highlights')history.replaceState(null,'',location.pathname)};
+reel.onerror=async()=>{
+ if(reel.src.startsWith('blob:'))return;
+ try{const data=await mp4Blob(mediaBase+'Highlights.mp4');reel.src=URL.createObjectURL(data)}
+ catch{get('reelStatus').textContent='精选加载失败，请检查网络后刷新。'}
+};
+
+
+function range(i){let m=cuts[key];return [m.shots[i][0]-m.first,(m.shots[i+1]?.[0]??m.end)-m.first]}
+function draw(n){
+ n=Math.min(+bar.max,Math.max(0,n));last=n;bar.value=n;
+ const m=cuts[key];shot=m.shots.length-1;while(shot>0&&m.shots[shot][0]-m.first>n)shot--;
+ get('clock').textContent=fmt(n)+' / '+fmt(+bar.max+1);
+ get('frame').textContent='FRAME  '+String(n).padStart(4,'0')+'   /   30 FPS';
+ get('now').textContent=String(shot+1).padStart(2,'0')+'　'+m.shots[shot][1];
+ Array.from(get('shots').children).forEach((e,i)=>e.setAttribute('aria-pressed',String(i===shot)));
+}
+function seek(n){draw(Math.round(n));if(loaded)v.currentTime=(last+.06)/30}
+function run(){v.play().catch(()=>{get('alert').textContent='请点播放继续，或下载本版 MP4。'})}
+function toggle(){if(v.paused)run();else v.pause()}
+function openFilm(k,n=0,autoplay=false){
+ v.pause();loaded=false;key=k;get('alert').textContent='';
+ const m=cuts[k],mode=get('version').value;
+ bar.max=m.end-m.first-1;get('shots').replaceChildren();
+ m.shots.forEach(([at,name],i)=>{
+  const e=document.createElement('button');e.className='cue';e.innerHTML='<img alt="" src="'+mediaBase+k+'_thumb'+String(i+1).padStart(2,'0')+'.jpg"><small>'+String(i+1).padStart(2,'0')+'　'+fmt(at-m.first)+'</small>'+name;e.onclick=()=>{seek(at-m.first);run();if(stage.getBoundingClientRect?.().top<0)stage.scrollIntoView({block:'start'})};get('shots').append(e)
+ });
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+ get('board').href=mediaBase+k+'_Shots.jpg';get('youtube').href='https://www.youtube.com/watch?v='+m.id;
+ get('legend').textContent=mode==='UE'?'UE 5.8　 /　 原创特效':'左侧 · 原片录屏　 /　 右侧 · UE 5.8';
+ v.poster=mode==='UE'?'':mediaBase+stem(k,'Quick')+'.jpg';
+ v.style.aspectRatio=mode==='UE'?'16/9':'2560/776';draw(n);
+ v.onloadedmetadata=()=>{loaded=true;v.playbackRate=+get('speed').value;seek(last);if(autoplay&&v.paused)run()};
+ startStream(path(k,mode),autoplay)
+}
+function step(d){v.pause();seek(last+d)}
+// The two panels share normalized pointer coordinates. Never read pixels from local files.
+const glass=get('glass'),tool=get('zoom'),stage=get('stage');
+let zoomed=false,zx=.5,zy=.5,stale=true;
+function place(e){
+ if(!zoomed||!v.videoWidth)return;
+ const single=get('version').value==='UE',r=v.getBoundingClientRect(),w=v.videoWidth,h=v.videoHeight;
+ const ratio=Math.min(r.width/w,r.height/h),xx=(e.clientX-r.left-(r.width-w*ratio)/2)/ratio;
+ const yy=(e.clientY-r.top-(r.height-h*ratio)/2)/ratio;
+ const head=single?0:w*(56/2560),panel=w/(single?1:2);
+ zx=Math.min(.80,Math.max(.20,(xx-(xx>=panel&&!single?panel:0))/panel));
+ zy=Math.min(.80,Math.max(.20,(yy-head)/(h-head)));
+ stale=true;
+}
+function paintGlass(){
+ if(!zoomed||!loaded||!v.videoWidth||v.readyState<2||(!stale&&v.paused))return;
+ const single=get('version').value==='UE',w=v.videoWidth,h=v.videoHeight,heads=single?0:w*(56/2560),cell=w/(single?1:2),body=h-heads;
+ if(glass.width!==w||glass.height!==h){glass.width=w;glass.height=h}
+ const c=glass.getContext('2d');c.imageSmoothingQuality='high';
+ if(heads)c.drawImage(v,0,0,w,heads,0,0,w,heads);
+ for(let j=0;j<(single?1:2);j++)c.drawImage(v,(j+zx-.2)*cell,heads+(zy-.2)*body,.4*cell,.4*body,j*cell,heads,cell,body);
+ if(!single){c.fillStyle='#415366';c.fillRect(cell-1,0,2,h)}
+ stale=false;
+}
+tool.onclick=()=>{
+ zoomed=!zoomed;tool.setAttribute('aria-pressed',String(zoomed));glass.hidden=!zoomed;stale=true;zx=zy=.5;
+ stage.style.cursor=zoomed?'crosshair':'pointer';paintGlass();
+};
+stage.onpointermove=stage.onpointerdown=place;
+v.onloadeddata=()=>{stale=true;paintGlass()};
+v.onseeked=()=>{if(v.controls&&loaded)draw(Math.floor(v.currentTime*30+.002));stale=true;paintGlass()};
+glass.onclick=toggle;
+
+function update(){paintGlass();
+ if(loaded&&!v.paused&&!v.seeking){
+  let n=Math.floor(v.currentTime*30+.002);
+  const [a,b]=range(shot);if(loop&&n>=b){seek(a)}else if(n!==last)draw(n);
+ }
+ requestAnimationFrame(update)
+}
+v.onended=()=>{if(loop){seek(range(shot)[0]);run()}else draw(+bar.max)};
+v.onclick=()=>{if(!v.controls)toggle()};get('play').onclick=toggle;v.onplay=()=>{get('play').textContent='暂停';get('alert').textContent=''};v.onpause=()=>get('play').textContent='播放';
+
+get('back').onclick=()=>step(-1);get('next').onclick=()=>step(1);bar.oninput=()=>seek(+bar.value);
+get('loop').onclick=()=>{loop=!loop;get('loop').setAttribute('aria-pressed',String(loop))};
+get('mute').onclick=()=>{v.muted=!v.muted;get('mute').textContent=v.muted?'开声音':'静音'};
+function nativeExit(){
+ if(!document.fullscreenElement&&!document.webkitFullscreenElement&&!v.webkitDisplayingFullscreen)v.controls=false;
+}
+document.onfullscreenchange=nativeExit;
+document.onwebkitfullscreenchange=nativeExit;
+v.onwebkitendfullscreen=()=>{v.controls=false};
+get('fit').onclick=async()=>{
+ try{
+  if(zoomed&&stage.requestFullscreen){await stage.requestFullscreen();return}
+  v.controls=true;
+  if(v.webkitEnterFullscreen && !document.fullscreenEnabled){v.webkitEnterFullscreen();return}
+  if(v.requestFullscreen){await v.requestFullscreen();return}
+  if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();return}
+  if(v.webkitRequestFullscreen){v.webkitRequestFullscreen();return}
+  throw Error('fullscreen');
+ }catch{
+  v.controls=false;get('alert').textContent='此浏览器不支持当前全屏模式。可下载 MP4 使用系统播放器。'
+ }
+};
+get('speed').onchange=e=>v.playbackRate=+e.target.value;
+get('version').onchange=()=>openFilm(key,last,!v.paused);
+document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{openFilm(e.dataset.k,e.dataset.k==='D'?649:0);history.replaceState(null,'','#'+key)});
+document.onkeydown=e=>{if(reelBox.open||e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else step(e.code==='ArrowLeft'?-1:1)}
+};
+const parts=location.hash.slice(1).split('-');let k=Object.keys(cuts).includes(parts[0])?parts[0]:'A';
+openFilm(k,parts[1]&&Number.isFinite(Number(parts[1]))?Number(parts[1]):(k==='D'?649:0));if(location.hash==='#highlights')showReel(false);requestAnimationFrame(update);
+</script></body></html>
