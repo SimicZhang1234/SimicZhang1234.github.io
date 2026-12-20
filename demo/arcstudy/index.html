@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arc Study · 三组特效对照</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arc Study · 三组特效对照 · 第二版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0d12;color:#e2e7ef;font:15px/1.52 system-ui,'Microsoft Yahei',sans-serif}main{width:min(1800px,95vw);margin:0 auto;padding:25px 0 30px}header,nav,.tools,.controls,footer,.top{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{margin-bottom:19px}h1{margin:0;font-size:clamp(20px,2.1vw,33px);font-weight:570;letter-spacing:1px}small,.readout{color:#94a9c0;font:12px/1.5 Consolas,monospace;letter-spacing:1.4px}.brand{font:600 12px/1.8 Consolas,monospace;color:#90d7bd;letter-spacing:3px}a{color:#afc1e4;text-decoration:none}a:hover{color:white;text-decoration:underline}button,select{font:inherit;color:#c3d0e4;border:1px solid #2a3240;background-color:#111821;border-radius:6px;padding:8px 13px;cursor:pointer}button:hover,button:focus-visible,select:hover{border-color:#938cce;color:white}button[aria-pressed=true]{color:#e1dcff;background:#292740;border-color:#6c659c}nav button{border-radius:40px;font-size:14px;padding:9px 22px}.top{margin:12px 0}.top span{color:#8ddfc7}#now{font-size:17px}.screen{background:#06080b;border:1px solid #253144;border-radius:9px;overflow:hidden}video{display:block;width:100%;max-height:64vh;aspect-ratio:2560 / 776;background:black}.tools{padding:10px 14px;background:#111720}.controls{justify-content:flex-start}.tools button,.tools select{padding:6px 12px;background:#1b2330;font-size:14px}.tools button[aria-pressed=true]{color:#86dabf;border-color:#5c9b86}.tools input{width:100%;accent-color:#b8b0f7;margin:2px 0;cursor:pointer}.time{font:14px/1.3 Consolas,monospace;color:#aebbd2}section{margin-top:20px}#shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}.cue img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:#0b1016;margin-bottom:7px}.cue{padding:7px 8px 10px;display:flex;flex-direction:column;align-items:start;gap:2px;font-size:15px;text-align:left}.cue small{font-size:12px;letter-spacing:0}.cue[aria-pressed=true] small{color:#bbb0f0}footer{margin-top:24px;padding-top:15px;border-top:1px solid #283141;color:#8999b1;font-size:13px}footer nav{gap:18px}#alert{font-size:14px;color:#ffbe9f}#play{min-width:74px;color:#b8edda}#loop{min-width:94px}@media(max-width:680px){main{padding-top:12px}.tools{padding:7px}.tools button,.tools select,nav button{padding:6px 8px}.tools,.controls{gap:5px}.tools .time{font-size:12px}#shots{grid-template-columns:repeat(2,1fr)}.cue{font-size:14px}.readout{font-size:10px}}
 #stage{position:relative;cursor:pointer}#glass{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#stage:fullscreen{display:grid;place-items:center;background:#06080b}#stage:fullscreen video{max-height:100vh}#zoom{white-space:nowrap}
@@ -25,11 +25,13 @@ html{color-scheme:dark;-webkit-text-size-adjust:100%}video{object-fit:contain}a,
 }
 @media(max-width:350px){#takes button{font-size:11px}.tools button,.tools select{font-size:13px}.readout{letter-spacing:0}}
 dialog{border:1px solid #435165;border-radius:12px;background:#101623;color:#e4e8f5;width:min(96vw,1330px);max-width:96vw;padding:12px}dialog::backdrop{background:#02050be6}dialog nav{margin:0 0 12px}dialog a{font-size:13px}dialog button{min-height:40px}#reel{max-height:75dvh}video::-webkit-media-controls-panel{font-size:initial}
+.rev{justify-content:flex-start;gap:6px;margin:-7px 0 12px}.rev button{font-size:13px;padding:7px 12px}.rev #swords{color:#f6dfba;background:#28231d;border-color:#574836}.rev output{margin-left:auto;color:#9edecf;font-size:13px}.rev [aria-pressed=true]+output{color:#b5c3dc}
 </style></head>
 <body><main>
 <nav class="rail"><a href="../">← 演示目录</a><a class="highlight" href="#highlights" id="showReel">▶　29 秒精选</a></nav>
-<header><div><div class="brand">ARC STUDY　 /　 UE 5.8</div><h1>战斗特效对照</h1></div>
+<header><div><div class="brand">ARC STUDY　 /　 UE 5.8　 /　 R2</div><h1>战斗特效对照</h1></div>
 <nav id="takes" aria-label="视频选择"><button data-k="A">A　技能与附魔</button><button data-k="B">B　元素与圣光</button><button data-k="D">C　龙与水盾</button></nav></header>
+<nav class="rev" aria-label="版本对比"><button id="swords">▶　三刃附魔</button><button id="swap" aria-pressed="false">切到初版</button><output id="revision">正在看第二版</output></nav>
 <div class="top"><div id="now"></div><div class="readout" id="frame"></div></div>
 <div class="screen">
 <div id="stage"><video id="film" preload="metadata" playsinline webkit-playsinline aria-label="左侧参考录屏，右侧 UE 5.8 实拍"></video><canvas id="glass" hidden aria-hidden="true"></canvas></div>
@@ -40,12 +42,12 @@ dialog{border:1px solid #435165;border-radius:12px;background:#101623;color:#e4e
 <select id="speed" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value=".75">0.75 ×</option><option value="1" selected>1 ×</option></select>
 <select id="version" aria-label="清晰度与视角"><option value="Quick">流畅对照</option><option value="Compare">高清对照</option><option value="UE">单看 UE</option></select><button id="mute">静音</button><button id="zoom" aria-pressed="false" title="在任意一侧移动鼠标，同步放大左右画面">局部 2.5×</button><button id="fit">全屏</button></div></div></div>
 <div class="hint"><span id="legend">左侧 · 原片录屏　 /　 右侧 · UE 5.8</span><a id="direct" href="#">下载本版 MP4 ↓</a></div>
-<noscript><p>请启用 JavaScript 查看全部对照。<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/Highlights.mp4">下载 29 秒精选</a>　<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/DragonPreview.mp4">下载巨龙片段</a></p></noscript>
+<noscript><p>请启用 JavaScript 查看全部对照。<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220-r2/Highlights.mp4">下载 29 秒精选</a>　<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220-r2/DragonPreview.mp4">下载巨龙片段</a></p></noscript>
 <div id="alert" role="status"></div>
 <section><div id="shots" aria-label="技能章节"></div></section>
 <footer><div>参考录屏已静音。UE 特效独立制作，音效为原创合成。开启局部放大后，在任一侧拖动即可同步查看。电脑上可按空格播放，方向键逐帧。</div>
-<nav><a href="../">返回目录</a><a id="youtube" target="_blank" rel="noopener">原片 ↗</a><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/DragonPreview.mp4">巨龙 MP4 ↓</a><a id="board">整组截图</a></nav></footer></main>
-<dialog id="reelBox" aria-labelledby="reelTitle"><nav><strong id="reelTitle">29 秒精选</strong><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/Highlights.mp4">下载 MP4 ↓</a><button id="closeReel">返回对照</button></nav><video id="reel" controls playsinline preload="none"></video><p id="reelStatus" role="status"></p></dialog>
+<nav><a href="../">返回目录</a><a id="youtube" target="_blank" rel="noopener">原片 ↗</a><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220-r2/DragonPreview.mp4">巨龙 MP4 ↓</a><a id="board">整组截图</a></nav></footer></main>
+<dialog id="reelBox" aria-labelledby="reelTitle"><nav><strong id="reelTitle">29 秒精选</strong><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220-r2/Highlights.mp4">下载 MP4 ↓</a><button id="closeReel">返回对照</button></nav><video id="reel" controls playsinline preload="none"></video><p id="reelStatus" role="status"></p></dialog>
 <script src="../duality/journey/hls.light.min.js"></script>
 <script>
 const cuts={
@@ -56,7 +58,8 @@ const cuts={
 const get=id=>document.getElementById(id), v=get('film'), bar=get('bar');
 let key='A',shot=0,loop=false,last=0,loaded=false;
 const fmt=n=>String(Math.floor(n/1800)).padStart(2,'0')+':'+String(Math.floor(n/30)%60).padStart(2,'0')+'.'+String(Math.floor(100*(n%30)/30)).padStart(2,'0');
-const mediaBase='https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220/';
+const polishedBase='https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/arcstudy-media-20261220-r2/';
+const priorBase=polishedBase.replace('-r2/','/');let mediaBase=polishedBase;
 function stem(k,mode){return k==='D'?{Quick:'CompareQuick',Compare:'LeftRight',UE:'ArcStudy_All'}[mode]:k+'_'+mode}
 function path(k,mode){const name=stem(k,mode);return mediaBase+name+(name==='CompareQuick'?'.mp4':'/index.m3u8')}
 let stream=null,generation=0,playingBlob='',abortStream;
@@ -124,7 +127,7 @@ const reel=get('reel'), reelBox=get('reelBox');
 function showReel(play){
  v.pause();
  reelBox.showModal();
- if(!reel.src){reel.poster=mediaBase+'Highlights.jpg';reel.src=mediaBase+'Highlights.mp4'}
+ if(!reel.src){reel.poster=polishedBase+'Highlights.jpg';reel.src=polishedBase+'Highlights.mp4'}
  if(play)reel.play().catch(()=>{});
 }
 get('showReel').onclick=e=>{e.preventDefault();showReel(true)};
@@ -132,7 +135,7 @@ get('closeReel').onclick=()=>reelBox.close();
 reelBox.onclose=()=>{reel.pause();if(location.hash==='#highlights')history.replaceState(null,'',location.pathname)};
 reel.onerror=async()=>{
  if(reel.src.startsWith('blob:'))return;
- try{const data=await mp4Blob(mediaBase+'Highlights.mp4');reel.src=URL.createObjectURL(data)}
+ try{const data=await mp4Blob(polishedBase+'Highlights.mp4');reel.src=URL.createObjectURL(data)}
  catch{get('reelStatus').textContent='精选加载失败，请检查网络后刷新。'}
 };
 
@@ -235,6 +238,17 @@ document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{openFilm(e.datas
 document.onkeydown=e=>{if(reelBox.open||e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
  if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else step(e.code==='ArrowLeft'?-1:1)}
 };
+get('swap').onclick=()=>{
+ const prior=mediaBase===polishedBase;
+ mediaBase=prior?priorBase:polishedBase;
+ get('swap').textContent=prior?'切到第二版':'切到初版';
+ get('swap').setAttribute('aria-pressed',String(prior));
+ get('revision').textContent=prior?'正在看初版':'正在看第二版';
+ openFilm(key,last,!v.paused);
+};
+function bladeMode(){get('version').value='UE';loop=true;get('loop').setAttribute('aria-pressed','true')}
+get('swords').onclick=()=>{bladeMode();openFilm('A',1354,true);history.replaceState(null,'','#A-1354')};
+if(location.hash==='#A-1354')bladeMode();
 const parts=location.hash.slice(1).split('-');let k=Object.keys(cuts).includes(parts[0])?parts[0]:'A';
 openFilm(k,parts[1]&&Number.isFinite(Number(parts[1]))?Number(parts[1]):(k==='D'?649:0));if(location.hash==='#highlights')showReel(false);requestAnimationFrame(update);
 </script></body></html>
