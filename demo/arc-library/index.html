@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#101114">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Arc Study · 技能审片室</title>
-<link rel="stylesheet" href="style.css?v=4.1">
-<script defer src="data.js?v=4.2"></script>
-<script defer src="app.js?v=4.1"></script>
+<link rel="stylesheet" href="style.css?v=4.3">
+<script defer src="data.js?v=4.3"></script>
+<script defer src="app.js?v=4.3"></script>
 </head>
 <body>
 <header class="mast">
@@ -23,7 +23,7 @@
    <div class="row"><b>技能列表</b><span id="count"></span><button class="mobile square" id="closeLibrary" aria-label="关闭列表"><i data-i="close"></i></button></div>
    <div class="search"><i data-i="search"></i><input type="search" placeholder="技能名、编号、作者" id="search" aria-label="查找技能" autocomplete="off"></div>
    <div id="sources" class="chips" aria-label="选择原片"></div>
-   <div class="row"><select id="group" aria-label="原片名称"></select><select id="filter" aria-label="审阅状态"><option value="all">全部状态</option><option value="pending">未定稿</option><option value="revise">待修改</option><option value="approved">已定稿</option><option value="missing">待制作</option></select></div>
+   <div class="row"><select id="group" aria-label="原片名称"></select><select id="filter" aria-label="审阅状态"><option value="all">全部状态</option><option value="pending">未定稿</option><option value="revise">待修改</option><option value="approved">已定稿</option><option value="main">原片分段</option><option value="extra">加拍与近景</option></select></div>
   </div>
   <div id="entries"></div>
   <div class="libempty" id="empty" hidden>没有匹配的技能<button id="reset">清除筛选</button></div>
@@ -71,6 +71,7 @@
     <div id="notice" role="status" hidden></div>
    </div>
   </section>
+  <nav id="takes" aria-label="同一镜头的不同版本" hidden></nav>
   <div class="attribution"><a id="credit" rel="noopener" target="_blank"></a><a id="compare" rel="noopener" target="_blank" hidden>旧版同屏<i data-i="external"></i></a></div>
   <section class="review">
    <div class="decision row">
@@ -88,7 +89,7 @@
 <dialog id="records">
  <div class="row"><b>审阅记录</b><button class="bare square" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
  <p id="stat"></p>
- <p>绿勾只标记你确认的这个版本。记录保存在当前浏览器，换设备前请导出，再到新设备导入。导入时只合并编号和版本相同、时间更新的记录。</p>
+ <p>原片分段与加拍分开计数。绿勾只标记你确认的这个版本。记录保存在当前浏览器，换设备前请导出，再到新设备导入。导入时只合并编号和版本相同、时间更新的记录。</p>
  <div class="row"><button id="export"><i data-i="save"></i>导出 JSON</button><button id="import"><i data-i="upload"></i>导入 JSON</button></div>
  <input id="json" type="file" accept=".json,application/json" hidden>
  <p id="result" role="status"></p>

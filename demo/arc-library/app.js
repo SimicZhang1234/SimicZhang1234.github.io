@@ -27,7 +27,8 @@ let toastTimer;
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
 function status(text){$('notice').textContent=text;$('notice').hidden=!text}
 if(!window.ARC?.effects?.length){status('未加载到技能列表，请刷新页面。');return}
-const {sources,effects}=window.ARC;
+const {sources,effects:primary,extras=[]}=window.ARC;
+const effects=primary.flatMap(e=>[e,...extras.filter(t=>t.parent===e.id)]);
 const groups=new Map(sources.map(s=>[s.id,s])),catalog=new Map(effects.map(e=>[e.id,e]));
 const schema='arc-study-review/1',reviews=new Map(),key=e=>schema+'/'+e.id+'/'+e.version;
 let selected,source,visible=effects,local=true;
@@ -50,7 +51,7 @@ function stats(){
  const a=effects.filter(e=>state(e)==='approved').length,b=effects.filter(e=>state(e)==='revise').length;
  $('bar').style.width=100*a/effects.length+'%';
  $('meter').textContent='已定稿 '+a+' / '+effects.length;
- $('stat').textContent=effects.length+' 段 · '+a+' 段已定稿 · '+b+' 段待修改 · '+reviews.size+' 条记录';
+ $('stat').textContent=primary.length+' 段原片 · '+extras.length+' 段加拍与近景 · '+a+' 段已定稿 · '+b+' 段待修改 · '+reviews.size+' 条记录';
 }
 function updateReview(loadNote=false){
  const r=reviews.get(selected.id),s=state(selected),ok=s==='approved',redo=s==='revise';
@@ -80,7 +81,8 @@ $('stamp').onclick=()=>{
 $('backup').onclick=()=>{pause();$('result').textContent='';stats();$('records').showModal()};
 $('close').onclick=()=>$('records').close();
 $('export').onclick=()=>{
- const payload=JSON.stringify({schema,reviews:Object.fromEntries(reviews)},null,2);
+ const pick=items=>Object.fromEntries(items.filter(e=>reviews.has(e.id)).map(e=>[e.id,reviews.get(e.id)]));
+ const payload=JSON.stringify({schema,reviews:pick(primary),extras:pick(extras)},null,2);
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([payload],{type:'application/json'}));
  a.download='arc-reviews-'+new Date().toISOString().slice(0,10)+'.json';
@@ -93,7 +95,8 @@ $('json').onchange=async ev=>{
   if(file.size>8000000)throw Error();
   const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
   if(!data||data.schema!==schema||!data.reviews||typeof data.reviews!=='object'||Array.isArray(data.reviews))throw Error();
-  const entries=Object.entries(data.reviews);
+  if(data.extras!=null&&(typeof data.extras!=='object'||Array.isArray(data.extras)))throw Error();
+  const entries=[...Object.entries(data.reviews).filter(([id])=>!catalog.get(id)?.parent),...Object.entries(data.extras||{}).filter(([id])=>catalog.get(id)?.parent)];
   let n=0;
   for(const [id,r] of entries){
    const e=catalog.get(id),prev=reviews.get(id);
@@ -118,7 +121,10 @@ function makeItem(e){
  const dur=Math.max(.01,e.end-e.start);
  const info=e.id+'  ·  '+dur.toFixed(2)+' s';
  b.title=e.title;b.onclick=()=>visit(e);
- const placeholder=el('i','');icon(placeholder,'film');still.append(placeholder);
+ const placeholder=e.parent?el('strong','takeBadge',e.label):el('i','');
+ if(!e.parent)icon(placeholder,'film');
+ still.append(placeholder);
+ if(e.parent)b.classList.add('takeEntry');
  if(e.thumb){
   const img=new Image();img.loading='lazy';img.decoding='async';img.alt='';img.onerror=()=>img.remove();
   img.src=e.thumb;still.append(img);
@@ -137,8 +143,8 @@ function renderList(reset=true){
  const h=document.createDocumentFragment();let prev;
  visible=effects.filter(e=>{
   const s=groups.get(e.group);
-  return (!g||e.group===g)&&(f==='all'||(f==='missing'?!e.video:f===state(e)))&&
-   q.every(k=>[e.title,e.note,e.id,e.version,s.title,s.author,s.video].join(' ').toLowerCase().includes(k));
+  return (!g||e.group===g)&&(f==='all'||(f==='extra'?!!e.parent:f==='main'?!e.parent:f===state(e)))&&
+   q.every(k=>[e.title,e.note,e.id,e.version,s.title,s.author,s.video,e.parent?'加拍':''].join(' ').toLowerCase().includes(k));
  });
  for(const e of visible){
   if(e.group!==prev){
@@ -427,6 +433,23 @@ function loadFilm(){
  $('filmHelp').textContent='可先查看目标片段并记录建议';
  $('solo').disabled=!e.video;
 }
+function showTakes(e){
+ const key=e.parent||e.id,bar=$('takes');
+ const takes=extras.filter(t=>t.parent===key);
+ bar.replaceChildren();bar.hidden=!takes.length;
+ if(!takes.length)return;
+ const root=catalog.get(key),pair=takes.find(t=>t.pair);
+ for(const t of [root,...takes]){
+  const button=el('button','',t.label||(pair?'初版':'同屏'));
+  press(button,e===t);button.title=t.title;button.onclick=()=>visit(t);
+  bar.append(button);
+ }
+ if(pair){
+  const a=el('a','','左旧右新 ↗');
+  a.href=pair.pair;a.target='_blank';a.rel='noopener';
+  bar.append(a);
+ }
+}
 function visit(e,fromHistory=false){
  browse(false);
  if(e===selected)return;
@@ -443,7 +466,7 @@ function visit(e,fromHistory=false){
  $('sourceLink').title=source.title;
  $('credit').textContent=[e.group,source.title,source.author].filter(Boolean).join('  ·  ');
  $('shotId').textContent=e.id;$('title').textContent=e.title;
- $('version').textContent=e.version||'—';
+ $('version').textContent=e.version||'—';showTakes(e);
  $('brief').textContent=e.note||'';$('brief').hidden=!e.note;
  $('compare').hidden=!e.compare;if(e.compare)$('compare').href=e.compare;
  document.title=e.id+' · '+e.title+' — Arc Study';

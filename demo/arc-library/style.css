@@ -206,3 +206,13 @@ body.immersive,body.browsing{overflow:hidden}
 #focusFrame:hover{background:#443523}
 .scrub input{min-width:42px;--fill:linear-gradient(to right,transparent calc(var(--hot) - 1px),#fff7d6 calc(var(--hot) - 1px),#fff7d6 calc(var(--hot) + 1px),transparent calc(var(--hot) + 1px)),linear-gradient(to right,var(--gold) var(--pct),#3c404b var(--pct))}
 @media(max-width:500px){#focusFrame{height:29px;padding:0 6px}.scrub{gap:7px}}
+
+#takes{display:flex;gap:6px;align-items:center;margin:12px 2px 0;flex-wrap:wrap}
+#takes button{font-size:13px;height:32px}
+#takes button[aria-pressed=true]{color:var(--gold);border-color:#735c3b;background:#2b2722}
+#takes a{margin-left:auto;font-size:13px;color:var(--gold)}
+.entry.takeEntry{padding-left:18px}
+.takeEntry .still{background:linear-gradient(135deg,#353131,#191b22);border:1px solid #4c443a}
+.takeBadge{color:var(--gold);letter-spacing:.04em;font-size:12px}
+@media(max-width:440px){#takes button{padding:0 10px}}
+
