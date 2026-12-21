@@ -29,12 +29,14 @@ button span{color:var(--gold);font:13px/1.4 ui-monospace,monospace}
 button:hover,button[aria-current]{background:#e1bd8211;border-color:var(--gold)}
 @media(max-width:830px){ol{grid-template-columns:repeat(2,1fr)}button{flex-direction:row;align-items:center;gap:9px;padding:12px 8px;font-size:14px}nav{font-size:14px}header{gap:5px}button span{font-size:12px}}
 @media(max-width:365px){button{flex-direction:column;gap:2px;align-items:start}}
+.quality{margin:12px 0 0;text-transform:none;letter-spacing:0;font-size:14px}#status{color:#c6baa5;font-size:14px}
 </style></head>
 <body><main>
 <nav><a href="../">← 演示目录</a><span>Heroes and Monsters</span></nav>
 <header><h1>洞穴回响</h1><p>圣骑士 8.4　·　游戏内实录　·　1080p　·　35 秒</p></header>
-<video controls playsinline preload="metadata" poster="steel.jpg" width="1920" height="1080" src="living-cavern-84.mp4" aria-label="圣骑士 8.4 洞穴环境交互"></video>
-<section><h2>跳转至镜头</h2><a href="living-cavern-84.mp4">直接播放 MP4 ↗</a></section>
+<video controls playsinline preload="metadata" poster="steel.jpg" width="1920" height="1080" aria-label="圣骑士 8.4 洞穴环境交互"><source src="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/f1eacd34b75a2750d78748a3a7bc633c448bba69/demo/living-cavern/living-cavern-84.mp4" type="video/mp4"><source src="mobile.mp4" type="video/mp4"></video>
+<nav class="quality"><a href="mobile.mp4" id="switch">切换至流畅版 720p</a><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/f1eacd34b75a2750d78748a3a7bc633c448bba69/demo/living-cavern/living-cavern-84.mp4">下载高清 MP4 ↗</a></nav><p id="status" role="status" hidden></p>
+<section><h2>跳转至镜头</h2></section>
 <ol><li><button data-t="0"><span>00:00</span>盔甲反光</button></li>
 <li><button data-t="3.07"><span>00:03</span>泥地脚印</button></li>
 <li><button data-t="6.74"><span>00:07</span>蕨叶拂动</button></li>
@@ -47,7 +49,41 @@ button:hover,button[aria-current]{background:#e1bd8211;border-color:var(--gold)}
 <li><button data-t="29.4"><span>00:29</span>营帐倒塌</button></li></ol></main>
 <script>
 const v=document.querySelector('video'),cuts=[...document.querySelectorAll('button')];
-for(const b of cuts)b.onclick=()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{});};
+const [hd,small]=Array.from(v.querySelectorAll('source'),s=>s.src);
+const toggle=document.getElementById('switch'),note=document.getElementById('status');
+let selected=hd, seekTo=null, wantsPlay=false;
+function updateMode(src){
+  selected=src;
+  toggle.href=src===hd?small:hd;
+  toggle.textContent=src===hd?'切换至流畅版 720p':'切换至高清版 1080p';
+  note.hidden=src===hd;
+  note.textContent=src===small?'正在使用流畅版 720p':'';
+}
+function change(src){
+  seekTo=seekTo??v.currentTime;
+  wantsPlay=wantsPlay||!v.paused;
+  updateMode(src);
+  v.src=src;
+  v.load();
+  if(wantsPlay)v.play().catch(()=>{});
+}
+toggle.onclick=e=>{e.preventDefault();change(toggle.href)};
+v.onplay=()=>{wantsPlay=true};
+v.onpause=()=>{if(v.readyState>0)wantsPlay=false};
+v.onloadedmetadata=()=>{
+  updateMode(v.currentSrc);
+  if(seekTo!==null){v.currentTime=seekTo;seekTo=null}
+};
+if(v.readyState>0)updateMode(v.currentSrc);
+v.onerror=()=>{
+  if(selected===hd)change(small);
+  else {note.hidden=false;note.textContent='网络暂时不可用，请重新加载或下载高清 MP4。'}
+};
+for(const b of cuts)b.onclick=()=>{
+  wantsPlay=true;
+  if(v.readyState>0){seekTo=null;v.currentTime=+b.dataset.t}else{seekTo=+b.dataset.t}
+  v.play().catch(()=>{});
+};
 function mark(){const active=cuts.filter(b=>+b.dataset.t<=v.currentTime).pop();for(const b of cuts){if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}}
 v.ontimeupdate=mark;mark();
 </script></body></html>
