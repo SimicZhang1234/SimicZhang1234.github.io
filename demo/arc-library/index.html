@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arc Study · 技能审片室</title>
+<link rel="stylesheet" href="style.css?v=4.1">
+<script defer src="data.js?v=4.1"></script>
+<script defer src="app.js?v=4.1"></script>
+</head>
+<body>
+<header class="mast">
+ <div class="logo"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M3 31 20 4l7 11M37 31 20 4l-7 11M10 31l10-16 10 16M4 24h32" stroke="currentColor" fill="none" stroke-width="1.75"/><path fill="currentColor" d="M20 21.5 24 25 20 32 16 25Z"/></svg><strong>ARC<span>STUDY</span></strong></div>
+ <span class="room">技能审片室</span>
+ <div class="totals"><span id="meter"></span><div class="progress" aria-hidden="true"><i id="bar"></i></div></div>
+ <button id="backup" class="bare"><i data-i="backup"></i>审阅记录</button>
+</header>
+<main>
+ <aside id="library" aria-label="技能列表">
+  <div class="libtools">
+   <div class="row"><b>技能列表</b><span id="count"></span><button class="mobile square" id="closeLibrary" aria-label="关闭列表"><i data-i="close"></i></button></div>
+   <div class="search"><i data-i="search"></i><input type="search" placeholder="技能名、编号、作者" id="search" aria-label="查找技能" autocomplete="off"></div>
+   <div id="sources" class="chips" aria-label="选择原片"></div>
+   <div class="row"><select id="group" aria-label="原片名称"></select><select id="filter" aria-label="审阅状态"><option value="all">全部状态</option><option value="pending">未定稿</option><option value="revise">待修改</option><option value="approved">已定稿</option><option value="missing">待制作</option></select></div>
+  </div>
+  <div id="entries"></div>
+  <div class="libempty" id="empty" hidden>没有匹配的技能<button id="reset">清除筛选</button></div>
+ </aside>
+ <article>
+  <div class="shotrow row">
+   <button class="mobile" id="openLibrary"><i data-i="list"></i>列表</button>
+   <span id="shotId" class="mono"></span><h1 id="title"></h1>
+   <button id="copy" class="bare square" aria-label="复制本段链接" title="复制本段链接"><i data-i="copy"></i></button>
+   <div class="steps"><button class="square" id="prev" aria-label="上一段" title="上一段 · ↑"><i data-i="up"></i></button><button class="square" id="next" aria-label="下一段" title="下一段 · ↓"><i data-i="down"></i></button></div>
+  </div>
+  <section id="stage" data-mode="both" aria-label="对照播放器">
+   <div class="row views">
+    <div class="tabs"><button id="both" aria-pressed="true"><i data-i="split"></i>对照</button><button id="target">原片</button><button id="solo">单看 UE</button></div>
+    <span id="sourceStatus" class="subtle"></span>
+    <button class="square bare" id="expand" title="切换全屏 · F" aria-label="切换全屏"><i data-i="expand"></i></button>
+   </div>
+   <div class="screens">
+    <div class="pane left">
+     <div class="eyebrow"><span>目标</span><a id="sourceLink" target="_blank" rel="noopener"><b id="sourceLabel"></b><i data-i="external"></i></a><time id="sourceTime"></time></div>
+     <div class="viewport">
+      <div id="iframe"></div>
+      <div class="blank" id="alt"><span id="ytInfo">正在连接原片播放器…</span><a id="ytLink" target="_blank" rel="noopener">在 YouTube 打开本段<i data-i="external"></i></a></div>
+     </div>
+    </div>
+    <div class="pane right">
+     <div class="eyebrow"><span>UE 版本</span><b id="version" class="mono"></b><a id="movieLink" target="_blank" rel="noopener">独立视频<i data-i="external"></i></a><time id="curFrame"></time></div>
+     <div class="viewport">
+      <video id="film" preload="metadata" muted playsinline></video>
+      <div id="noFilm" class="blank" hidden><i data-i="film"></i><b id="filmInfo">等待 UE 版本</b><span id="filmHelp">可先查看目标片段并记录建议</span><button id="retry">重新加载</button></div>
+     </div>
+    </div>
+   </div>
+   <div class="transport">
+    <div class="scrub"><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="逐帧定位"><button id="focusFrame" title="定位到关键帧 · K" aria-label="定位到关键帧">关键帧</button><span class="mono" id="clock"></span></div>
+    <div class="row controls">
+     <button id="play" aria-label="播放" title="播放或暂停 · 空格"><i data-i="play"></i><span>播放</span></button>
+     <button class="bare square" id="back" aria-label="上一帧" title="上一帧 · ←"><i data-i="back"></i></button>
+     <button class="bare square" id="forward" aria-label="下一帧" title="下一帧 · →"><i data-i="forward"></i></button>
+     <button class="square bare" id="loop" aria-label="片段循环" title="片段循环 · L" aria-pressed="true"><i data-i="loop"></i></button>
+     <select id="speed" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+     <span class="subtle" id="precision">UE 逐帧 · 原片近似定位</span>
+     <button class="square bare" id="audio" title="UE 声音" aria-label="开启 UE 声音" aria-pressed="false"><i data-i="mute"></i></button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+   </div>
+  </section>
+  <div class="attribution"><a id="credit" rel="noopener" target="_blank"></a><a id="compare" rel="noopener" target="_blank" hidden>旧版同屏<i data-i="external"></i></a></div>
+  <section class="review">
+   <div class="decision row">
+    <b>审阅意见</b><span id="state"></span>
+    <button id="revise" aria-pressed="false"><i data-i="edit"></i>待修改</button>
+    <button id="approve" aria-pressed="false"><i data-i="tick"></i><span>确认定稿</span></button>
+   </div>
+   <p id="brief" hidden></p>
+   <textarea maxlength="4000" id="note" rows="2" aria-label="审阅意见" placeholder="记录需要调整的动作、材质或节奏…" spellcheck="false"></textarea>
+   <div class="row util"><button id="stamp" class="bare"><i data-i="tag"></i>插入时间</button><span id="saved" role="status"></span></div>
+  </section>
+  <footer><span>← → 逐帧　↑ ↓ 切换片段　空格 播放　F 全屏</span><span>原片由 YouTube 提供，定位可能有偏差</span></footer>
+ </article>
+</main>
+<dialog id="records">
+ <div class="row"><b>审阅记录</b><button class="bare square" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
+ <p id="stat"></p>
+ <p>绿勾只标记你确认的这个版本。记录保存在当前浏览器，换设备前请导出，再到新设备导入。导入时只合并编号和版本相同、时间更新的记录。</p>
+ <div class="row"><button id="export"><i data-i="save"></i>导出 JSON</button><button id="import"><i data-i="upload"></i>导入 JSON</button></div>
+ <input id="json" type="file" accept=".json,application/json" hidden>
+ <p id="result" role="status"></p>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<noscript>请启用 JavaScript 后再打开审片室。</noscript>
+</body>
+</html>
