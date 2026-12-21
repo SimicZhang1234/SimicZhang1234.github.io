@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#101114">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Arc Study · 技能审片室</title>
-<link rel="stylesheet" href="style.css?v=5.0">
+<link rel="stylesheet" href="style.css?v=5.1">
 <script defer src="data.js?v=5.0"></script>
-<script defer src="app.js?v=5.0"></script>
+<script defer src="new-data.js?v=1"></script>
+<script defer src="app.js?v=5.1"></script>
 </head>
 <body class="inbox">
 <header class="mast">
@@ -23,18 +24,20 @@
   <h1 id="deskTitle">技能审片台</h1>
   <p id="syncState" role="status"></p>
  </div><button id="libraryBtn"><i data-i="list"></i>全部版本<span id="libraryCount" class="mono"></span></button></div>
+ <a id="newRefs" class="refLink" href="new.html"><strong>新增原片 J / K</strong><span class="refStats"></span><i data-i="external"></i></a>
  <div class="switcher" role="group" aria-label="审片分区">
   <button data-view="ready" aria-pressed="true">待我审阅 <span></span></button>
   <button data-view="notes">我的批注 <span></span></button>
   <button data-view="approved">已定稿 <span></span></button>
  </div>
  <div id="deskContent"></div>
- <div class="deskEnd"><span id="coverage"></span><button class="bare" id="dataBtn">导入与备份<i data-i="backup"></i></button></div>
+ <div class="deskEnd"><span id="coverage"></span><div class="row"><button class="bare" id="dataBtn">导入与备份<i data-i="backup"></i></button></div></div>
 </section>
 <main>
  <aside id="library" aria-label="技能列表">
   <div class="libtools">
    <div class="row"><b>技能列表</b><span id="count"></span><button class="mobile square" id="closeLibrary" aria-label="关闭列表"><i data-i="close"></i></button></div>
+   <a class="refLink" href="new.html"><strong>原片 J / K</strong><span class="refStats"></span><i data-i="external"></i></a>
    <div class="search"><i data-i="search"></i><input type="search" placeholder="技能名、编号、批注" id="search" aria-label="查找技能" autocomplete="off"></div>
    <div id="sources" class="chips" aria-label="选择原片"></div>
    <div class="row"><select id="group" aria-label="原片名称"></select><select id="filter" aria-label="审阅状态"><option value="ready">待我审阅</option><option value="notes">我的批注</option><option value="all">全部版本</option><option value="pending">未定稿</option><option value="revise">待修改</option><option value="approved">已定稿</option><option value="main">原片分段</option><option value="extra">加拍与近景</option></select></div>

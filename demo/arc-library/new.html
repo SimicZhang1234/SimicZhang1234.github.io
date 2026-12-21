@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arc Study · 新增原片</title>
+<link rel="stylesheet" href="style.css?v=5.1">
+<link rel="stylesheet" href="new.css?v=1">
+<script defer src="data.js?v=5.0"></script>
+<script defer src="new-data.js?v=1"></script>
+<script defer src="new.js?v=1"></script>
+</head>
+<body>
+<header class="mast">
+ <div class="logo"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M3 31 20 4l7 11M37 31 20 4l-7 11M10 31l10-16 10 16M4 24h32" stroke="currentColor" fill="none" stroke-width="1.75"/><path fill="currentColor" d="M20 21.5 24 25 20 32 16 25Z"/></svg><strong>ARC<span>STUDY</span></strong></div>
+ <a id="home" href="index.html">← 审片台</a>
+ <div class="totals" id="summary"></div>
+</header>
+<section id="empty" class="libempty" role="status">正在加载新增原片…</section>
+<main hidden>
+ <aside id="library" aria-label="新增原片">
+  <div class="libtools">
+   <div class="row"><b>新增原片</b><span id="count"></span></div>
+   <div class="tabs" role="group" aria-label="片段类型">
+    <button id="unique">待制作</button><button id="duplicates">已归并</button>
+   </div>
+   <div id="sources" role="group" aria-label="原片筛选"></div>
+  </div>
+  <div id="entries"></div>
+ </aside>
+ <article>
+  <div class="shotrow row">
+   <span id="shotId" class="mono"></span><h1 id="title"></h1>
+   <div class="steps">
+    <button id="prev" class="square" aria-label="上一段" title="上一段 · ↑"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+    <button id="next" class="square" aria-label="下一段" title="下一段 · ↓"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+   </div>
+  </div>
+  <section id="stage" aria-label="原片播放器">
+   <div class="eyebrow"><span id="group"></span><b id="sourceLabel"></b><time id="sourceTime"></time></div>
+   <div class="viewport">
+    <video id="reference" preload="metadata" playsinline muted hidden></video>
+    <div id="online" hidden></div>
+    <div class="blank" id="alt">
+     <span id="reason" role="status"></span>
+     <button id="connect" hidden>加载 YouTube 原片</button>
+     <a id="fallback" target="_blank" rel="noopener">在 YouTube 打开本段 ↗</a>
+    </div>
+   </div>
+   <div class="transport" hidden>
+    <div class="scrub">
+     <input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="逐帧定位">
+     <span class="mono" id="clock"></span>
+    </div>
+    <div class="row controls">
+     <button id="play" title="播放或暂停 · 空格">播放</button>
+     <button class="square bare" id="back" aria-label="上一帧" title="上一帧 · ←"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16m14-16L8 12l11 8z"/></svg></button>
+     <button class="square bare" id="forward" aria-label="下一帧" title="下一帧 · →"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M5 4l11 8-11 8z"/></svg></button>
+     <button class="bare" id="loop" title="片段循环 · L" aria-pressed="true">循环</button>
+     <select id="speed" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+     <span class="subtle" id="precision"></span>
+    </div>
+   </div>
+  </section>
+  <div class="attribution">
+   <span id="metadata"></span>
+   <a id="credit" target="_blank" rel="noopener">YouTube 原片 ↗</a>
+  </div>
+  <nav id="marks" aria-label="特效关键帧" hidden></nav>
+  <section class="review" aria-label="收录情况">
+   <div class="row"><b id="status"></b><span id="detail"></span></div>
+   <nav id="matches" aria-label="同一技能的其他片段" hidden></nav>
+  </section>
+  <footer><span>← → 逐帧　↑ ↓ 切换片段　空格 播放</span><span>仅供查阅，不进入待审列表</span></footer>
+ </article>
+</main>
+<noscript>请启用 JavaScript 后再查看新增原片。</noscript>
+</body>
+</html>

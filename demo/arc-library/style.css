@@ -282,3 +282,12 @@ body.inbox main,body:not(.inbox) #desk{display:none}
 .libraryOnly .mobile#openLibrary{display:none!important}
 @media(max-width:950px){.libraryOnly #library{height:calc(100dvh - 88px)}}
 
+.refLink{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #504536;background:#201e1c;border-radius:8px;text-decoration:none;color:var(--gold);font-size:14px;line-height:1.6}
+.refLink .refStats{color:#d1c8bb;font-size:13px}
+.refLink i{margin-left:auto}
+.refLink:hover,.refLink:focus-visible{background:#332c24;border-color:#a78551}
+#newRefs{margin-top:22px;padding:12px 16px;gap:16px}
+#newRefs+.switcher{margin-top:26px}
+#library .refLink{font-size:12px;gap:6px;padding:7px 8px}
+#library .refStats{font-size:12px}
+@media(max-width:440px){#newRefs{font-size:13px;padding:10px 8px;gap:7px}#newRefs .refStats{font-size:12px}.refLink svg{max-width:14px}}

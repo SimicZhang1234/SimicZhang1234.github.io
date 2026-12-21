@@ -44,6 +44,9 @@ function read(e){
 effects.forEach(read);
 
 // Keep the published site's existing browser keys. Only the loopback build writes to disk.
+const additions=window.ARC_NEW?.shots||[];
+const merged=additions.filter(s=>s.duplicateOf).length;
+if(additions.length)for(const stat of document.querySelectorAll('.refStats'))stat.textContent=(additions.length-merged)+' 段待制作 · '+merged+' 段已归并';
 const project=window.ARC.local===true && ['127.0.0.1','localhost'].includes(location.hostname);
 const hasNotes=e=>!!reviews.get(e.id)?.note.trim()||state(e)==='revise';
 const queued=e=>e.reviewReady===true&&!!e.video&&state(e)==='pending'&&!hasNotes(e);
@@ -127,7 +130,7 @@ function desktop(){
  const counts={ready:effects.filter(queued),notes:effects.filter(hasNotes),approved:effects.filter(e=>state(e)==='approved')};
  const list=counts[deskView].sort((a,b)=>(reviews.get(b.id)?.updated||'').localeCompare(reviews.get(a.id)?.updated||''));
  $('syncState').textContent=syncLabel();
- $('coverage').textContent=(project?sources.filter(s=>s.ref).length+' / '+sources.length+' 部本地参考':sources.length+' 部参考')+'　·　'+primary.length+' 个分段　·　'+extras.length+' 个加拍与近景';
+ $('coverage').textContent='已有 UE 版本　·　'+(project?sources.filter(s=>s.ref).length+' / '+sources.length+' 部本地参考':sources.length+' 部参考')+'　·　'+primary.length+' 个分段　·　'+extras.length+' 个加拍与近景';
  $('libraryCount').textContent=effects.length;
  for(const b of document.querySelectorAll('[data-view]')){
   press(b,b.dataset.view===deskView);
