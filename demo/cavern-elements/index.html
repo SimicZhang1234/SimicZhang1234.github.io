@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>洞穴回响 · 水、风与火 · 圣骑士 8.4 | Heroes and Monsters</title>
+<meta name="theme-color" content="#101619">
+<meta property="og:title" content="圣骑士 8.4 · 洞穴回响 · 水、风与火">
+<meta property="og:description" content="28 秒 游戏内实录 · 钢甲映光、冷暖交界、石径扬尘、侧风掠过、施法瞬间、炉火与飞灰、暗河受击、浅滩余波">
+<meta property="og:image" content="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/6329ab5845a432f2e6eb33a97d55abe58b35251d/tools/media/cavern-elements/poster.jpg">
+<link rel="icon" href="../../img/icon.png">
+<style>
+:root{color-scheme:dark;--gold:#e1bd82;--line:#ffffff21;--mist:#bacac6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f1ebe0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+ background:radial-gradient(ellipse at 0 0,#20383a,transparent 56%),
+ radial-gradient(ellipse at 100% 14%,#39291f,transparent 50%),#0e1214}
+main{width:min(1120px,92vw);margin:auto;padding:18px 0 46px}
+nav,header,.quality,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+nav{color:var(--gold);font:small-caps 16px Georgia,serif;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:14px system-ui,sans-serif;letter-spacing:normal;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.split:focus-within{outline:2px solid #a6e0ff;outline-offset:3px}
+header{align-items:baseline;margin:20px 0}
+h1{margin:0;font:600 clamp(1.38rem,5vw,2.55rem)/1.4 "Songti SC","STZhongsong","SimSun",serif;letter-spacing:.05em}
+p{margin:0;font-size:14px;color:var(--mist)}
+video{display:block;width:100%;height:auto;max-height:72vh;aspect-ratio:16/9;background:#050706;
+ outline:1px solid #e1bd8255;border-radius:5px;box-shadow:0 14px 36px #0005}
+.quality{padding:10px 0;border-bottom:1px solid var(--line)}
+#status{margin-right:auto;color:var(--mist);font-size:14px}
+#slow{width:auto;height:auto;min-height:44px;display:inline-flex;flex-direction:row;align-items:center;
+ gap:8px;padding:8px 13px;font-size:14px;white-space:nowrap;color:var(--gold)}
+#slow[aria-pressed="true"]{background:var(--gold);color:#101619;border-color:var(--gold)}
+#slow::before{content:"";width:5px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;
+ transform:rotate(45deg) translateY(-1px);visibility:hidden}
+#slow[aria-pressed="true"]::before{visibility:visible}
+h2{font:500 15px system-ui;letter-spacing:.12em;margin:20px 0 12px}
+ol{display:grid;list-style:none;padding:0;margin:0;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(184px,100%),1fr))}
+button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;height:100%;
+ padding:10px 14px;background:#ffffff05;border:1px solid var(--line);border-radius:4px;
+ color:inherit;font:15px/1.5 system-ui,sans-serif;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+button span{font:13px/1.5 ui-monospace,monospace;color:var(--gold)}
+button:hover,button[aria-current]{background:#e1bd8211;border-color:var(--gold)}
+button[aria-current]{box-shadow:inset 3px 0 var(--gold)}
+details{margin:22px 0 10px;border-block:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:14px;padding:15px 4px;list-style:none;cursor:pointer;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{color:var(--gold)}
+summary::before{content:"";flex:none;width:19px;height:16px;border:1px solid var(--gold);border-radius:3px;
+ background:linear-gradient(to right,#e1bd8244 46%,var(--gold) 46% 54%,transparent 54%)}
+summary::after{content:"";flex:none;margin:0 6px 4px auto;width:8px;height:8px;border:solid var(--gold);
+ border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);margin-block:5px 0}
+figure{display:grid;grid-template-columns:minmax(0,700px) minmax(280px,1fr);align-items:center;
+ gap:clamp(20px,3vw,40px);margin:4px 0 24px}
+.split{position:relative;aspect-ratio:14/9;overflow:hidden;border-radius:4px;background:#070b0c;
+ --split:50%;isolation:isolate;user-select:none;-webkit-user-select:none}
+.split img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.split img[src="on.webp"]{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.split small{position:absolute;top:10px;inset-inline-start:10px;padding:3px 10px;font-size:13px;
+ border-radius:3px;background:#080e10e0;color:#fff4dc}
+.split small+small{inset-inline-start:auto;right:10px}
+.divider{position:absolute;left:var(--split);top:0;bottom:0;transform:translateX(-50%);
+ border-left:2px solid #ffe6b7;box-shadow:0 0 5px #000}
+.split svg{position:absolute;top:50%;left:clamp(22px,var(--split),100% - 22px);transform:translate(-50%,-50%);
+ filter:drop-shadow(0 2px 4px #0009)}
+.split input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;
+ appearance:none;-webkit-appearance:none;touch-action:pan-y pinch-zoom}
+.split input::-webkit-slider-runnable-track{height:100%}
+.split input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
+.split input::-moz-range-thumb{border:none;width:1px;height:100%}
+.views{display:flex;gap:6px;margin:10px 0 16px}
+.views button{display:block;min-height:44px;padding:8px 2px;font-size:14px;text-align:center}
+.views button[aria-pressed="true"]{background:#e1bd821c;border-color:var(--gold);color:var(--gold)}
+figcaption p{line-height:1.85}
+#hint{color:#f1ebe0}
+.originals{display:flex;gap:24px;margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:900px){figure{grid-template-columns:1fr;max-width:700px;margin-inline:auto;gap:12px}
+ .views{margin:6px 0 10px}}
+@media(max-width:700px){
+ nav{font-size:14px}main{padding-top:6px}header{margin:12px 0 16px}
+ ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ button{flex-direction:row;align-items:center;gap:9px;padding:11px 9px;font-size:14px}
+ button span{font-size:12px}
+ .quality{display:grid;grid-template-columns:auto auto;gap:0 8px;padding-bottom:0}
+ #slow{justify-self:start}#status,.quality a:last-child{margin:0;justify-self:end;text-align:right}}
+@media(max-width:365px){button{flex-direction:column;align-items:flex-start;gap:2px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← 演示目录</a><span lang="en">Heroes and Monsters</span></nav>
+<header><h1>洞穴回响 · 水、风与火</h1><p>圣骑士 8.4　·　游戏内实录　·　28 秒</p></header>
+<video controls playsinline preload="metadata" poster="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/6329ab5845a432f2e6eb33a97d55abe58b35251d/tools/media/cavern-elements/poster.jpg" width="1920" height="1080" aria-label="洞穴回响 · 水、风与火">
+<source src="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/6329ab5845a432f2e6eb33a97d55abe58b35251d/tools/media/cavern-elements/elements84.mp4" type="video/mp4">
+<source src="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/6329ab5845a432f2e6eb33a97d55abe58b35251d/tools/media/cavern-elements/elements84-lite.mp4" type="video/mp4">
+</video>
+<div class="quality">
+<button id="slow" type="button" aria-pressed="false" hidden>0.5× 慢放</button>
+<span id="status" role="status">高清版 1080p</span>
+<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/6329ab5845a432f2e6eb33a97d55abe58b35251d/tools/media/cavern-elements/elements84-lite.mp4" id="switch">切换至流畅版 720p</a>
+<a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/6329ab5845a432f2e6eb33a97d55abe58b35251d/tools/media/cavern-elements/elements84.mp4">下载高清 MP4 ↗</a>
+</div>
+<section aria-labelledby="shots" hidden>
+<h2 id="shots">跳转至镜头</h2>
+<p>石径扬尘、施法瞬间和暗河受击由技能触发。衣摆、火盆和浅滩用单次冲击单独测试，慢放能看清布料回摆、火星和水纹。</p>
+<ol>
+<li><button type="button" data-t="0.0"><span>00:00</span>钢甲映光</button></li>
+<li><button type="button" data-t="3.833"><span>00:04</span>冷暖交界</button></li>
+<li><button type="button" data-t="6.967"><span>00:07</span>石径扬尘</button></li>
+<li><button type="button" data-t="9.5"><span>00:10</span>侧风掠过</button></li>
+<li><button type="button" data-t="12.7"><span>00:13</span>施法瞬间</button></li>
+<li><button type="button" data-t="16.4"><span>00:16</span>炉火与飞灰</button></li>
+<li><button type="button" data-t="19.733"><span>00:20</span>暗河受击</button></li>
+<li><button type="button" data-t="23.867"><span>00:24</span>浅滩余波</button></li>
+</ol>
+</section>
+<details>
+<summary id="comparison">同机位 Lumen 反射开关对照 · 护臂与盾缘</summary>
+<figure aria-labelledby="comparison">
+<div class="split">
+<img src="off.webp" width="700" height="450" loading="lazy" alt="关闭 Lumen 反射时的护臂与盾缘">
+<img src="on.webp" width="700" height="450" loading="lazy" alt="开启 Lumen 反射时的同一处细节">
+<small aria-hidden="true">反射开启</small><small aria-hidden="true">反射关闭</small>
+<div class="divider"></div>
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" hidden>
+<circle cx="22" cy="22" r="20" fill="#101619" stroke="#ffe6b7" stroke-width="2"/>
+<path d="M17 16l-6 6 6 6M27 16l6 6-6 6" stroke="#ffe6b7" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+<input type="range" min="0" max="100" value="50" aria-label="反射开启画面的可见比例" aria-describedby="hint observation" hidden>
+</div>
+<figcaption>
+<div id="controls" hidden>
+<p id="hint">左右拖动画面，或用方向键微调分界线。</p>
+<div class="views" role="group" aria-label="选择对照视图">
+<button type="button" data-position="100">仅看开启</button>
+<button type="button" data-position="50">居中对照</button>
+<button type="button" data-position="0">仅看关闭</button>
+</div>
+</div>
+<p id="observation">关闭 Lumen 反射后，护臂与盾缘仍有金属高光。两帧间的细微差异也可能来自资源流送或画面闪烁。</p>
+<div class="originals"><a href="on.webp">开启原图 ↗</a><a href="off.webp">关闭原图 ↗</a></div>
+</figcaption>
+</figure>
+</details>
+<footer><a href="../living-cavern/">← 上一部 · 洞穴回响 · 环境交互实录</a></footer>
+</main>
+<script>
+const video = document.querySelector('video');
+const [hd, lite] = Array.from(video.querySelectorAll('source'), source => source.src);
+const toggle = document.getElementById('switch'), note = document.getElementById('status');
+const slow = document.getElementById('slow');
+const cuts = Array.from(document.querySelectorAll('button[data-t]'));
+let selected = hd, pending = null, resume = false;
+
+function updateSpeed() {
+  const active = video.playbackRate === 0.5;
+  slow.setAttribute('aria-pressed', String(active));
+  slow.title = active ? '恢复 1× 速度' : '以 0.5× 速度播放';
+}
+slow.onclick = () => {
+  video.defaultPlaybackRate = video.playbackRate === 0.5 ? 1 : 0.5;
+  video.playbackRate = video.defaultPlaybackRate;
+  updateSpeed();
+};
+video.onratechange = updateSpeed;
+updateSpeed();
+slow.hidden = false;
+
+function mode(src) {
+  selected = src;
+  toggle.href = src === hd ? lite : hd;
+  toggle.textContent = src === hd ? '切换至流畅版 720p' : '切换至高清版 1080p';
+  note.textContent = src === hd ? '高清版 1080p' : '流畅版 720p';
+}
+function play() {
+  video.play().catch(error => {
+    if (error.name === 'NotAllowedError') note.textContent = '请点按播放按钮继续。';
+  });
+}
+function change(src) {
+  pending = pending ?? video.currentTime;
+  resume = resume || !video.paused;
+  mode(src);
+  video.defaultPlaybackRate = video.playbackRate;
+  video.src = src;
+  video.load();
+  if (resume) play();
+}
+function ready() {
+  mode(video.currentSrc);
+  if (pending !== null) {
+    video.currentTime = pending;
+    pending = null;
+  }
+}
+function mark() {
+  const t = pending ?? video.currentTime;
+  const active = cuts.filter(button => Number(button.dataset.t) <= t).pop();
+  for (const button of cuts) {
+    if (button === active) button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  }
+}
+function failed() {
+  if (selected === hd) change(lite);
+  else note.textContent = '暂时无法播放，请重新加载或下载高清 MP4。';
+}
+toggle.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  change(toggle.href);
+};
+video.onplay = () => { resume = true; };
+video.onpause = () => { if (video.readyState && !video.error) resume = false; };
+video.onloadedmetadata = ready;
+video.onerror = failed;
+// Native source selection can exhaust both candidates without a video error event.
+video.querySelectorAll('source')[1].onerror = () => {
+  mode(lite);
+  failed();
+};
+if (video.readyState) ready();
+for (const button of cuts) {
+  button.onclick = () => {
+    pending = Number(button.dataset.t);
+    if (video.readyState) ready();
+    mark();
+    play();
+  };
+}
+video.ontimeupdate = mark;
+mark();
+document.querySelector('section').hidden = false;
+</script>
+<script>
+const split = document.querySelector('.split'), slider = split.querySelector('input');
+const [onLabel, offLabel] = split.querySelectorAll('small');
+const views = document.querySelectorAll('button[data-position]');
+function compare() {
+  const on = slider.valueAsNumber;
+  split.style.setProperty('--split', on + '%');
+  slider.setAttribute('aria-valuetext', '左侧反射开启 ' + on + '%，右侧反射关闭 ' + (100 - on) + '%');
+  onLabel.hidden = on < 30;
+  offLabel.hidden = on > 70;
+  for (const view of views) view.setAttribute('aria-pressed', String(view.dataset.position === slider.value));
+}
+slider.oninput = compare;
+for (const view of views) view.onclick = () => {
+  slider.value = view.dataset.position;
+  compare();
+};
+slider.hidden = document.getElementById('controls').hidden = false;
+split.querySelector('svg').removeAttribute('hidden');
+compare();
+</script>
+</body>
+</html>
