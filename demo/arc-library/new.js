@@ -42,14 +42,14 @@ function original(shot) {
  }
  return shot;
 }
-function renderMarks(shot){
+function renderMarks(shot,forceLinks=false){
  const container=$('marks'), source=groups.get(shot.id[0]);
  container.replaceChildren();
  container.hidden=!shot.stages?.length;
  if(container.hidden)return;
- container.append(node('span','subtle',local&&source.ref?'关键帧':'关键帧 · YouTube 按秒定位'));
+ container.append(node('span','subtle',!forceLinks&&local&&source.ref?'关键帧':'关键帧 · YouTube 按秒定位'));
  for(const [f,label] of shot.stages){
-  const useVideo=local&&source.ref;
+  const useVideo=!forceLinks&&local&&source.ref;
   const el=node(useVideo?'button':'a','mark','');
   el.append(node('span','mono','F'+pad(f,4)),document.createTextNode(label));
   if(useVideo) el.onclick=()=>{if(ref===source.ref){pause(); seekTo(f-shot.start)}};
@@ -63,8 +63,8 @@ function renderMarks(shot){
 function describe(shot) {
  renderMarks(shot);
  const root=original(shot);
- $('status').textContent=shot.duplicateOf?'已归并':'待制作';
- $('detail').textContent=shot.duplicateOf?'与 '+shot.duplicateOf+' 重复，保留原片时间点。':'尚无 UE 版本。';
+ $('status').textContent=shot.duplicateOf?'已归并':'新增参考';
+ $('detail').textContent=shot.duplicateOf?'与 '+shot.duplicateOf+' 重复，保留原片时间点。':'UE 对比暂未开放。';
  const matches=$('matches');
  matches.replaceChildren();
  const related=[root,...duplicates.filter(s=>original(s)===root)].filter(s=>s!==shot);
@@ -189,6 +189,7 @@ $('loop').onclick=()=>$('loop').setAttribute('aria-pressed',String(loop=!loop));
 $('speed').onchange=()=>{video.playbackRate=Number($('speed').value)*ref.rate};
 function fallback(reason) {
  pause(); ref=null;
+ if(local&&selected)renderMarks(selected,true);
  video.hidden=transport.hidden=true;
  $('reason').textContent=reason;
  $('alt').hidden=false;
@@ -262,7 +263,7 @@ function select(shot,fromHistory=false,showPoster=false) {
 }
 function navigate(delta){select(rows[rows.indexOf(selected)+delta])}
 function openHash(){select(catalog.get(location.hash.slice(1).toUpperCase())||unique[0]||duplicates[0],true,!location.hash)}
-$('unique').textContent='待制作 '+unique.length;
+$('unique').textContent='新增参考 '+unique.length;
 $('duplicates').textContent='已归并 '+duplicates.length;
 $('unique').disabled=!unique.length;
 $('duplicates').disabled=!duplicates.length;

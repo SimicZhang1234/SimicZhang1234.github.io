@@ -46,7 +46,7 @@ effects.forEach(read);
 // Keep the published site's existing browser keys. Only the loopback build writes to disk.
 const additions=window.ARC_NEW?.shots||[];
 const merged=additions.filter(s=>s.duplicateOf).length;
-if(additions.length)for(const stat of document.querySelectorAll('.refStats'))stat.textContent=(additions.length-merged)+' 段待制作 · '+merged+' 段已归并';
+if(additions.length)for(const stat of document.querySelectorAll('.refStats'))stat.textContent=(additions.length-merged)+' 段新增参考 · '+merged+' 段已归并';
 const project=window.ARC.local===true && ['127.0.0.1','localhost'].includes(location.hostname);
 const hasNotes=e=>!!reviews.get(e.id)?.note.trim()||state(e)==='revise';
 const queued=e=>e.reviewReady===true&&!!e.video&&state(e)==='pending'&&!hasNotes(e);
