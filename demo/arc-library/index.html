@@ -6,24 +6,38 @@
 <meta name="theme-color" content="#101114">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Arc Study · 技能审片室</title>
-<link rel="stylesheet" href="style.css?v=4.3">
-<script defer src="data.js?v=4.3"></script>
-<script defer src="app.js?v=4.3"></script>
+<link rel="stylesheet" href="style.css?v=5.0">
+<script defer src="data.js?v=5.0"></script>
+<script defer src="app.js?v=5.0"></script>
 </head>
-<body>
+<body class="inbox">
 <header class="mast">
  <div class="logo"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M3 31 20 4l7 11M37 31 20 4l-7 11M10 31l10-16 10 16M4 24h32" stroke="currentColor" fill="none" stroke-width="1.75"/><path fill="currentColor" d="M20 21.5 24 25 20 32 16 25Z"/></svg><strong>ARC<span>STUDY</span></strong></div>
- <span class="room">技能审片室</span>
+ <button id="home" class="bare" title="返回审片首页">审片台</button>
  <div class="totals"><span id="meter"></span><div class="progress" aria-hidden="true"><i id="bar"></i></div></div>
  <button id="backup" class="bare"><i data-i="backup"></i>审阅记录</button>
 </header>
+<section id="desk" aria-labelledby="deskTitle">
+ <div class="deskTop"><div>
+  <div class="kicker">ARC STUDY　/　REVIEW</div>
+  <h1 id="deskTitle">技能审片台</h1>
+  <p id="syncState" role="status"></p>
+ </div><button id="libraryBtn"><i data-i="list"></i>全部版本<span id="libraryCount" class="mono"></span></button></div>
+ <div class="switcher" role="group" aria-label="审片分区">
+  <button data-view="ready" aria-pressed="true">待我审阅 <span></span></button>
+  <button data-view="notes">我的批注 <span></span></button>
+  <button data-view="approved">已定稿 <span></span></button>
+ </div>
+ <div id="deskContent"></div>
+ <div class="deskEnd"><span id="coverage"></span><button class="bare" id="dataBtn">导入与备份<i data-i="backup"></i></button></div>
+</section>
 <main>
  <aside id="library" aria-label="技能列表">
   <div class="libtools">
    <div class="row"><b>技能列表</b><span id="count"></span><button class="mobile square" id="closeLibrary" aria-label="关闭列表"><i data-i="close"></i></button></div>
-   <div class="search"><i data-i="search"></i><input type="search" placeholder="技能名、编号、作者" id="search" aria-label="查找技能" autocomplete="off"></div>
+   <div class="search"><i data-i="search"></i><input type="search" placeholder="技能名、编号、批注" id="search" aria-label="查找技能" autocomplete="off"></div>
    <div id="sources" class="chips" aria-label="选择原片"></div>
-   <div class="row"><select id="group" aria-label="原片名称"></select><select id="filter" aria-label="审阅状态"><option value="all">全部状态</option><option value="pending">未定稿</option><option value="revise">待修改</option><option value="approved">已定稿</option><option value="main">原片分段</option><option value="extra">加拍与近景</option></select></div>
+   <div class="row"><select id="group" aria-label="原片名称"></select><select id="filter" aria-label="审阅状态"><option value="ready">待我审阅</option><option value="notes">我的批注</option><option value="all">全部版本</option><option value="pending">未定稿</option><option value="revise">待修改</option><option value="approved">已定稿</option><option value="main">原片分段</option><option value="extra">加拍与近景</option></select></div>
   </div>
   <div id="entries"></div>
   <div class="libempty" id="empty" hidden>没有匹配的技能<button id="reset">清除筛选</button></div>
@@ -45,7 +59,7 @@
     <div class="pane left">
      <div class="eyebrow"><span>目标</span><a id="sourceLink" target="_blank" rel="noopener"><b id="sourceLabel"></b><i data-i="external"></i></a><time id="sourceTime"></time></div>
      <div class="viewport">
-      <div id="iframe"></div>
+      <div id="iframe"></div><video id="reference" muted playsinline preload="metadata" hidden></video>
       <div class="blank" id="alt"><span id="ytInfo">正在连接原片播放器…</span><a id="ytLink" target="_blank" rel="noopener">在 YouTube 打开本段<i data-i="external"></i></a></div>
      </div>
     </div>
@@ -83,14 +97,15 @@
    <textarea maxlength="4000" id="note" rows="2" aria-label="审阅意见" placeholder="记录需要调整的动作、材质或节奏…" spellcheck="false"></textarea>
    <div class="row util"><button id="stamp" class="bare"><i data-i="tag"></i>插入时间</button><span id="saved" role="status"></span></div>
   </section>
-  <footer><span>← → 逐帧　↑ ↓ 切换片段　空格 播放　F 全屏</span><span>原片由 YouTube 提供，定位可能有偏差</span></footer>
+  <footer><span>← → 逐帧　↑ ↓ 切换片段　空格 播放　F 全屏</span><span id="timing">原片由 YouTube 提供，定位可能有偏差</span></footer>
  </article>
 </main>
 <dialog id="records">
  <div class="row"><b>审阅记录</b><button class="bare square" id="close" aria-label="关闭"><i data-i="close"></i></button></div>
  <p id="stat"></p>
- <p>原片分段与加拍分开计数。绿勾只标记你确认的这个版本。记录保存在当前浏览器，换设备前请导出，再到新设备导入。导入时只合并编号和版本相同、时间更新的记录。</p>
+ <p id="dataHelp">原片分段与加拍分开计数。绿勾只标记你确认的这个版本。记录保存在当前浏览器，换设备前请导出，再到新设备导入。导入时只合并编号和版本相同、时间更新的记录。</p>
  <div class="row"><button id="export"><i data-i="save"></i>导出 JSON</button><button id="import"><i data-i="upload"></i>导入 JSON</button></div>
+ <div class="row extraActions"><button id="copyText">复制批注</button><button id="shareText" hidden>分享批注</button></div>
  <input id="json" type="file" accept=".json,application/json" hidden>
  <p id="result" role="status"></p>
 </dialog>

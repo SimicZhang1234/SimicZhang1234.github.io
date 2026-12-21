@@ -26,7 +26,7 @@ document.querySelectorAll('i[data-i]').forEach(i=>icon(i,i.dataset.i));
 let toastTimer;
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
 function status(text){$('notice').textContent=text;$('notice').hidden=!text}
-if(!window.ARC?.effects?.length){status('未加载到技能列表，请刷新页面。');return}
+if(!window.ARC?.effects?.length){document.body.classList.remove('inbox');status('未加载到技能列表，请刷新页面。');return}
 const {sources,effects:primary,extras=[]}=window.ARC;
 const effects=primary.flatMap(e=>[e,...extras.filter(t=>t.parent===e.id)]);
 const groups=new Map(sources.map(s=>[s.id,s])),catalog=new Map(effects.map(e=>[e.id,e]));
@@ -35,25 +35,176 @@ let selected,source,visible=effects,local=true;
 function valid(e,r){
  return !!e&&!!r&&r.version===e.version&&['pending','approved','revise'].includes(r.state)
   &&(!!e.video||r.state!=='approved')&&typeof r.note==='string'&&r.note.length<=4000
-  &&typeof r.updated==='string'&&/^\d{4}-\d\d-\d\dT/.test(r.updated)&&Number.isFinite(Date.parse(r.updated));
+  &&typeof r.updated==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(r.updated)&&Date.parse(r.updated)<=Date.now()+300000&&!r.note.includes('\0');
 }
 function read(e){
  try{const r=JSON.parse(localStorage.getItem(key(e)));if(valid(e,r))reviews.set(e.id,r)}
  catch{local=false}
 }
 effects.forEach(read);
-function persist(e,r){
+
+// Keep the published site's existing browser keys. Only the loopback build writes to disk.
+const project=window.ARC.local===true && ['127.0.0.1','localhost'].includes(location.hostname);
+const hasNotes=e=>!!reviews.get(e.id)?.note.trim()||state(e)==='revise';
+const queued=e=>e.reviewReady===true&&!!e.video&&state(e)==='pending'&&!hasNotes(e);
+let deskView='ready',syncTimer,revision=-1,saving=false,retry=false,unreachable=false;
+const unsent=new Map(),conflicts=new Set(),baseline=new Map();
+const conflictKey=e=>'arc-conflict/'+key(e);
+function quarantine(e,r){
+ conflicts.add(e.id);
+ try{localStorage.setItem(conflictKey(e),JSON.stringify(r))}catch{local=false}
+}
+function record(e,r){
  reviews.set(e.id,r);
  try{localStorage.setItem(key(e),JSON.stringify(r))}catch{local=false}
 }
+function withReview(ids){
+ const obj={schema,revision,reviews:{},extras:{}};
+ for(const [id,r] of ids)obj[catalog.get(id).parent?'extras':'reviews'][id]=r;
+ return obj;
+}
+function syncLabel(){
+ if(!project)return local?'批注仅存于当前浏览器，可从审阅记录导出。':'当前浏览器无法保存，请导出备份。';
+ if(conflicts.size)return '部分批注有其他版本，请先导出备份，再核对批注。';
+ if(unreachable)return '项目连接中断，正在重试。'+(local?'批注已暂存浏览器。':'请导出备份。');
+ if(revision<0)return '正在读取项目记录…';
+ if(unsent.size)return '正在写入项目…';
+ return '项目记录已同步 · 仅保存在本机';
+}
+function schedule(ms=300){
+ if(!project)return;
+ clearTimeout(syncTimer);syncTimer=setTimeout(sync,ms);
+}
+const same=(r,s)=>r&&s&&['version','note','state','updated'].every(k=>r[k]===s[k]);
+async function sync(){
+ if(!project)return;
+ if(saving){retry=true;return}
+ saving=true;
+ const sent=new Map(revision<0?[]:[...unsent].filter(([id])=>!conflicts.has(id)));
+ let changed=false;
+ try{
+  const body=sent.size?JSON.stringify(withReview(sent)):'';
+  const res=await fetch('/api/reviews',sent.size?{method:'POST',keepalive:new Blob([body]).size<60000,headers:{'Content-Type':'application/json'},body}:{cache:'no-store'});
+  if(!res.ok&&res.status!==409)throw Error();
+  const data=await res.json();
+  if(data.schema!==schema||!Number.isSafeInteger(data.revision))throw Error();
+  const first=revision<0;
+  revision=data.revision;unreachable=false;
+  for(const e of effects){
+   const id=e.id,r=reviews.get(id),s=(e.parent?data.extras:data.reviews)?.[id];
+   if(!valid(e,s)){
+    if(first&&valid(e,r))unsent.set(id,r);
+    continue;
+   }
+   const before=baseline.get(id);
+   baseline.set(id,s);
+   if(first&&local)try{
+    const draft=JSON.parse(localStorage.getItem(conflictKey(e)));
+    if(valid(e,draft)&&!same(draft,s)){quarantine(e,draft);record(e,draft);changed=true;continue}
+   }catch{}
+   if(conflicts.has(id))continue;
+   if(same(r,s)){unsent.delete(id);continue}
+   if(unsent.has(id)){
+    if(!same(s,sent.get(id))&&(!same(before,s)||Date.parse(s.updated)>=Date.parse(r.updated)))quarantine(e,r);
+    continue;
+   }
+   if(r&&Date.parse(r.updated)>Date.parse(s.updated)){unsent.set(id,r);continue}
+   if(r&&r.updated===s.updated){conflicts.add(id);continue}
+   record(e,s);changed=true;
+  }
+ }catch{unreachable=true}
+ finally{
+  saving=false;
+  if(changed)renderList(false);
+  updateReview(changed&&document.activeElement!==$('note'));
+  if(unreachable)schedule(6000);
+  else if(retry||[...unsent.keys()].some(id=>!conflicts.has(id)))schedule(100);
+  retry=false;
+ }
+}
+function desktop(){
+ if(!document.body.classList.contains('inbox'))return;
+ const counts={ready:effects.filter(queued),notes:effects.filter(hasNotes),approved:effects.filter(e=>state(e)==='approved')};
+ const list=counts[deskView].sort((a,b)=>(reviews.get(b.id)?.updated||'').localeCompare(reviews.get(a.id)?.updated||''));
+ $('syncState').textContent=syncLabel();
+ $('coverage').textContent=(project?sources.filter(s=>s.ref).length+' / '+sources.length+' 部本地参考':sources.length+' 部参考')+'　·　'+primary.length+' 个分段　·　'+extras.length+' 个加拍与近景';
+ $('libraryCount').textContent=effects.length;
+ for(const b of document.querySelectorAll('[data-view]')){
+  press(b,b.dataset.view===deskView);
+  b.querySelector('span').textContent=counts[b.dataset.view].length;
+ }
+ const host=$('deskContent');host.replaceChildren();
+ if(!list.length){
+  const card=el('div','paper');
+  const art='<svg viewBox="0 0 104 80" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path opacity=".25" d="M22 57 42 20H10L1 39ZM82 57 62 20H94l9 19ZM12 39h16m48 0h16"/><path d="M52 4 29 39l23 35 23-35L52 4Z"/><path opacity=".6" d="m52 16-15 23 15 23 15-23-15-23ZM23 39h58"/><path fill="currentColor" d="m52 29 6 10-6 10-6-10Z"/></svg>';
+  card.innerHTML=art;
+  const words={ready:['暂时没有需要你审阅的版本','通过内部检查的新版会出现在这里。'],notes:['还没有批注','片段的时间点、意见和修改标记会保存在这里。'],approved:['还没有定稿','只有你确认的版本会显示绿勾。']}[deskView];
+  card.append(el('b','',words[0]),el('p','',words[1]));
+  if(deskView==='ready'&&counts.notes.length){
+   const b=el('button','','查看我的批注　'+counts.notes.length);
+   b.onclick=()=>{deskView='notes';desktop()};card.append(b);
+  }
+  host.append(card);
+ }
+ for(const e of list){
+  const row=el('button','sheet'),info=el('span','folio'),r=reviews.get(e.id);
+  info.append(el('b','',e.title),el('small','monoVersion',e.version));
+  if(r?.note)info.append(el('p','',r.note));
+  row.append(el('span','mono',e.id),info);
+  if(r)row.append(el('time','',new Date(r.updated).toLocaleString('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})));
+  row.append(el('span',state(e),state(e)==='approved'?'✓ 已定稿':state(e)==='revise'?'待修改':hasNotes(e)?'已批注':'待审阅'));
+  row.onclick=()=>{choose(deskView);visit(e)};host.append(row);
+ }
+}
+function choose(f){$('filter').value=f;$('search').value='';$('group').value='';renderList()}
+function home(){
+ document.body.classList.remove('libraryOnly');document.querySelector('article').hidden=false;
+ pause();browse(false);
+ selected=null;source=null;ready=false;clearTimeout(loadTimer);
+ if(yt){const old=yt;yt=null;old.destroy()}
+ film.removeAttribute('src');film.removeAttribute('poster');film.load();
+ document.title='Arc Study · 技能审片台';
+ document.body.classList.add('inbox');stats();window.scrollTo(0,0);
+}
+$('home').onclick=()=>{if(!document.body.classList.contains('inbox'))history.pushState(null,'',location.pathname+location.search);deskView='ready';home()};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{deskView=b.dataset.view;desktop()};
+$('libraryBtn').onclick=()=>{
+ choose('all');
+ document.body.classList.remove('inbox');document.body.classList.add('libraryOnly');
+ document.querySelector('article').hidden=true;
+ $('search').focus();
+};
+$('dataBtn').onclick=()=>$('backup').click();
+const noteText=()=>effects.filter(e=>hasNotes(e)||state(e)==='approved').map(e=>e.id+' · '+e.title+' ['+e.version+'] '+({revise:'待修改',approved:'已定稿',pending:'已批注'})[state(e)]+'\n'+reviews.get(e.id).note).join('\n\n');
+$('copyText').onclick=async()=>{
+ const t=noteText();if(!t){$('result').textContent='暂无批注。';return}
+ try{await navigator.clipboard.writeText(t);$('result').textContent='已复制批注和对应版本。'}catch{window.prompt('复制批注',t)}
+};
+if(navigator.share){$('shareText').hidden=false;$('shareText').onclick=()=>{const text=noteText();if(text)navigator.share({title:'Arc Study',text}).catch(()=>{})}};
+if(project){
+ $('dataHelp').textContent='本机自动保存每次修改。绿勾只属于你确认的版本。导入会合并同一编号和版本中时间更新的记录。';
+ window.addEventListener('focus',()=>schedule(10));
+ window.addEventListener('pagehide',()=>{if(unsent.size)sync()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&unsent.size)sync()});
+}
+function persist(e,r){
+ record(e,r);
+ if(project){
+  if(conflicts.delete(e.id))try{localStorage.removeItem(conflictKey(e))}catch{}
+  unsent.set(e.id,r);schedule()
+ }
+}
+
 function state(e){return reviews.get(e.id)?.state||'pending'}
 function stats(){
+ desktop();
  const a=effects.filter(e=>state(e)==='approved').length,b=effects.filter(e=>state(e)==='revise').length;
  $('bar').style.width=100*a/effects.length+'%';
  $('meter').textContent='已定稿 '+a+' / '+effects.length;
  $('stat').textContent=primary.length+' 段原片 · '+extras.length+' 段加拍与近景 · '+a+' 段已定稿 · '+b+' 段待修改 · '+reviews.size+' 条记录';
 }
 function updateReview(loadNote=false){
+ if(!selected){stats();return}
  const r=reviews.get(selected.id),s=state(selected),ok=s==='approved',redo=s==='revise';
  $('approve').disabled=!selected.video;
  press($('approve'),ok);press($('revise'),redo);
@@ -61,14 +212,14 @@ function updateReview(loadNote=false){
  $('state').className=s;
  $('state').textContent=ok?'已定稿':redo?'待修改':selected.video?'未定稿':'待制作';
  if(loadNote)$('note').value=r?.note||'';
- $('saved').textContent=local?(r?'已保存到本机':'仅保存在本机'):'无法保存到本机，请导出';
+ $('saved').textContent=project?syncLabel():local?(r?'已保存到本机':'仅保存在本机'):'无法保存到本机，请导出';
  stats();
 }
 function save(s){
  const changed=state(selected)!==s;
  persist(selected,{version:selected.version,state:s,note:$('note').value,updated:new Date().toISOString()});
  updateReview();
- if(changed)renderList(false);
+ if(changed||['notes','ready'].includes($('filter').value))renderList(false);
 }
 $('approve').onclick=()=>{if(selected.video)save(state(selected)==='approved'?'pending':'approved')};
 $('revise').onclick=()=>save(state(selected)==='revise'?'pending':'revise');
@@ -112,7 +263,7 @@ $('json').onchange=async ev=>{
 window.addEventListener('storage',ev=>{
  if(!ev.key?.startsWith(schema+'/'))return;
  const e=effects.find(v=>key(v)===ev.key);if(!e)return;
- read(e);renderList(false);updateReview(e===selected&&document.activeElement!==$('note'));
+ if(project){schedule(50);return}read(e);renderList(false);updateReview(e===selected&&document.activeElement!==$('note'));
 });
 function el(tag,cls,text=''){const node=document.createElement(tag);node.className=cls;node.textContent=text;return node}
 const items=new Map();
@@ -143,8 +294,8 @@ function renderList(reset=true){
  const h=document.createDocumentFragment();let prev;
  visible=effects.filter(e=>{
   const s=groups.get(e.group);
-  return (!g||e.group===g)&&(f==='all'||(f==='extra'?!!e.parent:f==='main'?!e.parent:f===state(e)))&&
-   q.every(k=>[e.title,e.note,e.id,e.version,s.title,s.author,s.video,e.parent?'加拍':''].join(' ').toLowerCase().includes(k));
+  return (!g||e.group===g)&&(f==='all'||(f==='ready'?queued(e):f==='notes'?hasNotes(e):f==='extra'?!!e.parent:f==='main'?!e.parent:f===state(e)))&&
+   q.every(k=>[e.title,e.note,reviews.get(e.id)?.note,e.id,e.version,s.title,s.author,s.video,e.parent?'加拍':''].join(' ').toLowerCase().includes(k));
  });
  for(const e of visible){
   if(e.group!==prev){
@@ -181,7 +332,7 @@ function browse(on){
  document.querySelector('article').inert=on;document.querySelector('.mast').inert=on;
  if(on){pause();center();$('closeLibrary').focus()}
 }
-$('openLibrary').onclick=()=>browse(true);$('closeLibrary').onclick=()=>browse(false);
+$('openLibrary').onclick=()=>browse(true);$('closeLibrary').onclick=()=>document.body.classList.contains('libraryOnly')?home():browse(false);
 matchMedia('(max-width:950px)').addEventListener('change',()=>browse(false));
 function step(dir){
  const n=visible.length;if(!n)return;
@@ -202,7 +353,7 @@ $('copy').onclick=async()=>{
 // The source clock comes from the official player. The UE file remains frame-addressable.
 let yt=null,ready=false,unavailable=false,buffering=false,awaitPlay=0,alignFirst=false,ytStarted=false,clipFailed=false,clipHold=false;
 let fps=30,frames=1,frame=0,dur=1,srcDur=1,speed=1,playing=false,loop=true,driftWait=0,ignorePauses=0;
-const hasUE=()=>!!selected.video&&stage.dataset.mode!=='target'&&!clipFailed;
+const hasUE=()=>!!selected?.video&&stage.dataset.mode!=='target'&&!clipFailed;
 const hasYT=()=>stage.dataset.mode!=='solo'&&!unavailable;
 const sourceSec=f=>selected.start+f/fps*srcDur/dur;
 const ytNow=()=>ready?Number(yt.getCurrentTime())||0:0;
@@ -246,7 +397,7 @@ function rollUE(){
   film.playbackRate=speed;
   const id=selected.id;
   film.play().catch(err=>{
-    if(err.name==='NotAllowedError'&&playing&&id===selected.id){
+    if(err.name==='NotAllowedError'&&playing&&id===selected?.id){
       pause();status('请先静音，或点一次右侧画面播放。')
     }
   });
@@ -318,7 +469,7 @@ function tick(){
       seekUE(target*fps);rollUE();driftWait=now+400
     }else if(!film.seeking&&now>driftWait&&!film.ended){
       const drift=target-film.currentTime;
-      if(Math.abs(drift)>.21){seekUE(target*fps);driftWait=now+460}
+      if(Math.abs(drift)>(yt.local?.076:.21)){seekUE(target*fps);driftWait=now+460}
       else{
         const adjusted=clamp(speed*dur/srcDur*(1+clamp(drift*.7,-.09,.09)),.1,4);
         if(Math.abs(film.playbackRate-adjusted)>.018)film.playbackRate=adjusted;
@@ -329,7 +480,7 @@ function tick(){
   const f=Math.floor(target*fps);if(f!==frame)clock(f)
 }
 function ytEvent(ev){
-  if(!requested()||ev.target!==yt)return;
+  if(!selected||!requested()||ev.target!==yt)return;
   const s=ev.data;
   if(s===5&&playing&&awaitPlay)yt.playVideo();
   if(s===1){
@@ -359,6 +510,7 @@ function unavailableYT(){
   if(playing){if(hasUE()){seekUE(frame);rollUE()}else pause()}
 }
 function mountYT(){
+  if(!source||source.ref||project)return;
   if(!window.YT?.Player||yt)return;
   armYT();
   $('iframe').hidden=false;
@@ -406,6 +558,33 @@ function armYT(){
  clearTimeout(loadTimer);
  loadTimer=setTimeout(()=>{if(!ready)unavailableYT()},8600);
 }
+
+function mountLocal(){
+ const node=$('reference'),cfg=source.ref,rate=cfg.rate||1,offset=cfg.offset||0;
+ $('iframe').hidden=true;node.hidden=false;node.muted=true;node.onclick=toggle;
+ const adapter={
+  local:true,
+  getCurrentTime:()=>(node.currentTime-offset)/rate,
+  getPlayerState:()=>node.ended?0:node.paused?2:node.seeking||node.readyState<2?3:1,
+  seekTo:t=>{node.currentTime=Math.max(0,t*rate+offset+.001)},
+  setPlaybackRate:v=>{node.playbackRate=v*rate},getAvailablePlaybackRates:()=>[.25,.5,1],
+  mute:()=>{node.muted=true},pauseVideo:()=>node.pause(),
+  playVideo:()=>{node.play().catch(err=>{if(err.name!=='AbortError'&&yt===adapter&&playing){pause();status('本地原片未能播放，请重试。')}})},
+  destroy:()=>{node.onloadedmetadata=node.onerror=node.onclick=node.onwaiting=null;node.pause();node.removeAttribute('src');node.load();node.hidden=true}
+ };
+ yt=adapter;
+ node.onloadedmetadata=()=>{
+  if(yt!==adapter)return;
+  clearTimeout(loadTimer);ready=true;unavailable=false;$('alt').hidden=true;
+  if(playing){pause()}
+  adapter.seekTo(sourceSec(frame));readyState()
+ };
+ node.onwaiting=()=>{if(yt===adapter&&playing&&requested()&&ytStarted&&!clipHold&&!node.seeking){film.pause();buffering=true}};
+ node.onerror=()=>{if(yt===adapter){clearTimeout(loadTimer);unavailableYT()}};
+ node.src=cfg.url;node.load();armYT();
+}
+
+
 function retryYT(){
  clearTimeout(loadTimer);
  ready=false;unavailable=false;awaitPlay=0;ytStarted=false;buffering=false;
@@ -413,6 +592,8 @@ function retryYT(){
  const old=yt;yt=null;
  if(old)old.destroy();
  if(!$('iframe')){const host=document.createElement('div');host.id='iframe';$('alt').before(host)}
+ if(source.ref){mountLocal();readyState();return}
+ if(project){unavailableYT();return}
  if(window.YT?.Player)mountYT();
  else{
   const js=document.createElement('script');js.src='https://www.youtube.com/iframe_api';js.onerror=()=>{if(!ready)unavailableYT()};
@@ -451,6 +632,7 @@ function showTakes(e){
  }
 }
 function visit(e,fromHistory=false){
+ document.body.classList.remove('inbox','libraryOnly');document.querySelector('article').hidden=false;
  browse(false);
  if(e===selected)return;
  pause();status('');
@@ -462,12 +644,15 @@ function visit(e,fromHistory=false){
  $('seek').style.setProperty('--hot',(100*e.peak/Math.max(1,e.frames-1))+'%');
  const link='https://www.youtube.com/watch?v='+encodeURIComponent(source.video)+'&t='+Math.floor(e.start)+'s';
  $('sourceLink').href=$('ytLink').href=$('credit').href=link;
- $('sourceLabel').textContent=e.group+' · YouTube';
+ $('sourceLabel').textContent=e.group+(source.ref?' · 本地参考':' · YouTube');
+ if(source.ref)$('sourceLink').href=source.ref.url+'#t='+(source.ref.offset+source.ref.rate*e.start).toFixed(3)+','+(source.ref.offset+source.ref.rate*e.end).toFixed(3);
+ $('precision').textContent=source.ref?'本地双片 · 逐帧定位':'UE 逐帧 · 原片近似定位';
+ $('timing').textContent=source.ref?'本地参考录屏 · 片段时间已校准':'原片由 YouTube 提供，定位可能有偏差';
  $('sourceLink').title=source.title;
  $('credit').textContent=[e.group,source.title,source.author].filter(Boolean).join('  ·  ');
  $('shotId').textContent=e.id;$('title').textContent=e.title;
  $('version').textContent=e.version||'—';showTakes(e);
- $('brief').textContent=e.note||'';$('brief').hidden=!e.note;
+ $('brief').textContent=source.ref&&e.note?.includes('估算值')?'':e.note||'';$('brief').hidden=!$('brief').textContent;
  $('compare').hidden=!e.compare;if(e.compare)$('compare').href=e.compare;
  document.title=e.id+' · '+e.title+' — Arc Study';
  if(location.hash!=='#'+e.id){
@@ -476,7 +661,7 @@ function visit(e,fromHistory=false){
  }
  clock(0);loadFilm();
  if(!e.video&&stage.dataset.mode==='solo')mode('both');
- if(ready)cue();else if(unavailable&&stage.dataset.mode!=='solo')retryYT();
+ if(!yt||source.ref||yt.local||unavailable)retryYT();else if(ready)cue();
  readyState();renderList(false);center();updateReview(true);
  if(matchMedia('(max-width:950px)').matches&&!stage.classList.contains('wide')&&!document.fullscreenElement)window.scrollTo(0,0);
 }
@@ -498,7 +683,7 @@ film.addEventListener('canplay',()=>{
   clipHold=false;awaitPlay=performance.now();ignorePauses=performance.now()+680;yt.playVideo();
  }
 });
-film.addEventListener('loadedmetadata',()=>{if(!playing)seekUE(frame)});
+film.addEventListener('loadedmetadata',()=>{if(selected&&!playing)seekUE(frame)});
 film.addEventListener('ended',()=>{if(playing&&hasUE()&&!requested())end()});
 $('retry').onclick=()=>{pause();loadFilm();readyState()};
 $('seek').oninput=ev=>seekFrame(+ev.target.value);
@@ -527,6 +712,7 @@ $('expand').onclick=expand;
 document.addEventListener('fullscreenchange',()=>setIcon('expand',document.fullscreenElement?'shrink':'expand'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 window.addEventListener('keydown',ev=>{
+ if(!selected||$('records').open){if(ev.key==='Escape'&&document.body.classList.contains('libraryOnly')&&!$('records').open)home();return}
  if(ev.key.toLowerCase()==='k'&&!ev.altKey&&!ev.metaKey&&!ev.ctrlKey&&!ev.target.matches('textarea,input,select,[contenteditable]')){ev.preventDefault();seekFrame(selected.peak);return}
  if(ev.key==='Escape'){browse(false);fakeFull(false);return}
  if(ev.target.closest('input,textarea,select,dialog')||ev.metaKey||ev.altKey||ev.ctrlKey||document.body.classList.contains('browsing'))return;
@@ -534,8 +720,8 @@ window.addEventListener('keydown',ev=>{
  const actions={Space:toggle,KeyL:()=>$('loop').click(),KeyF:expand,ArrowLeft:()=>$('back').click(),ArrowRight:()=>$('forward').click(),ArrowUp:()=>step(-1),ArrowDown:()=>step(1)};
  if(actions[ev.code]){ev.preventDefault();actions[ev.code]()}
 });
-function openHash(){visit(catalog.get(location.hash.slice(1).toUpperCase())||effects[0],true)}
+function openHash(){const e=catalog.get(location.hash.slice(1).toUpperCase());if(e){choose('all');visit(e,true)}else home()}
 window.addEventListener('hashchange',openHash);
 window.onYouTubeIframeAPIReady=mountYT;
-openHash();retryYT();tick();
+openHash();if(project)sync();tick();
 })();
