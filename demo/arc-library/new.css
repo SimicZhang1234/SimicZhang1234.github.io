@@ -14,8 +14,10 @@ main{max-width:1590px;grid-template-columns:clamp(312px,25vw,400px) minmax(0,1fr
 #sourceLabel{max-width:none}
 #sourceTime{flex:none}
 .tabs button{flex:1;height:33px}
-#sources{grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none}
-#sources button{height:32px}
+#sources{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none}
+#sources button{height:32px;gap:3px}
+#sources:has(:nth-child(6)) button span{display:none}
+#title,.itemtitle,#matches a{overflow-wrap:anywhere}
 .entry{grid-template-columns:36px 1fr auto;gap:10px;padding:12px 10px;border-radius:7px;flex:none}
 .entry .mono{color:var(--sub)}
 .entry .iteminfo{margin-top:2px;font:12px/1.5 Consolas,monospace}
@@ -54,9 +56,14 @@ button svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.7
  #detail{font-size:12px}
  .blank{gap:6px;padding:10px}
 }
+@media(max-width:360px){
+ #sources button span{display:none}
+ .entry{grid-template-columns:29px minmax(0,1fr) auto;gap:6px}
+ .entry .iteminfo{font-size:11px}
+}
 #marks{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}
 #marks>.subtle{margin-right:6px}
-.mark{display:inline-flex;gap:6px;align-items:center;height:auto;padding:6px 9px;font-size:13px;line-height:1.5;color:var(--text);background:#1b1d23;border:1px solid #353842;border-radius:6px;text-decoration:none}
+.mark{display:inline-flex;gap:6px;align-items:center;height:auto;padding:6px 9px;font-size:13px;line-height:1.5;color:var(--text);background:#1b1d23;border:1px solid #353842;border-radius:6px;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
 .mark .mono{color:var(--gold);font-size:11px}
 .mark:hover,.mark:focus-visible{background:#382e21;border-color:#916c3c}
 @media(max-width:550px){#marks>.subtle{flex-basis:100%}.mark{font-size:12px;padding:5px 7px}}

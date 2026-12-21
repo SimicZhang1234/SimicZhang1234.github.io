@@ -77,20 +77,25 @@ function describe(shot) {
 }
 const entries=$('entries');
 let selected,rows=[],sourceId='',showDuplicates=false;
+const inSource=s=>!sourceId||s.id[0]===sourceId;
 function choose(list){
- const subset=list.filter(s=>!sourceId||s.id[0]===sourceId);
- if(!subset.length)sourceId='';
- select((subset.length?subset:list)[0]);
+ // A source may contain only repeats, or only new material. Keep it selected.
+ select(list.find(inSource)||shots.find(inSource));
 }
 function drawList(){
- const list=showDuplicates?duplicates:unique;
- rows=list.filter(s=>!sourceId || s.id[0]===sourceId);
+ const fresh=unique.filter(inSource),merged=duplicates.filter(inSource);
+ rows=showDuplicates?merged:fresh;
  $('count').textContent=rows.length+' 段';
+ $('scope').hidden=selected.id[0]!=='M';
+ $('unique').textContent='新增参考 '+fresh.length;
+ $('duplicates').textContent='已归并 '+merged.length;
+ $('unique').disabled=!fresh.length;
+ $('duplicates').disabled=!merged.length;
  $('unique').setAttribute('aria-pressed',String(!showDuplicates));
  $('duplicates').setAttribute('aria-pressed',String(showDuplicates));
  for(const b of $('sources').children){
   b.setAttribute('aria-pressed',String(b.value===sourceId));
-  b.disabled=b.value!==''&&!list.some(s=>s.id[0]===b.value);
+  b.disabled=b.value!==''&&!shots.some(s=>s.id[0]===b.value);
  }
  const pos=rows.indexOf(selected);
  $('prev').disabled=pos<=0; $('next').disabled=pos>=rows.length-1;
@@ -263,16 +268,18 @@ function select(shot,fromHistory=false,showPoster=false) {
 }
 function navigate(delta){select(rows[rows.indexOf(selected)+delta])}
 function openHash(){select(catalog.get(location.hash.slice(1).toUpperCase())||unique[0]||duplicates[0],true,!location.hash)}
-$('unique').textContent='新增参考 '+unique.length;
-$('duplicates').textContent='已归并 '+duplicates.length;
-$('unique').disabled=!unique.length;
-$('duplicates').disabled=!duplicates.length;
 $('unique').onclick=()=>choose(unique);
 $('duplicates').onclick=()=>choose(duplicates);
 $('prev').onclick=()=>navigate(-1);
 $('next').onclick=()=>navigate(1);
 for(const id of ['',...groups.keys()]){
- const b=node('button','',id?'原片 '+id:'全部');
+ const b=node('button','',id||'全部');
+ if(id){
+  const source=groups.get(id);
+  b.prepend(node('span','','原片'));
+  b.setAttribute('aria-label','原片 '+id);
+  b.title='原片 '+id+' · '+(source.title||source.youtube);
+ }
  b.value=id; b.onclick=()=>{sourceId=id; choose(showDuplicates?duplicates:unique)};
  $('sources').append(b);
 }
