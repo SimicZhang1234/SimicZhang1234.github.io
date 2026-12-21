@@ -55,20 +55,20 @@ footer{margin-top:30px;border-top:1px solid var(--line)}
 <section id="elf" aria-labelledby="elf-heading">
 <div class="row"><h2 id="elf-heading"><span class="num">01</span>笼中精灵</h2><span class="meta">0:10 &nbsp; · &nbsp; 1920 × 1080</span></div>
 <p>看火光如何落在精灵的发顶，尤其留意发根、发际线和额头交界处的明暗。</p>
-<video width="1920" height="1080" controls playsinline preload="none" poster="elf.jpg" src="elf.mp4" aria-label="笼中精灵"></video>
-<div class="tools"><a href="elf.mp4">打开 MP4 ↗</a></div>
+<video width="1920" height="1080" controls playsinline preload="none" poster="elf.jpg" data-media="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/elf.mp4" src="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/elf.mp4" aria-label="笼中精灵"></video>
+<div class="tools"><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/elf.mp4">打开 MP4 ↗</a></div>
 </section>
 <section id="club" aria-labelledby="club-heading">
 <div class="row"><h2 id="club-heading"><span class="num">02</span>木棍战士</h2><span class="meta">0:13 &nbsp; · &nbsp; 1920 × 1080</span></div>
 <p>从挥棍到倒地，再到萨满将他唤醒。留意战士起身时怎样捡回地上的木棍。</p>
-<video width="1920" height="1080" controls playsinline preload="none" poster="club.jpg" src="club.mp4" aria-label="木棍战士"></video>
-<div class="tools"><a href="club.mp4">打开 MP4 ↗</a></div>
+<video width="1920" height="1080" controls playsinline preload="none" poster="club.jpg" data-media="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/club.mp4" src="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/club.mp4" aria-label="木棍战士"></video>
+<div class="tools"><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/club.mp4">打开 MP4 ↗</a></div>
 </section>
 <section id="ritual" aria-labelledby="ritual-heading">
 <div class="row"><h2 id="ritual-heading"><span class="num">03</span>萨满招魂</h2><span class="meta">0:20 &nbsp; · &nbsp; 1920 × 1080</span></div>
 <p>断首和断身的弩兵各有一段复原过程。可以用半速回看残躯合拢、灵魂归体和重新起身的衔接。</p>
-<video width="1920" height="1080" controls playsinline preload="none" poster="ritual.jpg" src="ritual.mp4" aria-label="萨满招魂"></video>
-<div class="tools"><a href="ritual.mp4">打开 MP4 ↗</a></div>
+<video width="1920" height="1080" controls playsinline preload="none" poster="ritual.jpg" data-media="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/ritual.mp4" src="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/ritual.mp4" aria-label="萨满招魂"></video>
+<div class="tools"><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/ba0d18cd4c446f9a7e5a9f88e73e3e324ea7ed40/demo/duality/return81/ritual.mp4">打开 MP4 ↗</a></div>
 </section>
 <aside>
 <h2>同版战斗调整</h2>
@@ -85,6 +85,23 @@ films.forEach(v => {
   const replay = document.createElement('button'), slow = document.createElement('button');
   replay.textContent = '重播';
   slow.textContent = '半速播放';
+  // Older players can reject raw GitHub's octet-stream MIME type.
+  v.addEventListener('error', async () => {
+    const url = v.getAttribute('data-media');
+    if (!url) return;
+    v.removeAttribute('data-media');
+    const hint = document.createElement('span');
+    tools.append(hint);
+    try {
+      hint.textContent = '正在加载 MP4…';
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      v.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type:'video/mp4'}));
+      v.load();
+      hint.remove();
+      v.play().catch(() => {});
+    } catch (e) {hint.textContent = '暂时无法在线播放，请点「打开 MP4」。'}
+  }, {once:true});
   slow.setAttribute('aria-pressed','false');
   tools.append(replay, slow);
   replay.onclick = () => {v.currentTime = 0; v.play()};
