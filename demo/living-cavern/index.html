@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>洞穴回响 · 圣骑士 8.4 | Heroes and Monsters</title>
+<meta name="theme-color" content="#101619">
+<meta property="og:title" content="圣骑士 8.4 · 洞穴回响">
+<meta property="og:description" content="35 秒游戏实录，从泥地脚印、浅滩水花到营帐倒塌。">
+<meta property="og:image" content="https://simiczhang1234.github.io/demo/living-cavern/steel.jpg">
+<link rel="icon" href="../../img/icon.png">
+<style>
+:root{color-scheme:dark;--gold:#e1bd82;--line:#ffffff21}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 74% 0,#263330,transparent 60%),#0e1214;color:#f1ebe0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1120px,92vw);margin:auto;padding:20px 0 54px}
+nav,header,section{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{font:small-caps 16px Georgia;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:15px;color:var(--gold)}
+a{color:var(--gold);text-underline-offset:4px;text-decoration:none;font:14px system-ui}
+a:hover{text-decoration:underline}
+header{align-items:end;margin:16px 0 20px;flex-wrap:wrap}
+h1{font:600 clamp(1.75rem,4vw,2.6rem)/1.3 Georgia,"Songti SC",serif;letter-spacing:.085em;margin:0}
+p{font-size:14px;color:#c4c8bf;margin:0}
+video{display:block;width:100%;height:auto;max-height:72vh;aspect-ratio:16/9;background:#050706;outline:1px solid #e1bd8244;border-radius:5px}
+h2{font:500 15px system-ui;letter-spacing:.12em;margin:20px 0 12px}
+ol{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;padding:0;margin:0;gap:8px}
+button{width:100%;display:flex;flex-direction:column;align-items:flex-start;padding:11px 14px;gap:3px;color:inherit;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:4px;background:#ffffff05;cursor:pointer}
+button span{color:var(--gold);font:13px/1.4 ui-monospace,monospace}
+button:hover,button[aria-current]{background:#e1bd8211;border-color:var(--gold)}
+@media(max-width:830px){ol{grid-template-columns:repeat(2,1fr)}button{flex-direction:row;align-items:center;gap:9px;padding:12px 8px;font-size:14px}nav{font-size:14px}header{gap:5px}button span{font-size:12px}}
+@media(max-width:365px){button{flex-direction:column;gap:2px;align-items:start}}
+</style></head>
+<body><main>
+<nav><a href="../">← 演示目录</a><span>Heroes and Monsters</span></nav>
+<header><h1>洞穴回响</h1><p>圣骑士 8.4　·　游戏内实录　·　1080p　·　35 秒</p></header>
+<video controls playsinline preload="metadata" poster="steel.jpg" width="1920" height="1080" src="living-cavern-84.mp4" aria-label="圣骑士 8.4 洞穴环境交互"></video>
+<section><h2>跳转至镜头</h2><a href="living-cavern-84.mp4">直接播放 MP4 ↗</a></section>
+<ol><li><button data-t="0"><span>00:00</span>盔甲反光</button></li>
+<li><button data-t="3.07"><span>00:03</span>泥地脚印</button></li>
+<li><button data-t="6.74"><span>00:07</span>蕨叶拂动</button></li>
+<li><button data-t="9.78"><span>00:10</span>烛火熄灭</button></li>
+<li><button data-t="12.88"><span>00:13</span>瀑布冲击</button></li>
+<li><button data-t="14.84"><span>00:15</span>浅滩水花</button></li>
+<li><button data-t="17"><span>00:17</span>岩落惊蝠</button></li>
+<li><button data-t="21.2"><span>00:21</span>木架断裂</button></li>
+<li><button data-t="26"><span>00:26</span>木桶破碎</button></li>
+<li><button data-t="29.4"><span>00:29</span>营帐倒塌</button></li></ol></main>
+<script>
+const v=document.querySelector('video'),cuts=[...document.querySelectorAll('button')];
+for(const b of cuts)b.onclick=()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{});};
+function mark(){const active=cuts.filter(b=>+b.dataset.t<=v.currentTime).pop();for(const b of cuts){if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}}
+v.ontimeupdate=mark;mark();
+</script></body></html>
