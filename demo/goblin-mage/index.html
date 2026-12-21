@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>哥布林法师 · 暗影与毒术 · 圣骑士 8.4 | Heroes and Monsters</title>
+<meta name="theme-color" content="#101619">
+<meta property="og:title" content="圣骑士 8.4 · 哥布林法师 · 暗影与毒术">
+<meta property="og:description" content="10 秒洞穴实录 · 暗影连击与毒弹命中">
+<meta property="og:image" content="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/e4b9caa89282c37d90b09f474047a6bfbce73099/tools/media/goblin-mage/poster.jpg">
+<link rel="icon" href="../../img/icon.png">
+<style>
+:root{color-scheme:dark;--gold:#e1bd82;--line:#ffffff21;--mist:#bacac6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f1ebe0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+ background:radial-gradient(ellipse at 0 0,#20383a,transparent 56%),
+ radial-gradient(ellipse at 100% 14%,#39291f,transparent 50%),#0e1214}
+main{width:min(1120px,92vw);margin:auto;padding:18px 0 46px}
+nav,header,.quality,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+nav{color:var(--gold);font:small-caps 16px Georgia,serif;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:14px system-ui,sans-serif;letter-spacing:normal;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,.split:focus-within{outline:2px solid #a6e0ff;outline-offset:3px}
+header{align-items:baseline;margin:20px 0}
+h1{margin:0;font:600 clamp(1.38rem,5vw,2.55rem)/1.4 "Songti SC","STZhongsong","SimSun",serif;letter-spacing:.05em}
+p{margin:0;font-size:14px;color:var(--mist)}
+video{display:block;width:100%;height:auto;max-height:72vh;aspect-ratio:16/9;background:#050706;
+ outline:1px solid #e1bd8255;border-radius:5px;box-shadow:0 14px 36px #0005}
+.quality{padding:10px 0;border-bottom:1px solid var(--line)}
+#status{margin-right:auto;color:var(--mist);font-size:14px}
+#slow{width:auto;height:auto;min-height:44px;display:inline-flex;flex-direction:row;align-items:center;
+ gap:8px;padding:8px 13px;font-size:14px;white-space:nowrap;color:var(--gold)}
+#slow[aria-pressed="true"]{background:var(--gold);color:#101619;border-color:var(--gold)}
+#slow::before{content:"";width:5px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;
+ transform:rotate(45deg) translateY(-1px);visibility:hidden}
+#slow[aria-pressed="true"]::before{visibility:visible}
+h2{font:500 15px system-ui;letter-spacing:.12em;margin:20px 0 12px}
+ol{display:grid;list-style:none;padding:0;margin:0;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(184px,100%),1fr))}
+button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;height:100%;
+ padding:10px 14px;background:#ffffff05;border:1px solid var(--line);border-radius:4px;
+ color:inherit;font:15px/1.5 system-ui,sans-serif;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+button span{font:13px/1.5 ui-monospace,monospace;color:var(--gold)}
+button:hover,button[aria-current]{background:#e1bd8211;border-color:var(--gold)}
+button[aria-current]{box-shadow:inset 3px 0 var(--gold)}
+details{margin:22px 0 10px;border-block:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:14px;padding:15px 4px;list-style:none;cursor:pointer;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{color:var(--gold)}
+summary::before{content:"";flex:none;width:19px;height:16px;border:1px solid var(--gold);border-radius:3px;
+ background:linear-gradient(to right,#e1bd8244 46%,var(--gold) 46% 54%,transparent 54%)}
+summary::after{content:"";flex:none;margin:0 6px 4px auto;width:8px;height:8px;border:solid var(--gold);
+ border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);margin-block:5px 0}
+figure{display:grid;grid-template-columns:minmax(0,700px) minmax(280px,1fr);align-items:center;
+ gap:clamp(20px,3vw,40px);margin:4px 0 24px}
+.split{position:relative;aspect-ratio:14/9;overflow:hidden;border-radius:4px;background:#070b0c;
+ --split:50%;isolation:isolate;user-select:none;-webkit-user-select:none}
+.split img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.split img[src="on.webp"]{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.split small{position:absolute;top:10px;inset-inline-start:10px;padding:3px 10px;font-size:13px;
+ border-radius:3px;background:#080e10e0;color:#fff4dc}
+.split small+small{inset-inline-start:auto;right:10px}
+.divider{position:absolute;left:var(--split);top:0;bottom:0;transform:translateX(-50%);
+ border-left:2px solid #ffe6b7;box-shadow:0 0 5px #000}
+.split svg{position:absolute;top:50%;left:clamp(22px,var(--split),100% - 22px);transform:translate(-50%,-50%);
+ filter:drop-shadow(0 2px 4px #0009)}
+.split input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;
+ appearance:none;-webkit-appearance:none;touch-action:pan-y pinch-zoom}
+.split input::-webkit-slider-runnable-track{height:100%}
+.split input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
+.split input::-moz-range-thumb{border:none;width:1px;height:100%}
+.views{display:flex;gap:6px;margin:10px 0 16px}
+.views button{display:block;min-height:44px;padding:8px 2px;font-size:14px;text-align:center}
+.views button[aria-pressed="true"]{background:#e1bd821c;border-color:var(--gold);color:var(--gold)}
+figcaption p{line-height:1.85}
+#hint{color:#f1ebe0}
+.originals{display:flex;gap:24px;margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:900px){figure{grid-template-columns:1fr;max-width:700px;margin-inline:auto;gap:12px}
+ .views{margin:6px 0 10px}}
+@media(max-width:700px){
+ nav{font-size:14px}main{padding-top:6px}header{margin:12px 0 16px}
+ ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ button{flex-direction:row;align-items:center;gap:9px;padding:11px 9px;font-size:14px}
+ button span{font-size:12px}
+ .quality{display:grid;grid-template-columns:auto auto;gap:0 8px;padding-bottom:0}
+ #slow{justify-self:start}#status,.quality a:last-child{margin:0;justify-self:end;text-align:right}}
+@media(max-width:365px){button{flex-direction:column;align-items:flex-start;gap:2px}}
+ol{grid-template-columns:repeat(3,1fr)}.note{line-height:1.8;max-width:47em;margin:1.4em auto 2.7em;color:#c4cbcd}button{width:100%}footer{padding-bottom:24px;border-top:1px solid #324047;padding-top:1.3em}@media(max-width:600px){ol{grid-template-columns:1fr}} </style>
+</head>
+<body>
+<main>
+<nav><a href="../">← 演示目录</a><span lang="en">Heroes and Monsters</span></nav>
+<header><h1>哥布林法师 · 暗影与毒术</h1><p>圣骑士 8.4　·　洞穴实录　·　10 秒</p></header>
+<video controls playsinline preload="metadata" poster="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/e4b9caa89282c37d90b09f474047a6bfbce73099/tools/media/goblin-mage/poster.jpg" width="1920" height="1080" src="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/e4b9caa89282c37d90b09f474047a6bfbce73099/tools/media/goblin-mage/mage.mp4" aria-label="哥布林法师先后用两发暗影与一发毒弹击中圣骑士"></video>
+<div class="quality"><span id="status">1080p　·　游戏原声</span><button type="button" id="slow" aria-pressed="false" style="width:auto">半速回看</button></div>
+<ol>
+<li><button data-at="0"><span>00:00</span>杖头聚能</button></li>
+<li><button data-at="4.3"><span>00:04</span>暗影追击</button></li>
+<li><button data-at="7.6"><span>00:07</span>毒弹命中</button></li>
+</ol>
+<p class="note">认准杖尖的绿晶。哥布林法师每次出手都会重新选招，暗影占 75%，毒术占 25%。只有萨满能唤回倒下的同伴。附近没有可复活的尸体时，萨满才会放毒。</p>
+<footer><a href="../cavern-elements/">洞穴回响 · 水、风与火 →</a><a href="https://raw.githubusercontent.com/SimicZhang1234/SimicZhang1234.github.io/e4b9caa89282c37d90b09f474047a6bfbce73099/tools/media/goblin-mage/mage.mp4">打开原片</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),chapters=[...document.querySelectorAll('[data-at]')],slow=document.querySelector('#slow');
+for(const b of chapters)b.onclick=()=>{v.currentTime=+b.dataset.at;v.play().catch(()=>{})};
+v.ontimeupdate=()=>{const a=chapters.filter(b=>+b.dataset.at<=v.currentTime).pop();for(const b of chapters)if(b===a)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')};
+slow.onclick=()=>{v.playbackRate=v.playbackRate===1 ? .5:1;slow.setAttribute('aria-pressed',String(v.playbackRate===.5))};
+v.onerror=()=>document.getElementById('status').textContent='加载失败，请打开原片';
+</script>
+</body></html>
