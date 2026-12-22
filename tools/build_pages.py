@@ -90,7 +90,10 @@ def main():
         video_quality = ['-crf', '27', '-maxrate', str(cap), '-bufsize', str(cap * 2)]
         measured_archive_caps = {'demo/paladin/assets/paladin-fivecast-repair-r96.mp4': 9028239, 'demo/paladin/assets/paladin-fivecast-repair-r112.mp4': 8881438, 'demo/paladin/assets/paladin-fivecast-repair-r124.mp4': 8808038, 'demo/paladin/assets/paladin-fivecast-repair-r52.mp4': 8294236, 'demo/paladin/assets/paladin-fivecast-r1.mp4': 8074035}
         if name in measured_archive_caps:
-            cap = max(240_000, int(measured_archive_caps[name] * 8 / seconds) - 112_000)
+            # Leave room for new player pages and posters by tightening only
+            # these five archival transcodes. Originals and release films stay intact.
+            target_bytes = measured_archive_caps[name] * 0.96
+            cap = max(240_000, int(target_bytes * 8 / seconds) - 112_000)
             video_quality = ['-b:v', str(cap), '-maxrate', str(cap), '-bufsize', str(cap)]
         temporary = path.with_name(path.stem + '.pages-encode.mp4')
         subprocess.run([
