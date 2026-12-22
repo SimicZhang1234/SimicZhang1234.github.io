@@ -41,14 +41,18 @@ def main():
     # Published review clips keep their original bytes. Historical screenshots
     # and movies are optimized only in this disposable deployment directory.
     for name, path in files:
-        if not name.startswith('demo/paladin/') or name.startswith(PROTECTED):
+        # Include previous Duality galleries, while keeping the live film's
+        # poster and chapter stills byte-exact for the playback check.
+        if not name.startswith(('demo/paladin/', 'demo/duality/')):
             continue
-        if path.suffix.lower() not in {'.jpg', '.jpeg'} or path.stat().st_size < 88_000:
+        if name.startswith((PROTECTED, 'demo/duality/journey84/')):
+            continue
+        if path.suffix.lower() not in {'.jpg', '.jpeg'} or path.stat().st_size < 60_000:
             continue
         old_size = path.stat().st_size
         temporary = path.with_name(path.name + '.optimized')
         with Image.open(path) as image:
-            image.convert('RGB').save(temporary, 'JPEG', quality=79, optimize=True, progressive=True)
+            image.convert('RGB').save(temporary, 'JPEG', quality=78, optimize=True, progressive=True)
         new_size = temporary.stat().st_size
         if new_size < old_size:
             temporary.replace(path)
