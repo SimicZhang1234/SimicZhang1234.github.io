@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1112">
+<title>雨夜营救 ｜ 圣骑士 8.4 试玩宣传片 · Heroes and Monsters</title>
+<meta name="description" content="圣骑士循着雨夜里的足迹，深入哥布林矿牢，营救被囚的精灵。两分钟剧情版，收录完整开场和结局。">
+<meta property="og:image" content="https://simiczhang1234.github.io/demo/duality/story84/aaba416a579f-cover.webp">
+<link rel="icon" href="../../../img/icon.png">
+<style>
+:root{color-scheme:dark;--gold:#f6d193;--muted:#bac4c3;--edge:#b5bfc336}
+*{box-sizing:border-box}
+body{margin:0;color:#fff5df;background:radial-gradient(ellipse 72rem 34rem at 14% -8rem,#304549,transparent),#0d1112;
+font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(92%,1160px);margin:auto;padding:20px 0 36px}
+nav,header,.controls,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav,footer{font-size:13px;color:var(--muted);letter-spacing:.08em}
+nav{padding-bottom:14px;border-bottom:1px solid var(--edge)}
+nav b,h1{font-family:Georgia,"Songti SC","SimSun",serif;letter-spacing:.13em;font-weight:500}
+nav b{color:var(--gold);font-weight:600}
+a{color:var(--gold);text-underline-offset:.28em;text-decoration-color:#f6d19377}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header{margin:18px 0 20px}
+h1{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.28}
+p{margin:4px 0 0;color:var(--muted);font-size:15px}
+header span{color:var(--gold);font-size:14px;letter-spacing:.06em}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:72vh;background:#000;box-shadow:0 10px 40px #0006;outline:1px solid var(--edge)}
+video:fullscreen{max-height:none}
+.controls{font-size:14px;padding:14px 0;border-bottom:1px solid var(--edge)}
+.controls a{font-size:16px;font-weight:600}
+select{font:inherit;padding:6px 10px;background:#1b2527;color:#fff2d9;border:1px solid var(--edge);border-radius:3px}
+footer{padding-top:14px}#message{color:var(--gold)}#message:empty{display:none}
+@media(max-width:620px){main{padding-top:12px}nav,footer{font-size:12px}nav b{letter-spacing:.06em}
+header{gap:5px;margin:15px 0}header span,p,.controls a{font-size:14px}nav{padding-bottom:10px}}
+</style></head>
+<body><main>
+<nav><b>HEROES AND MONSTERS</b><a href="../../">返回演示目录</a></nav>
+<header><div><h1>雨夜营救</h1><p>圣骑士循着雨夜里的足迹，深入哥布林矿牢，营救被囚的精灵。</p></div>
+<span>圣骑士 8.4　·　试玩宣传片　02:00</span></header>
+<video src="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/story84-aaba416a579f/Paladin-Story84-720.mp4" controls playsinline preload="metadata" poster="aaba416a579f-cover.webp" aria-label="圣骑士 8.4 两分钟剧情版"></video>
+<div class="controls"><a href="/demo/duality/journey84/">观看完整试玩 · 深入矿牢 ↗</a>
+<label hidden>画质　<select aria-label="选择画质" autocomplete="off">
+<option value="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/story84-aaba416a579f/Paladin-Story84-720.mp4">720p</option><option value="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/story84-aaba416a579f/Paladin-Story84-1080.mp4">1080p</option></select></label></div>
+<p id="message" role="status"></p>
+<footer><span>霜河谷　/　2026.12.23</span><a href="https://github.com/SimicZhang1234/SimicZhang1234.github.io/releases/download/story84-aaba416a579f/Paladin-Story84-1080.mp4">下载宣传片 · 1080p</a></footer>
+</main>
+<script>
+const video = document.querySelector('video'), quality = document.querySelector('select');
+const message = document.querySelector('#message');
+let pending = null, speed = 1, request = 0;
+quality.selectedIndex = 0;
+quality.parentElement.hidden = false;
+quality.addEventListener('change', () => {
+  const play = !video.paused && !video.ended, id = ++request;
+  if (pending === null) {
+    pending = video.ended ? 0 : video.currentTime;
+    speed = video.playbackRate;
+  }
+  message.textContent = '正在切换画质…';
+  video.src = quality.value;
+  video.load();
+  if (play) video.play().catch(error => {
+    if (id === request && !video.error && error.name !== 'AbortError') message.textContent = '请按播放键继续观看。';
+  });
+});
+video.addEventListener('loadedmetadata', () => {
+  if (pending === null || video.error) return;
+  video.currentTime = Math.min(pending, video.duration);
+  video.playbackRate = speed;
+  pending = null;
+  message.textContent = '';
+});
+function failed() {
+  if (video.error) message.textContent = '视频暂时无法载入，请切换画质或下载宣传片。';
+}
+video.addEventListener('error', failed);
+video.addEventListener('playing', () => { message.textContent = ''; });
+failed();
+</script></body></html>
